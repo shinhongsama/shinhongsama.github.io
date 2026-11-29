@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="theme-color" content="#1a1a1a"><meta name="msapplication-navbutton-color" content="#1a1a1a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>shinhong's blog</title><script>(function() {
+  // 尽早应用暗色模式，防止闪烁
+  var savedDarkMode = localStorage.getItem('darkMode') === 'true';
+  if (savedDarkMode) {
+    document.documentElement.classList.add('dark-mode');
+  }
+})();
+</script><script>(function() {
+  var savedMonet = localStorage.getItem('monetEnabled');
+  var defaultOn = true;
+  var enabled = savedMonet === null ? defaultOn : savedMonet === 'true';
+  if (enabled) {
+    document.documentElement.classList.add('monet-enabled');
+    try {
+      var cached = localStorage.getItem('monetCachedVars');
+      if (cached) {
+        var vars = JSON.parse(cached);
+        var rs = document.documentElement.style;
+        Object.keys(vars).forEach(function(k) { rs.setProperty(k, vars[k]); });
+      }
+    } catch (e) {}
+  }
+})();
+</script><script>(function() {
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('in-modal-iframe', 'monet-in-iframe');
+  }
+})();</script><noscript><style>#loading-overlay { display: none !important; }
+</style></noscript><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><link rel="icon" href="/null">
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="/css/tags.css">
+
+<link rel="stylesheet" href="/css/categories.css">
+
+<link rel="stylesheet" href="/css/categories-accordion.css">
+
+<link rel="stylesheet" href="/css/highlight.css">
+
+<link rel="stylesheet" href="/css/toc.css">
+
+<link rel="stylesheet" href="/css/image-zoom.css">
+
+<link rel="stylesheet" href="/css/share.css">
+
+<link rel="stylesheet" href="/css/mobile-nav.css">
+
+<link rel="stylesheet" href="/css/search.css">
+
+<link rel="stylesheet" href="/css/scrollbar.css">
+
+<link rel="stylesheet" href="/css/timeline.css">
+
+<link rel="stylesheet" href="/css/ai-theme.css">
+
+<link rel="stylesheet" href="/css/loading-animation.css">
+
+<link rel="stylesheet" href="/css/article-modal.css">
+
+<link rel="stylesheet" href="/css/monet-theme.css">
+<!-- 条件加载关于页面样式--><style>:root {
+  --primary-color: #1a1a1a;
+  --secondary-color: #666666;
+  --accent-color: #ff6bee;
+  --background-color: #ffffff;
+  --text-color: #333333;
+  --overlay-color: rgba(0, 0, 0, 0.7);
+  --tag-background-color: #ffffff;
+  --card-background-color: #ffffff;
+}
+</style><link rel="stylesheet" href="https://cdn1.tianli0.top/gh/qxchuckle/Post-Summary-AI/chuckle-post-ai.css"><link rel="stylesheet" href="https://cdn1.tianli0.top/gh/qxchuckle/Post-Summary-AI/chuckle-post-ai.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><meta name="generator" content="Hexo 8.1.1"></head><body><div class="loading-overlay" id="loading-overlay"><div class="loading-spinner"></div></div><script>if (localStorage.getItem('darkMode') === 'true') {
+  document.body.classList.add('dark-mode');
+}
+</script><div id="app"><header class="header navbar-bubble"><nav class="nav"><div class="nav-container"><div class="nav-logo"><a href="/"><span class="nav-title">shinhong's blog</span></a></div><div class="nav-menu"><a class="nav-item" href="/">首页</a><a class="nav-item" href="/about/">关于</a><a class="nav-item" href="/archives/">归档</a><a class="nav-item" href="/categories/">分类</a><a class="nav-item" href="/tags/">标签</a><a class="nav-item" href="/link/">友链</a><div class="nav-item has-submenu"><span class="nav-link">网站</span><div class="submenu"><a class="submenu-item" target="_blank" rel="noopener" href="https://example.com">示例网站</a></div></div><button class="monet-nav-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="false" title="切换莫奈取色渐变背景"><span class="monet-swatches" aria-hidden="true"><span class="monet-swatch-dot"></span><span class="monet-swatch-dot"></span><span class="monet-swatch-dot"></span></span><span class="monet-toggle-label">莫奈取色</span></button><!-- 搜索按钮--><div class="search-toggle"><i class="fas fa-search"></i></div></div><div class="nav-toggle"><span></span><span></span><span></span></div></div></nav></header><div class="search-overlay"><div class="search-container"><div class="search-form"><input class="search-input" type="text" placeholder="搜索文章..."/><div class="search-close">×</div></div><div class="search-results"></div></div></div><main class="main"><div class="post-wrapper"><div class="toc-sidebar"><div class="toc-container"><div class="toc-title">目录</div><div class="toc-content" id="table-of-contents"><!-- Table of contents will be generated by JavaScript--></div></div></div><article class="post-container"><div class="post-header"><div class="post-cover"><img src="/images/yorushika/cd-player.jpg" alt="留在八月尽头的木箱——为什么《だから僕は音楽を辞めた》是神专"/></div><div class="post-meta"><div class="post-category"><a href="/categories/%E4%BD%9C%E5%93%81/">作品</a></div><div class="post-date"><time datetime="2026-11-29T14:35:00.000Z">November 29, 2026</time></div><div class="post-author"><span>By Zimin &quot;shinhong&quot; Liu</span></div></div><h1 class="post-title">留在八月尽头的木箱——为什么《だから僕は音楽を辞めた》是神专</h1><div class="post-tags"><a class="tag" href="/tags/%E9%9F%B3%E4%B9%90/">音乐</a><a class="tag" href="/tags/%E3%83%A8%E3%83%AB%E3%82%B7%E3%82%AB/">ヨルシカ</a><a class="tag" href="/tags/%E4%B9%90%E8%AF%84/">乐评</a><a class="tag" href="/tags/%E9%9A%8F%E7%AC%94/">随笔</a></div></div><!-- AI摘要模块容器--><div id="post-ai-container"></div><div class="post-content"><h1 id="留在八月尽头的木箱——为什么《だから僕は音楽を辞めた》是神专"><a href="#留在八月尽头的木箱——为什么《だから僕は音楽を辞めた》是神专" class="headerlink" title="留在八月尽头的木箱——为什么《だから僕は音楽を辞めた》是神专"></a>留在八月尽头的木箱——为什么《だから僕は音楽を辞めた》是神专</h1><p>&nbsp;</p>
+<p>&emsp;&emsp;故事的开头其实很俗套，无非是一个被生活逼到墙角的青年，奔向一场注定没有回程的逃亡。</p>
+<p>&emsp;&emsp;青年名叫エイミー（Amy）。他曾经把写歌当成自己在这个世界上唯一的呼吸方式，也是他手把手教会了名为エルマ（Elma）的少女怎么去拨响琴弦、怎么把眼前的风景写进词里。只是现实从来不会因为一个人对音乐足够虔诚就对他网开一面——乐队散了，存款见了底，身体也到了油尽灯枯的边缘。当他发现自己拼命写出来的东西在“世俗”眼里一文不值，甚至连那点引以为傲的纯粹都快要被每个月的房租磨平时，他在四月的一天退掉了租住的六叠小房间，谁也没有告别，一个人买票飞往了遥远的瑞典。</p>
+<p>&emsp;&emsp;在斯德哥尔摩微凉的晨雾里，在哥特兰岛维斯比中世纪的石板路与雨后的屋檐下，他成了一个彻底的异乡游魂。明明嘴上说着我已经放弃了音乐，可他在异国做的唯一一件事，却依然是用所剩无几的墨水，一封接一封地给远在日本的 Elma 写信、写诗、写那些永远不打算贴上邮票寄给出版方的歌。他大概是着了王尔德那句「人生模仿艺术」的魔——既然庸常的生活已经腐烂到无药可救，那就干脆把自己的流亡与死亡本身，雕琢成最后一件不被任何人玷污的作品。</p>
+<p>&emsp;&emsp;北国的夏天很短。花绿青色的窗边也好，月光刺眼的深夜也好，日历一页页翻过去，终于停在了夏天的最后一天——8 月 31 日。那天海边的风已经带上了寒意，他把这几个月写下的所有信笺、曲谱和随手拍下的街景照片整整齐齐地收进一只木箱，留给那个曾被他照亮过的女孩，随后独自走向大海，把生命永远停在了那个夏末。</p>
+<p>&emsp;&emsp;而当我们把《だから僕は音楽を辞めた》这张 CD 塞进唱机、按下播放键的第一秒，盘面开始旋转，光头开始扫过，耳边最先响起的那阵海浪声、沙砾上的脚步声，还有那几颗孤零零悬在半空的钢琴单音，名字就叫《8&#x2F;31》。</p>
+<p><img src="/images/yorushika/cd-player.jpg" alt="《だから僕は音楽を辞めた》CD 与 CD 机"></p>
+<hr>
+<p>&emsp;&emsp;想必现在大部分人并不会严格按照专辑去听，也许是打开雷达寻找新欢，也许是浸入自己早已挑选好的歌单中。我亦是如此，yorushika绝非我的jpop初见，但在种种机缘巧合下，先听闻了音辞这最后一首歌的名字；直到真正的买了张碟回来之后，才渐渐理解这张专辑的精妙之处。</p>
+<p>&emsp;&emsp;第一次了解到这个故事的时候，多少还是会起一身鸡皮疙瘩：原来这张专辑从第一秒钟开始，我就已经站在故事的坟墓前了。</p>
+<p>&emsp;&emsp;顺着《8&#x2F;31》微凉的海风往后听，第 2 首《藍二乗》用超过200的bpm顶起情绪，Amy在里面近乎偏执地喊出全专第一句真正的告白——「エルマ、君なんだよ、君だけが僕の音楽なんだ &#x2F; この詩はあと八十字、人生の価値は、終わり方だろうから（Elma，是你啊，唯有你才是我的音乐 &#x2F; 这首诗还剩八十字，毕竟人生的价值，就在于如何收场吧）」。明明旋律明快的得像盛夏正午的阳光，字里行间却全是已经写好结局的决绝。</p>
+<p>&emsp;&emsp;再往后走，便会陆续撞见四首纯音乐——第 1 首《8&#x2F;31》，第 5 首《7&#x2F;13》，第 10 首《5&#x2F;6》，第 13 首《4&#x2F;10》。它们就像四枚生锈的图钉，把一本日历倒着钉在了我面前。时间在这张唱片里是逆流而上的：从 8 月 31 日投海的终局，退回到 7 月 13 日盛夏异国街头略显干涸疲惫的穿行，再退回到 5 月 6 日旅途中倒霉地遇上扒手、连现金和墨水都一并丢掉时的迷茫无措，最后一路退回到 4 月 10 日——他退掉房间、斩断退路，踏上这场漫长告别的第一天。</p>
+<p>&emsp;&emsp;更妙的是，在这四个日期锚点之间的歌词本身，就暗合着一条随时间倒退而层层剥落的情绪流。在最接近死亡的八月，拿不拿的词是暴烈甚至自毁的：《八月、某、月明かり》里「人生、二十七で死ねるならロックンロールは僕を救った &#x2F; 考えるのも辞めだ！どうせ死ぬんだから、君も、何もいらない（倘若人生能在二十七岁死去，那摇滚乐就算救了我 &#x2F; 别再去想了！横竖都是死，连你也好，我什么都不想要了）」，紧接着在《詩書きとコーヒー》徐徐的节奏里，又冷冷摊开现实里冰冷的账单——「幸せの価値は六万円、家賃が引かれて四千円（幸福的价值是六万日元，扣掉房租还剩四千日元）」。可随着曲目往后推、日历往春天的方向倒退，他身上的戾气却一点点卸了下来，直到第 11 首《パレード》温柔的钢琴音符盛装游行，轻轻唱出那句「ずっと前から思ってたけど、君の指先の中にはたぶん神様が住んでいる（从很久以前我就这么觉得了，在你的指尖里，大概住着神明吧）」。从濒死时的无力，一路后退回最初尚未被生活击碎时的笨拙深情，歌词的走向本身，就已经是一场让人鼻酸的回溯，营造的情绪流无可挑剔。</p>
+<p>&emsp;&emsp;而当第 13 首《4&#x2F;10》用安静的琴音把时针彻底拨回出发的原点，下一秒，第 14 首同名曲《だから僕は音楽を辞めた》在干净利落的钢琴循环与如心跳般沉稳的四分音符底鼓中响起。主歌开头那句淡然得像自言自语的「考えたってわからないし、青空の下、君を待った（就算苦思冥想也想不明白，我在蓝天下等着你）」，历经整首歌整首专辑的蓄力与挣扎，最终在尾声，拿不拿精妙的歌词和suis声嘶力竭的嗓音中。</p>
+<blockquote>
+<p>「僕だって信念があった、今じゃ塵みたいな想いだ &#x2F; 何度でも君を書いた、売れることこそがどうでもよかったんだ &#x2F; 本当だ、本当なんだ、昔はそうだった——だから僕は、だから僕は音楽を辞めた。」<br>（就连我也曾有过信念，如今却成了尘埃般的念头 &#x2F; 我一遍又一遍地写下你，能不能大卖这种事原本根本就无所谓啊 &#x2F; 是真的，真的是那样，从前明明是那样的——所以我才、所以我才放弃了音乐。）</p>
+</blockquote>
+<p>&emsp;&emsp;suis的尾音和鼓点一齐干脆地斩断，没有拖泥带水的渐弱。而在那片突然降临的寂静之后，如果开了整碟循环，耳边又会重新响起第 1 首《8&#x2F;31》的海浪声。从终点倒退回起点，再在起点处听见他走向终点的全部理由，整张专辑在词曲与叙事上完美闭环。</p>
+<hr>
+<p>&emsp;&emsp;我并没有什么对编曲的分析能力，会的乐器也只有吉他，所以这片文章里不会包含多少音乐性的分析，上面的也基本只是对歌词和故事的一些解读。</p>
+<p>&emsp;&emsp;拖开音辞这张专辑，也正是因为曾经被这样严丝合缝的闭环震撼，再去看现在的或者说成名后的创作其实就会有一些反差，特别是商业化的气息比较重后；当然不只是yorushika很多jpop歌手&#x2F;乐队&#x2F;创作者都会给我这种感觉。</p>
+<p>&emsp;&emsp;诚然，商业化几乎是所有日音创作者走到一定体量后绕不开的宿命，倒不是说商业命题曲就一定写不好，平心而论，yorushika也依然交出过几首相当漂亮的动画合作曲像 《晴る》 小市民 的 《火星人》 和最近药屋少女的呢喃的 《雲を抜け風下へ私だけ》，别的歌手里自然也不乏神来之笔像 真夜中 给 电锯人 的 《残機》； Aimer 给 fate 的大部分插曲；Ikura（yoasobi主唱）和milet和Aimer 一起给 索尼耳机 共创的 《おもかげ》；跳出日音，甚至还有林俊杰 给 联想平板 的 《always online》等等等等。诚然，我觉得这些曲子都很好听，音乐性都可以说无可挑剔，但是其内容上就会多少沾染一点商业元素，不管是商品还是动画里面的一些情节啊，其歌词叙事本身都会为了这么一个商业化元素来服务。更有连这一点商业化都做不好被狂喷的 Yoasobi给 芙莉莲 的 《勇者》</p>
+<p>&emsp;&emsp;论单曲我觉得其实没有问题，比如说良好的结合动画本身可以帮观众在看动画时形成良好的情绪流，这点主要会在大部分ed中体现。</p>
+<p>&emsp;&emsp;最致命的伤害其实不在于单曲本身，而在于它对「专辑」这一载体的彻底消解。如今大多数所谓的专辑，说白了往往是把过去两三年里发过的动画 OP、日剧插曲、饮料广告歌攒够十来首，再象征性地塞两首新歌凑成一盘精致的「商业精选拼盘」（并没有内涵谁，我只是想较为客观的陈述这个现象，叠甲）。每一道菜单拎出来或许都做工考究，可一旦把它们按顺序摆进同一张碟里，气味是割裂的，情绪是跳戏的——上一首还是个热血少年漫燃尽生命，下一首突然切进都市文青的暧昧情歌，听众根本不可能在里面找到一条从头贯通到尾的呼吸线。「听一张完整的专辑」，在今天也许能够在字面意义上做到这点，可是专辑本身却被异化了。</p>
+<p>&emsp;&emsp;不知道大家对最近（也不算最近了）周杰伦的《太阳之子》这张专评价如何，我就会给比较高的评价，起码大部分歌都是新写的。</p>
+<hr>
+<p>&emsp;&emsp;而《音辞》之所以在ヨルシカ自己的作品序列乃至近十年的日音里都显得如此不可复制，很大程度上正因为它诞生在这一切发生之前，不管是流媒体和商业化整个创作者圈层的影响，还是因为本身处于自己创作初期比较纯粹的阶段。</p>
+<p>&emsp;&emsp;2019 年春天，这是ヨルシカ留下的最后一张全长专辑，全专十四首歌，没有任何商业元素。那时候的 n-buna 不需要去替任何一部影视作品的主角代言，也不需要考虑哪句副歌更容易在流媒体上破圈。就像同名曲最后喊出的那句「売れることこそがどうでもよかったんだ（能不能大卖根本就无所谓）」一样，这张专辑里处处透着一股早期独有的、未经商业驯化的尖刺。他用最抓耳、最明亮的 J-Pop 王道和声外壳，去装一个「因为恶心世俗评价与功利主义而宣布放弃音乐」的故事。这种毫无杂念的创作自由，让整张碟从词作意象到编曲肌理都呈现出一种近乎偏执的一致感。</p>
+<p>&emsp;&emsp;这种整体感其实甚至不需要你拿着歌词本逐字做阅读理解，只要老老实实用 CD 机放上一遍，耳朵自然就会给你答案。</p>
+<p>&emsp;&emsp;平时用手机流媒体听歌，多少会软件自带的响度平衡还有无缝淡入淡出（点名qq音乐）打断情绪；但若我们把实体碟放进 CD 机，一路播到中间第 7 首《六月は雨上がりの街を書く》、第 8 首《五月は花緑青の窓辺から》再到第 9 首《夜紛い》的时候，那种三首歌像同一股浪头一样连绵推过来的接续感，真的跃然于耳尖；尤其是接缝处你明显能感觉到这两首歌绝对在创作时是考量过怎么粘合的最后一下鼓点和第一下鼓点，或是吉他的扫弦如何接上，都给人一种浑然天成的一体感。</p>
+<p>&emsp;&emsp;如果你无法很好理解我上面的意思，我觉得可能更多人听过周杰伦的《最伟大的作品》；那我们不难注意到，其中 <em>最伟大的作品这首歌的mv</em> 就是 <em>最伟大的作品这个专辑</em>里的 第一首歌 intro 和第二首歌<em>最伟大的作品</em> 两首歌连在一起，第一首intro的钢琴明显就是充当第二首的前奏编写的，比较类似的还有 Reol 的 notitle 等，大部分创作歌手都会存在这么设计的一个专辑（我认为很大程度上就是可以把10首歌凑成12首的全长专辑）。只是拆分一个前奏想必就要花不少心思，由此我们可以再推断出拿不拿在写音辞（包括但不限于第789首）下了多大的功夫。</p>
+<p>&emsp;&emsp;稍微专业一点，8 《五月は花緑青の窓辺から》和 9《夜紛い》的bpm都是180，花绿青 的最后一个和弦是Dm—&gt;F，而 夜紛い 的第一个和弦是F—&gt;G，也许这是两首歌，若连在一起听，你脑中的节拍器绝无断掉的可能；词的画面与曲的律动死死咬在同一根神经上。这种把好几首歌当成一部完整组曲来打磨的连续创作感，在如今单曲拼盘化的潮流里，实在难得。</p>
+<hr>
+<p>&emsp;&emsp;更让人不得不服气的是，n-buna 在《音辞》里埋下的整体感，甚至不只是乖乖停留在 CD 光盘的内部，而是漫出了第四面墙，带有一点meta的意味。</p>
+<p>&emsp;&emsp;回头再看整张专辑的最后两首歌：倒数第二首纯音乐叫《4&#x2F;10》，在故事里，那是 Amy 退掉公寓、背起吉他走出家门，彻底向过去的自己道别的日子；而在故事之外的现实世界里，《だから僕は音楽を辞めた》音辞这张专辑发售的日期，正是 2019 年 4 月 10 日。你可以想象当年在发售日当天买到那个特典「寄给 Elma 的木箱」的听众，一边翻看箱子里未寄出的信件，一边听到倒数第二首《4&#x2F;10》响起时的恍惚感——虚构世界里少年的出发，与现实中这张唱片的降生，在同一天的刻度上严丝合缝地重叠了。</p>
+<p>&emsp;&emsp;而在《4&#x2F;10》之后接上的最后一首歌，名字又一字不差地扣回了印在封面正中央的专辑名——《だから僕は音楽を辞めた》。前面整整十三首歌的倒叙、挣扎、咒骂与怀念，全都是在替这最后的「だから（所以）」攒足情绪；直到最后四分钟题眼落地，内里的叙事闭环、中段的词曲律动接续、外层的发售日期与同名标题，所有齿轮终于在同一个平面上彻底锁死。这种从音乐肌理一直延伸到现实维度的 Meta 式整体感，才真正让它在我眼里从音辞这一首好听的歌，再到「一张好听的日系摇滚唱片」，升格成了一件无可挑剔的艺术品。</p>
+<hr>
+<p>&emsp;&emsp;唱片转完最后一圈，CD 机的读碟声轻轻停下，房间里重新安静下来。</p>
+<p>&emsp;&emsp;或许也可以这么想，这张专辑本身其实就是一个巨大的悖论：一个嘴上说着「所以我放弃了音乐」的年轻人，却在生命的最后四个月里，写出了他这辈子最诚实、最滚烫的十四首歌。或许 Amy 真正放弃的从来就不是音乐本身，而是那个必须被明码标价、被世俗审视、被塞进成功学模具里的「音乐」；正因为他在现实意义上彻底放弃了它，音乐才终于在那个无人知晓的北欧夏天，重新变回了他一个人的救赎。</p>
+<p>&emsp;&emsp;就像加缪笔下把巨石推上山顶的西西弗斯，明知结局是一场徒劳的坠落，却依然选择在走向大海的路上把最后的旋律写完。故事里的少年固然永远留在了 8 月 31 日的海风里，但只要这个世界上还有人愿意静下心来，把这张 CD 从第一秒完整地听到最后一秒，那只装满信笺与夏天的木箱，就依然走在寄往某个人心里的路上。</p>
+<hr>
+<p>&emsp;&emsp;好了最后我们也来一点meta脱离这个故事。</p>
+<p>&emsp;&emsp;我在里面对于商业化的抨击绝对不是针对任何歌手的，我希望我喜欢的每一个歌手都能爆火，专辑都能大卖，只是对这么一种趋势（不管是日音还是国内乃至任何乐坛）感到一定的惋惜。真正还把“专辑”当成“专辑”来创作的创作歌手，真的还存在吗？</p>
+<p>&emsp;&emsp;当然我觉得yorushika或者说拿不拿本身已经算较为纯粹的了，像二人称中存在包括我前面说的 晴る 火星人 等9首商业曲。但当你打开二人称的 32 个信封、顺着 22 首曲目重新聆听时，那些原本绑定在某部动画片头或广告上的熟悉旋律，会在一定程度上剥离出原有的商业记忆，覆写为一名少年在纸页间跌跌撞撞学会写作、学会直面“你（二人称）”的真实生命轨迹。</p>
+<p><img src="/images/yorushika/bookshelf.jpg" alt="个人 CD 与ヨルシカ书柜收藏"></p>
+</div><!-- 初始化AI摘要--><script>document.addEventListener('DOMContentLoaded', function() {
+  if (typeof ChucklePostAI !== 'undefined') {
+    // 获取按钮文本，如果未定义则使用默认值
+    const buttons = [
+      "介绍自己",
+      "来点灵感",
+      "摘要(DeepSeek)🤖"
+    ];
+
+    new ChucklePostAI({
+      el: '#post-ai-container',
+      title_el: '.post-title',
+      summary_directly: false,
+      interface: {
+        name: "sh1nhong-初号机",
+        introduce: "我是文章辅助AI: sh1nhong-初号机，现已搭载 DeepSeek 与 Gemini 双擎，悬停可以选择模型，有什么可以帮到您？😊",
+        version: "deepseek-v4-pro + gemini-2.5-pro",
+        button: buttons
+      }
+    });
+  }
+});
+</script><!-- 传递TOC配置给前端--><script>// 创建全局TOC配置对象
+window.tocConfig = {
+  empty_toc_behavior: "placeholder"
+};
+</script><div class="post-navigation"><div class="post-nav next"><a href="/2026/11/22/%E8%BD%BB%E5%8E%892027%E9%94%90%E8%AF%84/"><span class="nav-label">Next →</span><span class="nav-title">《这本轻小说真厉害！2027》文库部门 Top 20 锐评</span></a></div></div><div class="post-share"><h3 class="share-title">Share this article</h3><div class="share-buttons"><a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=%E7%95%99%E5%9C%A8%E5%85%AB%E6%9C%88%E5%B0%BD%E5%A4%B4%E7%9A%84%E6%9C%A8%E7%AE%B1%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E3%80%8A%E3%81%A0%E3%81%8B%E3%82%89%E5%83%95%E3%81%AF%E9%9F%B3%E6%A5%BD%E3%82%92%E8%BE%9E%E3%82%81%E3%81%9F%E3%80%8B%E6%98%AF%E7%A5%9E%E4%B8%93&amp;url=%2F2026%2F11%2F29%2F%25E3%2581%25A0%25E3%2581%258B%25E3%2582%2589%25E5%2583%2595%25E3%2581%25AF%25E9%259F%25B3%25E6%25A5%25BD%25E3%2582%2592%25E8%25BE%259E%25E3%2582%2581%25E3%2581%259F%2F" target="_blank" rel="noopener"><span>Twitter</span></a><a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=%2F2026%2F11%2F29%2F%25E3%2581%25A0%25E3%2581%258B%25E3%2582%2589%25E5%2583%2595%25E3%2581%25AF%25E9%259F%25B3%25E6%25A5%25BD%25E3%2582%2592%25E8%25BE%259E%25E3%2582%2581%25E3%2581%259F%2F" target="_blank" rel="noopener"><span>Facebook</span></a><a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=%2F2026%2F11%2F29%2F%25E3%2581%25A0%25E3%2581%258B%25E3%2582%2589%25E5%2583%2595%25E3%2581%25AF%25E9%259F%25B3%25E6%25A5%25BD%25E3%2582%2592%25E8%25BE%259E%25E3%2582%2581%25E3%2581%259F%2F" target="_blank" rel="noopener"><span>LinkedIn</span></a><a class="share-btn wechat" href="#" data-wechat="/2026/11/29/%E3%81%A0%E3%81%8B%E3%82%89%E5%83%95%E3%81%AF%E9%9F%B3%E6%A5%BD%E3%82%92%E8%BE%9E%E3%82%81%E3%81%9F/"><span>微信</span></a><a class="share-btn qq" href="https://connect.qq.com/widget/shareqq/index.html?url=%2F2026%2F11%2F29%2F%25E3%2581%25A0%25E3%2581%258B%25E3%2582%2589%25E5%2583%2595%25E3%2581%25AF%25E9%259F%25B3%25E6%25A5%25BD%25E3%2582%2592%25E8%25BE%259E%25E3%2582%2581%25E3%2581%259F%2F&amp;title=%E7%95%99%E5%9C%A8%E5%85%AB%E6%9C%88%E5%B0%BD%E5%A4%B4%E7%9A%84%E6%9C%A8%E7%AE%B1%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E3%80%8A%E3%81%A0%E3%81%8B%E3%82%89%E5%83%95%E3%81%AF%E9%9F%B3%E6%A5%BD%E3%82%92%E8%BE%9E%E3%82%81%E3%81%9F%E3%80%8B%E6%98%AF%E7%A5%9E%E4%B8%93" target="_blank" rel="noopener"><span>QQ</span></a><a class="share-btn weibo" href="https://service.weibo.com/share/share.php?url=%2F2026%2F11%2F29%2F%25E3%2581%25A0%25E3%2581%258B%25E3%2582%2589%25E5%2583%2595%25E3%2581%25AF%25E9%259F%25B3%25E6%25A5%25BD%25E3%2582%2592%25E8%25BE%259E%25E3%2582%2581%25E3%2581%259F%2F&amp;title=%E7%95%99%E5%9C%A8%E5%85%AB%E6%9C%88%E5%B0%BD%E5%A4%B4%E7%9A%84%E6%9C%A8%E7%AE%B1%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E3%80%8A%E3%81%A0%E3%81%8B%E3%82%89%E5%83%95%E3%81%AF%E9%9F%B3%E6%A5%BD%E3%82%92%E8%BE%9E%E3%82%81%E3%81%9F%E3%80%8B%E6%98%AF%E7%A5%9E%E4%B8%93" target="_blank" rel="noopener"><span>微博</span></a><a class="share-btn copy" href="#" data-copy="/2026/11/29/%E3%81%A0%E3%81%8B%E3%82%89%E5%83%95%E3%81%AF%E9%9F%B3%E6%A5%BD%E3%82%92%E8%BE%9E%E3%82%81%E3%81%9F/"><span>Copy Link</span></a></div></div></article></div></main><footer class="footer"><div class="footer-bottom"><div class="footer-copyright">presented by Zimin "shinhong" Liu</div><!-- Footer centered image with link--><div class="footer-image" style="text-align: center; margin: 15px 0;"><a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer"><img src="/images/4.jpg" alt="Footer Image" style="max-width: 100%; height: auto;"/></a></div></div></footer></div>
+<script src="/js/main.js"></script>
+
+<script src="/js/tags.js"></script>
+
+<script src="/js/categories-accordion.js"></script>
+
+<script src="/js/highlight.js"></script>
+
+<script src="/js/load-more.js"></script>
+
+<script src="/js/header-scroll.js"></script>
+
+<script src="/js/toc.js"></script>
+
+<script src="/js/image-zoom.js"></script>
+
+<script src="/js/share.js"></script>
+
+<script src="/js/search.js"></script>
+
+<script src="/js/hide-inline-interaction.js"></script>
+
+<script src="/js/hide-toggle-interaction.js"></script>
+
+<script src="/js/dark-mode-sync.js"></script>
+
+<script src="/js/ai-theme.js"></script>
+
+<script src="/js/loading-animation.js"></script>
+
+<script src="/js/article-modal.js"></script>
+
+<script src="/js/monet-theme.js"></script>
+<script>window.theme = {
+  features: {"dark_mode":true,"smooth_scroll":true,"back_to_top":true,"loading_animation":true,"monet_theme":true,"monet_default_on":true},
+  code_block: {"height_limit":200,"enable_folding":true,"max_height":"300px","show_lang":true},
+  ai_summary: {"enable":true,"api_key":"由Worker后端接管，这里无需填写真实Key","summary_directly":false,"ai_name":"sh1nhong-初号机","ai_introduce":"我是文章辅助AI: sh1nhong-初号机，现已搭载 DeepSeek 与 Gemini 双擎，悬停可以选择模型，有什么可以帮到您？😊","ai_version":"deepseek-v4-pro + gemini-2.5-pro","buttons":["介绍自己","来点灵感","摘要(DeepSeek)🤖","摘要(Gemini)✨"]},
+  categories: {"layout":"accordion","accordion_animation":true,"show_empty_categories":true},
+  article_list: {"card_size":"normal","view_mode":"modal"},
+  monet_fallback: "/images/%E5%BE%A1%E4%B8%89%E5%AE%B6.png"
+};
+</script><script src="/js/postai.js"></script>,<script src="/js/ai.js"></script>,<script src="/js/ai.js"></script>,<script src="/js/postai.js"></script></body></html>
