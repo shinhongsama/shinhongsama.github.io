@@ -1,0 +1,58 @@
+{
+  "title": "B4 右侧氧化铝向左侧玻璃扩展",
+  "cracks": [
+    [
+      "right",
+      7.5,
+      3.0
+    ]
+  ],
+  "mats": [
+    "GLASS",
+    "ALUMINA"
+  ],
+  "target": 0.005,
+  "key": "B_alumina_to_glass",
+  "job": "B_alumina_to_glass",
+  "ell": 0.2,
+  "dt_max": 0.005,
+  "tau": 0.002,
+  "residual": 1e-06,
+  "h": 0.1,
+  "width": 10.0,
+  "height": 6.0,
+  "nodes": 6186,
+  "elements": 6000,
+  "materials": {
+    "GLASS": {
+      "E": 70000.0,
+      "nu": 0.22,
+      "Gc": 0.007646785714285714,
+      "KIc_MPa_sqrt_m": 0.75,
+      "source": "https://d-nb.info/1209655683/34",
+      "table": "Table 1, page 4",
+      "rho_kg_m3": 2500.0
+    },
+    "ALUMINA": {
+      "E": 370000.0,
+      "E_range_MPa": [
+        370000.0,
+        380000.0
+      ],
+      "nu": 0.22,
+      "Gc": 0.041150270270270274,
+      "KIc_MPa_sqrt_m": 4.0,
+      "KIc_range": [
+        4.0,
+        5.0
+      ],
+      "source": "https://www.coorstek.com/media/8909/advanced-alumina-semiconductor-specific-02022.pdf",
+      "table": "2025, 02022 F, page 2, AD-995 column; lower bounds of E and KIc ranges",
+      "rho_kg_m3": 3900.0
+    }
+  },
+  "element": "CPE4T",
+  "units": "mm N MPa; unit out-of-plane thickness",
+  "mechanical_stabilization": false,
+  "subroutine_sha256": "1c6ffa379b8bea6816b6b410f205150bbc5ab370d97bcaff6002c44ae3efaea8"
+}

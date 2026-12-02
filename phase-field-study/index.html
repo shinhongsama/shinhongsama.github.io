@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="theme-color" content="#1a1a1a"><meta name="msapplication-navbutton-color" content="#1a1a1a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>shinhong's blog</title><script>(function() {
+  // 尽早应用暗色模式，防止闪烁
+  var savedDarkMode = localStorage.getItem('darkMode') === 'true';
+  if (savedDarkMode) {
+    document.documentElement.classList.add('dark-mode');
+  }
+})();
+</script><script>(function() {
+  var savedMonet = localStorage.getItem('monetEnabled');
+  var defaultOn = true;
+  var enabled = savedMonet === null ? defaultOn : savedMonet === 'true';
+  if (enabled) {
+    document.documentElement.classList.add('monet-enabled');
+    try {
+      var cached = localStorage.getItem('monetCachedVars');
+      if (cached) {
+        var vars = JSON.parse(cached);
+        var rs = document.documentElement.style;
+        Object.keys(vars).forEach(function(k) { rs.setProperty(k, vars[k]); });
+      }
+    } catch (e) {}
+  }
+})();
+</script><script>(function() {
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('in-modal-iframe', 'monet-in-iframe');
+  }
+})();</script><noscript><style>#loading-overlay { display: none !important; }
+</style></noscript><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><link rel="icon" href="/null">
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="/css/tags.css">
+
+<link rel="stylesheet" href="/css/categories.css">
+
+<link rel="stylesheet" href="/css/categories-accordion.css">
+
+<link rel="stylesheet" href="/css/highlight.css">
+
+<link rel="stylesheet" href="/css/toc.css">
+
+<link rel="stylesheet" href="/css/image-zoom.css">
+
+<link rel="stylesheet" href="/css/share.css">
+
+<link rel="stylesheet" href="/css/mobile-nav.css">
+
+<link rel="stylesheet" href="/css/search.css">
+
+<link rel="stylesheet" href="/css/scrollbar.css">
+
+<link rel="stylesheet" href="/css/timeline.css">
+
+<link rel="stylesheet" href="/css/ai-theme.css">
+
+<link rel="stylesheet" href="/css/loading-animation.css">
+
+<link rel="stylesheet" href="/css/article-modal.css">
+
+<link rel="stylesheet" href="/css/monet-theme.css">
+<!-- 条件加载关于页面样式--><style>:root {
+  --primary-color: #1a1a1a;
+  --secondary-color: #666666;
+  --accent-color: #ff6bee;
+  --background-color: #ffffff;
+  --text-color: #333333;
+  --overlay-color: rgba(0, 0, 0, 0.7);
+  --tag-background-color: #ffffff;
+  --card-background-color: #ffffff;
+}
+</style><link rel="stylesheet" href="https://cdn1.tianli0.top/gh/qxchuckle/Post-Summary-AI/chuckle-post-ai.css"><link rel="stylesheet" href="https://cdn1.tianli0.top/gh/qxchuckle/Post-Summary-AI/chuckle-post-ai.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><meta name="generator" content="Hexo 8.1.1"></head><body><div class="loading-overlay" id="loading-overlay"><div class="loading-spinner"></div></div><script>if (localStorage.getItem('darkMode') === 'true') {
+  document.body.classList.add('dark-mode');
+}
+</script><div id="app"><header class="header navbar-bubble"><nav class="nav"><div class="nav-container"><div class="nav-logo"><a href="/"><span class="nav-title">shinhong's blog</span></a></div><div class="nav-menu"><a class="nav-item" href="/">首页</a><a class="nav-item" href="/about/">关于</a><a class="nav-item" href="/archives/">归档</a><a class="nav-item" href="/categories/">分类</a><a class="nav-item" href="/tags/">标签</a><a class="nav-item" href="/link/">友链</a><div class="nav-item has-submenu"><span class="nav-link">网站</span><div class="submenu"><a class="submenu-item" target="_blank" rel="noopener" href="https://example.com">示例网站</a></div></div><button class="monet-nav-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="false" title="切换莫奈取色渐变背景"><span class="monet-swatches" aria-hidden="true"><span class="monet-swatch-dot"></span><span class="monet-swatch-dot"></span><span class="monet-swatch-dot"></span></span><span class="monet-toggle-label">莫奈取色</span></button><!-- 搜索按钮--><div class="search-toggle"><i class="fas fa-search"></i></div></div><div class="nav-toggle"><span></span><span></span><span></span></div></div></nav></header><div class="search-overlay"><div class="search-container"><div class="search-form"><input class="search-input" type="text" placeholder="搜索文章..."/><div class="search-close">×</div></div><div class="search-results"></div></div></div><main class="main"><div class="post-wrapper"><div class="toc-sidebar"><div class="toc-container"><div class="toc-title">目录</div><div class="toc-content" id="table-of-contents"><!-- Table of contents will be generated by JavaScript--></div></div></div><article class="post-container"><div class="post-header"><div class="post-cover"><img src="/images/phase-field-study/double-crack.webp" alt="两条裂纹会在哪里相遇？我们的相场断裂模拟"/></div><div class="post-meta"><div class="post-category"><a href="/categories/%E7%A7%91%E7%A0%94/">科研</a></div><div class="post-date"><time datetime="2026-12-01T16:00:00.000Z">December 02, 2026</time></div><div class="post-author"><span>By Zimin &quot;shinhong&quot; Liu</span></div></div><h1 class="post-title">两条裂纹会在哪里相遇？我们的相场断裂模拟</h1><div class="post-tags"><a class="tag" href="/tags/%E7%9B%B8%E5%9C%BA%E6%B3%95/">相场法</a><a class="tag" href="/tags/Abaqus/">Abaqus</a></div></div><!-- AI摘要模块容器--><div id="post-ai-container"></div><div class="post-content"><p>把一块带缺口的有机玻璃板上下拉伸，如果再从另一侧切入一条高度错开的裂纹，两条裂纹会各自往前走，还是会转弯相遇？我们用 Abaqus 做了这组计算，也把计算中抽样保存的画面做成了可以拖动的回放。</p>
+<p><a href="/research/phase-field/" target="_top">进入相场断裂研究，查看 11 组算例与交互回放 →</a></p>
+
+<span id="more"></span>
+
+<p>可以先看「C 错列双裂纹」。把进度拖到顶部位移约 0.068 mm，原先分开的两条高损伤带在板中央弯曲相连。同时看下方的反力曲线，试件的承载力在这一段快速下降。只保留右上方那条初始裂纹时，峰值反力约为 204 N，加入左下方裂纹后降到了约 105 N。</p>
+<p>双材料算例中还有一个不同的结果。我们把有机玻璃和钠钙玻璃左右拼接，预裂纹始终从右侧切入。右侧放有机玻璃时，左侧玻璃靠近加载边缘的区域先出现高损伤。把两种材料交换位置后，损伤带在界面附近转向，随后进入有机玻璃。把两个回放放在一起看，比单看最后一帧更容易辨认损伤从哪里开始。</p>
+<p>图中的颜色表示相场损伤程度，变形图按计算得到的实际位移显示。研究页附有材料参数出处、反力曲线和网格对照。单裂纹的网格尺寸从 0.10 mm 减到 0.05 mm 后，峰值反力变化了约 5.6%，这也是我们后续继续细化网格的依据。</p>
+</div><!-- 初始化AI摘要--><script>document.addEventListener('DOMContentLoaded', function() {
+  if (typeof ChucklePostAI !== 'undefined') {
+    // 获取按钮文本，如果未定义则使用默认值
+    const buttons = [
+      "介绍自己",
+      "来点灵感",
+      "摘要(DeepSeek)🤖"
+    ];
+
+    new ChucklePostAI({
+      el: '#post-ai-container',
+      title_el: '.post-title',
+      summary_directly: false,
+      interface: {
+        name: "sh1nhong-初号机",
+        introduce: "我是文章辅助AI: sh1nhong-初号机，现已搭载 DeepSeek 与 Gemini 双擎，悬停可以选择模型，有什么可以帮到您？😊",
+        version: "deepseek-v4-pro + gemini-2.5-pro",
+        button: buttons
+      }
+    });
+  }
+});
+</script><!-- 传递TOC配置给前端--><script>// 创建全局TOC配置对象
+window.tocConfig = {
+  empty_toc_behavior: "placeholder"
+};
+</script><div class="post-navigation"><div class="post-nav next"><a href="/2026/11/29/%E3%81%A0%E3%81%8B%E3%82%89%E5%83%95%E3%81%AF%E9%9F%B3%E6%A5%BD%E3%82%92%E8%BE%9E%E3%82%81%E3%81%9F/"><span class="nav-label">Next →</span><span class="nav-title">留在八月尽头的木箱——为什么《だから僕は音楽を辞めた》是神专</span></a></div></div><div class="post-share"><h3 class="share-title">Share this article</h3><div class="share-buttons"><a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=%E4%B8%A4%E6%9D%A1%E8%A3%82%E7%BA%B9%E4%BC%9A%E5%9C%A8%E5%93%AA%E9%87%8C%E7%9B%B8%E9%81%87%EF%BC%9F%E6%88%91%E4%BB%AC%E7%9A%84%E7%9B%B8%E5%9C%BA%E6%96%AD%E8%A3%82%E6%A8%A1%E6%8B%9F&amp;url=%2Fphase-field-study%2F" target="_blank" rel="noopener"><span>Twitter</span></a><a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=%2Fphase-field-study%2F" target="_blank" rel="noopener"><span>Facebook</span></a><a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=%2Fphase-field-study%2F" target="_blank" rel="noopener"><span>LinkedIn</span></a><a class="share-btn wechat" href="#" data-wechat="/phase-field-study/"><span>微信</span></a><a class="share-btn qq" href="https://connect.qq.com/widget/shareqq/index.html?url=%2Fphase-field-study%2F&amp;title=%E4%B8%A4%E6%9D%A1%E8%A3%82%E7%BA%B9%E4%BC%9A%E5%9C%A8%E5%93%AA%E9%87%8C%E7%9B%B8%E9%81%87%EF%BC%9F%E6%88%91%E4%BB%AC%E7%9A%84%E7%9B%B8%E5%9C%BA%E6%96%AD%E8%A3%82%E6%A8%A1%E6%8B%9F" target="_blank" rel="noopener"><span>QQ</span></a><a class="share-btn weibo" href="https://service.weibo.com/share/share.php?url=%2Fphase-field-study%2F&amp;title=%E4%B8%A4%E6%9D%A1%E8%A3%82%E7%BA%B9%E4%BC%9A%E5%9C%A8%E5%93%AA%E9%87%8C%E7%9B%B8%E9%81%87%EF%BC%9F%E6%88%91%E4%BB%AC%E7%9A%84%E7%9B%B8%E5%9C%BA%E6%96%AD%E8%A3%82%E6%A8%A1%E6%8B%9F" target="_blank" rel="noopener"><span>微博</span></a><a class="share-btn copy" href="#" data-copy="/phase-field-study/"><span>Copy Link</span></a></div></div></article></div></main><footer class="footer"><div class="footer-bottom"><div class="footer-copyright">presented by Zimin "shinhong" Liu</div><!-- Footer centered image with link--><div class="footer-image" style="text-align: center; margin: 15px 0;"><a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer"><img src="/images/4.jpg" alt="Footer Image" style="max-width: 100%; height: auto;"/></a></div></div></footer></div>
+<script src="/js/main.js"></script>
+
+<script src="/js/tags.js"></script>
+
+<script src="/js/categories-accordion.js"></script>
+
+<script src="/js/highlight.js"></script>
+
+<script src="/js/load-more.js"></script>
+
+<script src="/js/header-scroll.js"></script>
+
+<script src="/js/toc.js"></script>
+
+<script src="/js/image-zoom.js"></script>
+
+<script src="/js/share.js"></script>
+
+<script src="/js/search.js"></script>
+
+<script src="/js/hide-inline-interaction.js"></script>
+
+<script src="/js/hide-toggle-interaction.js"></script>
+
+<script src="/js/dark-mode-sync.js"></script>
+
+<script src="/js/ai-theme.js"></script>
+
+<script src="/js/loading-animation.js"></script>
+
+<script src="/js/article-modal.js"></script>
+
+<script src="/js/monet-theme.js"></script>
+<script>window.theme = {
+  features: {"dark_mode":true,"smooth_scroll":true,"back_to_top":true,"loading_animation":true,"monet_theme":true,"monet_default_on":true},
+  code_block: {"height_limit":200,"enable_folding":true,"max_height":"300px","show_lang":true},
+  ai_summary: {"enable":true,"api_key":"由Worker后端接管，这里无需填写真实Key","summary_directly":false,"ai_name":"sh1nhong-初号机","ai_introduce":"我是文章辅助AI: sh1nhong-初号机，现已搭载 DeepSeek 与 Gemini 双擎，悬停可以选择模型，有什么可以帮到您？😊","ai_version":"deepseek-v4-pro + gemini-2.5-pro","buttons":["介绍自己","来点灵感","摘要(DeepSeek)🤖","摘要(Gemini)✨"]},
+  categories: {"layout":"accordion","accordion_animation":true,"show_empty_categories":true},
+  article_list: {"card_size":"normal","view_mode":"modal"},
+  monet_fallback: "/images/%E5%BE%A1%E4%B8%89%E5%AE%B6.png"
+};
+</script><script src="/js/postai.js"></script>,<script src="/js/ai.js"></script>,<script src="/js/ai.js"></script>,<script src="/js/postai.js"></script></body></html>

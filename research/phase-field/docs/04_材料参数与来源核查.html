@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>材料参数与来源核查 · 线弹性相场研究</title><link rel="stylesheet" href="../study.css"></head><body><main><nav class="breadcrumbs" aria-label="页面导航"><a href="/">博客首页</a><a href="../index.html">研究总览</a></nav><h1>材料参数、单位与来源核查</h1>
+<p>本轮选择PMMA（有机玻璃/亚克力）、钠钙玻璃和AD-995氧化铝。它们都是实际存在并广泛使用的材料类别；具体参数属于所引用的文献材料或厂家牌号。两块材料理想粘结的几何是本项目新设计的算例，不代表厂家曾测试过这一接头。</p>
+<h2>1. 实际写入输入文件的值</h2>
+<div class="table-scroll"><table>
+<tr><th>材料</th><th>E / MPa</th><th>ν</th><th>KIC / MPa√m</th><th>Gc / N/mm</th><th>采用方式</th></tr>
+<tr><td>PMMA</td><td>2842</td><td>0.401</td><td>未用KIC换算</td><td>0.77537</td><td>文献Table 2直接给定Gf=775.37 N/m</td></tr>
+<tr><td>钠钙玻璃</td><td>70000</td><td>0.22</td><td>0.75</td><td>0.0076467857</td><td>文献E、ν、KIC，按平面应变换算</td></tr>
+<tr><td>AD-995氧化铝</td><td>370000</td><td>0.22</td><td>4.0</td><td>0.0411502703</td><td>厂家E范围370–380 GPa、KIC范围4–5；分别取下限</td></tr>
+</table></div>
+<p>模型使用mm—N—MPa体系。平面应变下Gc=KIC²(1−ν²)/E；KIC若采用MPa√m，换成Gc的N/mm单位时必须再乘1000。玻璃与陶瓷的Gc是按该线弹性关系推算的数值，未声称是本试件直接测得的相场Gc。</p>
+<p>AD-995的数据范围不能省略。若固定E=370 GPa，而将KIC从4改为5 MPa√m，Gc将从0.04115变为0.06430 N/mm；约增加56%。这种材料离散性可能大于某些网格误差，后续需做材料参数范围分析。取下限是明确的第一轮输入选择，不等于安全设计意义上的保守预测。</p>
+<h2>2. PMMA来源</h2>
+<p>Braun M., Aranda-Ruiz J., Fernández-Sáez J. (2021), *Mixed Mode Crack Propagation in Polymers Using a Discrete Lattice Method*, Polymers 13(8), 1290。</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8071253/">全文与Table 2</a></p>
+<p>本轮采用其PMMA参数组。文献研究方法是离散晶格，本轮是相场有限元；引用其材料表不构成相场算法或新几何的实验验证。PMMA具有温度、加载速率及制造批次依赖，本轮只采用小应变脆性近似；之后若发现显著黏弹/塑性效应，应改变材料模型。</p>
+<h2>3. 钠钙玻璃来源</h2>
+<p>Grujicic等 (2009), *An Improved Mechanical Material Model for Ballistic Soda-Lime Glass*, Journal of Materials Engineering and Performance 18, 1012–1028。</p>
+<p><a href="https://d-nb.info/1209655683/34">原文PDF</a>；<a href="https://d-nb.info/1209655683/34#page=4">核对的第4页Table 1</a>。</p>
+<p>表内弹性模量为70 GPa、泊松比0.22、平均断裂韧度0.75 MPa√m。已经逐项核对PDF表头和单位。本轮没有采用论文中的冲击速率、Weibull缺陷统计、碎裂或单元删除模型。真实玻璃成核对表面缺陷、尺寸和环境十分敏感，理想AT2的强度并不能只靠这三个材料参数自动确定。</p>
+<h2>4. 氧化铝来源</h2>
+<p>CoorsTek, *Advanced Alumina Materials &amp; Manufacturing Processes for Semiconductor*, ©2025, 02022 F，PDF第2页AD-995列。</p>
+<p><a href="https://www.coorstek.com/media/8909/advanced-alumina-semiconductor-specific-02022.pdf">厂家PDF</a>；<a href="https://www.coorstek.com/media/8909/advanced-alumina-semiconductor-specific-02022.pdf#page=2">已核对参数页</a>。</p>
+<p>AD-995为标称99.5%氧化铝；本轮采用E=370 GPa、ν=0.22、KIC=4 MPa√m。厂家表列出范围而非所有制品完全一致的保证值。此前检索到的旧版Advanced Alumina网址读取不稳定，最终来源记录更新为成功下载并实际核对的2025版表；求解使用的数值未变。</p>
+<h2>5. 哪些量没有来自材料参数表</h2>
+<div class="table-scroll"><table>
+<tr><th>量</th><th>本轮值</th><th>性质</th></tr>
+<tr><td>几何W×H</td><td>10×6 mm</td><td>研究者设计；不是论文试件复现</td></tr>
+<tr><td>出平面条件</td><td>平面应变，单位厚度1 mm</td><td>二维近似与反力归一化；不是声称1 mm薄板满足平面应变</td></tr>
+<tr><td>ell</td><td>0.2 mm</td><td>相场正则化长度；影响带宽和成核强度，待标定</td></tr>
+<tr><td>h</td><td>0.1 mm；对照0.05 mm</td><td>有限元离散尺寸</td></tr>
+<tr><td>残余刚度k</td><td>1e-6</td><td>避免零刚度奇异的数值设置</td></tr>
+<tr><td>τ</td><td>0.002；对照另见model.json</td><td>数值相场松弛时间；不是材料实测黏性</td></tr>
+<tr><td>热导率</td><td>Gc·ell</td><td>相场梯度项的热类比系数</td></tr>
+<tr><td>密度×比热</td><td>τGc/ell</td><td>数值相场时间项；不是实际热容量</td></tr>
+<tr><td>界面条件</td><td>共节点、理想粘结</td><td>没有胶层、界面Gc或接触模型</td></tr>
+</table></div>
+<p>文献物理密度仅在materials.json作为来源记录，未用于真实惯性计算。输入里的Density=1是热类比数值设置。</p>
+<h2>6. 避免混淆研究问题</h2>
+<p>真实材料左右交换同时改变E、ν、Gc；这组结果研究的是完整的材料失配。要单独判断杨氏模量的作用，需另建保持ν和Gc不变、仅调整E的机制对照，并明确标为假想材料参数扫描。本轮没有把这种假想参数写成某种真实玻璃。</p>
+<p>正式实验阶段应确定材料牌号、批次、温度、加载速率和试件厚度，独立测量弹性常数与断裂特性，再选择合适的平面应力/平面应变或三维模型。当前参数足以建立有依据的研究起点，尚不足以作特定实物的定量失效预测。</p></main></body></html>

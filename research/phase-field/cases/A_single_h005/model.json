@@ -1,0 +1,40 @@
+{
+  "title": "A 单裂纹 PMMA · 网格细化 h=0.05 mm",
+  "cracks": [
+    [
+      "right",
+      7.5,
+      3.0
+    ]
+  ],
+  "mats": [
+    "PMMA",
+    "PMMA"
+  ],
+  "key": "A_single",
+  "job": "A_single_h005",
+  "ell": 0.2,
+  "dt_max": 0.005,
+  "tau": 0.002,
+  "residual": 1e-06,
+  "h": 0.05,
+  "width": 10.0,
+  "height": 6.0,
+  "target": 0.12,
+  "nodes": 24371,
+  "elements": 24000,
+  "materials": {
+    "PMMA": {
+      "E": 2842.0,
+      "nu": 0.401,
+      "Gc": 0.77537,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8071253/",
+      "table": "Table 2",
+      "rho_kg_m3": 1190.0
+    }
+  },
+  "element": "CPE4T",
+  "units": "mm N MPa; unit out-of-plane thickness",
+  "mechanical_stabilization": false,
+  "subroutine_sha256": "1c6ffa379b8bea6816b6b410f205150bbc5ab370d97bcaff6002c44ae3efaea8"
+}

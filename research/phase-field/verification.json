@@ -1,0 +1,26 @@
+{
+  "elastic": {
+    "expected_N": 3.386566049292241,
+    "actual_N": 3.386566162109375,
+    "relative_error": 3.3313135583412645e-08
+  },
+  "phase": {
+    "max_node_error": 0.0009525814175234126,
+    "expected_fracture_energy_Nmm": 0.7753699968036866,
+    "actual_fracture_energy_Nmm": 0.7773968953918646
+  },
+  "homogeneous_damage": {
+    "expected": 0.2589374981696588,
+    "actual": 0.2589375078678131,
+    "error": 9.698154335158193e-09,
+    "unloaded_phi": 0.2589375078678131
+  },
+  "restart_max_errors": {
+    "u2": 0.0,
+    "RF2": 0.0,
+    "phi_max": 0.0,
+    "phi_min": 0.0,
+    "fracture_energy_Nmm": 0.0
+  },
+  "passed": true
+}

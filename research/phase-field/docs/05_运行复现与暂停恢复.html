@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>运行复现与暂停恢复 · 线弹性相场研究</title><link rel="stylesheet" href="../study.css"></head><body><main><nav class="breadcrumbs" aria-label="页面导航"><a href="/">博客首页</a><a href="../index.html">研究总览</a></nav><h1>运行复现、输出和暂停恢复</h1>
+<h2>1. 目录入口</h2>
+<p>双击根目录index.html查看研究总览；各案例results/replay.html可拖动查看历史帧。HTML、PNG、GIF无需Abaqus许可证即可查看；MP4用浏览器或播放器打开。</p>
+<p>本地计算归档的每个cases/案例名目录保存其inp、UMAT、mesh.json、model.json、ODB、求解日志与原生restart文件。results/data.json含全部保存帧的指标；fields.npz是动画用抽样场；MP4和GIF与本案例放在一起。原始超弹性项目及260915目录保持独立。</p>
+<h2>2. 复现单个案例</h2>
+<p>以下命令在配置好 Fortran 编译器的 Abaqus 命令环境中执行。先将一个完整案例的输入及子程序复制到新的计算目录，用新作业名运行，避免覆盖归档结果。例如在新目录中执行：</p>
+<pre><code>
+abaqus job=A_repeat input=A_single.inp user=pf_linear_at2.for cpus=2 gpus=0 interactive
+
+</code></pre>
+<p>归档中的输入文件是最终求解依据；model.json便于阅读，不能替代inp。通过scripts/build_cases.py生成新参数组合时必须使用新后缀；已有ODB时生成器拒绝覆盖。模型生成器覆盖A/B/C以及V_elastic、V_phase；V_coupled采用保留的验证输入文件复现。</p>
+<h2>3. 后处理</h2>
+<p>普通Python与Abaqus Python用途不同。读取ODB必须用Abaqus Python；画图与编码用本机py -3和FFmpeg。</p>
+<pre><code>
+abaqus python scripts\extract_case.py cases\A_single
+
+py -3 -X utf8 scripts\render_case.py cases\A_single
+
+py -3 -X utf8 scripts\summarize_study.py
+
+</code></pre>
+<p>上述例子从本研究根目录执行。提取脚本假设文件名与model.json内job一致。render需要numpy、matplotlib以及FFmpeg；当前ffmpeg路径写在脚本中，更换电脑时应修改。图中位移使用实际U；各帧坐标尺度和色标不变；没有通过隐藏损伤单元制造裂缝。</p>
+<p>演示从已平衡的预裂纹状态开始，ODB与data.json仍保留预裂纹初始化过程。视频约8帧/秒，是输出帧抽样播放，不是真实裂纹传播速度。热类比NT11代表相场，不能当温度解释。</p>
+<h2>4. 暂停同一个正在运行的进程</h2>
+<p>在该作业目录中使用Abaqus自身的控制命令：</p>
+<pre><code>
+abaqus suspend job=作业名
+
+abaqus resume job=作业名
+
+</code></pre>
+<p>这用于仍存活的作业进程，不能在关机后替代restart；也不保证释放全部进程内存。判断是否生效应看作业状态与日志。没有用任务管理器强杀本轮求解器，也没有为演示暂停而中断正在计算的细网格对照。</p>
+<h2>5. 中断、关机后的原生restart</h2>
+<p>本轮物理案例每25个增量和每步结束保存restart，启用OVERLAY。同一步主要保留最近检查点，不是每一帧都能任意重启；完整检查点可读时，通常需重算检查点之后的最近增量。突然断电或强杀可能损坏未关闭文件，不能保证必然可恢复。保留同名前缀的.res、.mdl、.stt、.prt、.odb、.sim及对应子程序，不要只复制ODB后删除其余文件。</p>
+<p>继续当前未完成分析步时，新建独立的continue_job.inp，最简内容为：</p>
+<pre><code>
+*Heading
+
+Continue the original interrupted analysis
+
+*Restart, read
+
+</code></pre>
+<p>在原作业目录使用新作业名，并指定oldjob：</p>
+<pre><code>
+abaqus job=continue_job oldjob=原作业名 user=pf_linear_at2.for cpus=2 gpus=0 interactive
+
+</code></pre>
+<p>这个最简输入只用于继续被中断的当前步。若后面还需要原计划的Hold等步骤，应在restart输入中重新给出后续步定义，不能假定它们自动带入。若希望从特定步/增量开始、提前结束原步或增加加载步，应明确编写相应restart输入，核对检查点实际存在。完成后的原作业没有剩余加载可继续，想提高终点必须增加新分析步。restart不会自动合并动画；续算结果需要单独提取并按累计位移/步时间整理。</p>
+<p>本轮已在V_restart完成实际原生续算验证：读取V_coupled第1步第20增量，重新给出Unload步骤；与连续运行卸载的21帧比较，位移、反力、相场范围和裂纹能差异见cases/V_restart/results/restart_comparison.json。损伤历史得以保留。该小算例验证不等于突然断电文件损坏等每种情形都已验证。原理与文件要求参照<a href="https://docs.software.vt.edu/abaqusv2026/English/SIMACAEANLRefMap/simaanl-c-restart.htm">Abaqus 2026 Restarting an Analysis</a>。</p>
+<h2>6. 算力与耗时</h2>
+<p>本轮各作业采用2线程CPU，多个独立案例分开执行。UMAT调用、装配、非线性迭代和稀疏线性求解不是全程都能交给显卡；本轮没有声称启用GPU。细网格的主要额外代价是更多未知量及裂纹扩展时的自动增量切回。比较线程数时应使用同一输入和同一编译器环境，以实际墙时判断，不能仅看CPU利用率百分比。</p></main></body></html>
