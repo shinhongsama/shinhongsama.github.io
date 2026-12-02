@@ -1,1 +1,110 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A 单裂纹 PMMA · 最大增量减半的参数与数据 · 线弹性相场研究</title><link rel="stylesheet" href="../../study.css"></head><body><main><nav class="breadcrumbs" aria-label="页面导航"><a href="/">博客首页</a><a href="../../index.html">研究总览</a></nav><h1>A 单裂纹 PMMA · 最大增量减半</h1><p><a href="results/replay.html">查看演化回放</a></p><h2>模型参数</h2><div class="table-scroll"><table><tr><th scope="row">试件宽 × 高</th><td>10 × 6 mm</td></tr><tr><th scope="row">左侧 / 右侧材料</th><td>PMMA / PMMA</td></tr><tr><th scope="row">初始裂纹</th><td>右侧尖端 (x=7.5, y=3) mm</td></tr><tr><th scope="row">单元与数量</th><td>CPE4T，6000 个单元，6186 个节点</td></tr><tr><th scope="row">网格 h / 相场长度 ℓ</th><td>0.1 / 0.2 mm</td></tr><tr><th scope="row">顶部位移终点</th><td>0.12 mm</td></tr><tr><th scope="row">最大增量 / 相场黏性 τ</th><td>0.0025 / 0.002</td></tr><tr><th scope="row">残余刚度系数</th><td>1e-06</td></tr></table></div><h2>计算结果</h2><div class="table-scroll"><table><tr><th scope="row">峰值反力</th><td>237.368 N</td></tr><tr><th scope="row">峰值对应位移</th><td>0.068310 mm</td></tr><tr><th scope="row">φ ≥ 0.9 连到左端时的位移</th><td>0.083489 mm</td></tr><tr><th scope="row">最终反力</th><td>0.334 N</td></tr></table></div><p>反力按出平面厚度 1 mm 计算。</p><nav><a href="model.json">模型参数 JSON</a><a href="results/data.json">逐帧数据 JSON</a><a href="results/final.png">最终相场图</a><a href="../../docs/03_本轮结果与可信性检查.html">可信性检查</a><a href="../../docs/04_材料参数与来源核查.html">材料来源</a></nav></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A · 最大步长减半 · 参数与数据 · shinhong's blog</title>
+  <script>(function(){
+  if(localStorage.getItem('darkMode')==='true'){document.documentElement.classList.add('dark-mode');}
+  var m=localStorage.getItem('monetEnabled');
+  var on=(m===null)?true:(m==='true');
+  if(on){
+    document.documentElement.classList.add('monet-enabled');
+    if(!document.documentElement.classList.contains('dark-mode')){
+      try{var c=localStorage.getItem('monetCachedVars');if(c){var v=JSON.parse(c),rs=document.documentElement.style;Object.keys(v).forEach(function(k){if(k.indexOf('--monet-')===0)rs.setProperty(k,v[k]);});}}catch(e){}
+    }
+  }
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../study.css">
+</head>
+<body>
+  <div id="monet-bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-bubble" aria-label="主导航">
+      <a class="nav-brand" href="/">shinhong's blog</a>
+      <div class="nav-links" id="pf-nav-links">
+        <a href="/">首页</a>
+        <a href="/about/">关于</a>
+        <a href="/archives/">归档</a>
+        <a href="/categories/">分类</a>
+        <a href="/tags/">标签</a>
+        <a href="/link/">友链</a>
+        <a href="../../index.html" class="active">相场研究</a>
+      </div>
+      <div class="nav-actions">
+        <button class="monet-pill" id="pf-monet-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="true" title="切换莫奈取色渐变背景">
+          <span class="monet-swatches" aria-hidden="true">
+            <span class="monet-dot"></span><span class="monet-dot"></span><span class="monet-dot"></span>
+          </span>
+          <span class="monet-label">莫奈取色</span>
+        </button>
+        <button class="mode-btn" id="pf-dark-toggle" type="button" aria-label="切换深色模式" title="切换深色 / 浅色模式">🌙</button>
+        <button class="mobile-menu-btn" id="pf-mobile-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main doc-layout">
+
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="/">博客首页</a><span class="sep">/</span>
+      <a href="../../index.html">相场断裂研究</a><span class="sep">/</span>
+      <span>A · 最大步长减半</span>
+    </nav>
+    <article class="glass-card doc-shell">
+      <h1>A · 最大步长减半</h1>
+      <p class="doc-lead">仅将允许的最大时间增量减半，载荷—位移曲线与基线高度重合，峰值差异仅 +0.013%。</p>
+      <div class="pill-nav" style="margin-bottom:1.5rem;">
+        <a class="pill-link primary-pill" href="results/replay.html">打开交互拖动回放 →</a>
+        <a class="pill-link" href="results/A_single_dt_half.mp4">MP4 视频</a>
+        <a class="pill-link" href="results/A_single_dt_half.gif">GIF 动图</a>
+        <a class="pill-link" href="results/final.png">终态场原图</a>
+      </div>
+
+      <h2>模型与求解参数</h2>
+      <div class="table-scroll"><table>
+        <tr><th scope="row">试件尺寸 W × H</th><td>10 × 6 mm（二维平面应变，单位厚度 1 mm）</td></tr>
+        <tr><th scope="row">左侧 / 右侧材料</th><td>PMMA / PMMA</td></tr>
+        <tr><th scope="row">初始预裂纹</th><td>右侧尖端 (x = 7.5, y = 3) mm</td></tr>
+        <tr><th scope="row">单元与规模</th><td>CPE4T，6000 个单元，6186 个节点</td></tr>
+        <tr><th scope="row">网格 h / 特征长度 ℓ</th><td>0.1 mm / 0.2 mm</td></tr>
+        <tr><th scope="row">顶部位移终点</th><td>0.12 mm</td></tr>
+        <tr><th scope="row">最大步长 / 相场黏性 τ</th><td>0.0025 / 0.002</td></tr>
+        <tr><th scope="row">残余刚度 / 机械稳定化</th><td><code>1e-06</code> / 关闭（<code>ALLSD = 0</code>）</td></tr>
+      </table></div>
+
+      <h2>定量计算指标</h2>
+      <div class="table-scroll"><table>
+        <tr><th scope="row">峰值顶部反力 RF2</th><td>237.368 N</td></tr>
+        <tr><th scope="row">峰值对应位移 U2</th><td>0.068310 mm</td></tr>
+        <tr><th scope="row">φ ≥ 0.9 连通至左端位移</th><td>0.083489 mm</td></tr>
+        <tr><th scope="row">终态顶部反力 RF2</th><td>0.334 N</td></tr>
+        <tr><th scope="row">外力功 / 新增裂纹能</th><td>11.8985 N·mm / 10.0546 N·mm</td></tr>
+        <tr><th scope="row">上下反力最大平衡差</th><td>1.63e-06 N</td></tr>
+      </table></div>
+
+      <div class="pill-nav" style="margin-top:1.5rem;">
+        <a class="pill-link" href="model.json">模型参数 JSON</a>
+        <a class="pill-link" href="results/data.json">逐帧指标 JSON</a>
+        <a class="pill-link" href="../../docs/03_本轮结果与可信性检查.html">定量结果与能量核查</a>
+        <a class="pill-link" href="../../index.html">← 返回研究总览</a>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>presented by Zimin "shinhong" Liu</div>
+    <div class="footer-image">
+      <a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer">
+        <img src="/images/4.jpg" alt="shinhong Bangumi">
+      </a>
+    </div>
+  </footer>
+  <script src="../../theme-sync.js"></script>
+  
+</body>
+</html>

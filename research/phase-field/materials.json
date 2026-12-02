@@ -30,7 +30,7 @@
       5.0
     ],
     "source": "https://www.coorstek.com/media/8909/advanced-alumina-semiconductor-specific-02022.pdf",
-    "table": "2025, 02022 F, page 2, AD-995 column; lower bounds of E and KIc ranges",
+    "table": "02022 F, page 2, AD-995 column; lower bounds of E and KIc ranges",
     "rho_kg_m3": 3900.0
   }
 }

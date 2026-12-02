@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>H1 · 超弹性 AT1 预裂纹大变形（V3.1） · 参数与数据 · shinhong's blog</title>
+  <script>(function(){
+  if(localStorage.getItem('darkMode')==='true'){document.documentElement.classList.add('dark-mode');}
+  var m=localStorage.getItem('monetEnabled');
+  var on=(m===null)?true:(m==='true');
+  if(on){
+    document.documentElement.classList.add('monet-enabled');
+    if(!document.documentElement.classList.contains('dark-mode')){
+      try{var c=localStorage.getItem('monetCachedVars');if(c){var v=JSON.parse(c),rs=document.documentElement.style;Object.keys(v).forEach(function(k){if(k.indexOf('--monet-')===0)rs.setProperty(k,v[k]);});}}catch(e){}
+    }
+  }
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../study.css">
+</head>
+<body>
+  <div id="monet-bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-bubble" aria-label="主导航">
+      <a class="nav-brand" href="/">shinhong's blog</a>
+      <div class="nav-links" id="pf-nav-links">
+        <a href="/">首页</a>
+        <a href="/about/">关于</a>
+        <a href="/archives/">归档</a>
+        <a href="/categories/">分类</a>
+        <a href="/tags/">标签</a>
+        <a href="/link/">友链</a>
+        <a href="../../index.html" class="active">相场研究</a>
+      </div>
+      <div class="nav-actions">
+        <button class="monet-pill" id="pf-monet-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="true" title="切换莫奈取色渐变背景">
+          <span class="monet-swatches" aria-hidden="true">
+            <span class="monet-dot"></span><span class="monet-dot"></span><span class="monet-dot"></span>
+          </span>
+          <span class="monet-label">莫奈取色</span>
+        </button>
+        <button class="mode-btn" id="pf-dark-toggle" type="button" aria-label="切换深色模式" title="切换深色 / 浅色模式">🌙</button>
+        <button class="mobile-menu-btn" id="pf-mobile-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main doc-layout">
+
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="/">博客首页</a><span class="sep">/</span>
+      <a href="../../index.html#hyperelastic">相场断裂研究</a><span class="sep">/</span>
+      <span>H1 · 超弹性 AT1 预裂纹大变形（V3.1）</span>
+    </nav>
+    <article class="glass-card doc-shell">
+      <h1>H1 · 超弹性 AT1 预裂纹大变形（V3.1）</h1>
+      <p class="doc-lead">10 × 5 mm Neo-Hookean 平板含右侧 2.5 mm 分离节点预裂纹，两段加载至 U2 = 2.0 mm，完整呈现裂口大变形张开与 10.86% 宽向自然收缩。</p>
+      <div class="pill-nav" style="margin-bottom:1.5rem;">
+        <a class="pill-link primary-pill" href="results/replay.html">打开交互拖动回放 →</a>
+        <a class="pill-link" href="results/H_V3_1.mp4">MP4 视频</a>
+        <a class="pill-link" href="results/H_V3_1.gif">GIF 动图</a>
+        <a class="pill-link" href="results/final.png">终态场原图</a>
+      </div>
+
+      <h2>模型参数与计算指标</h2>
+      <div class="table-scroll"><table><tr><th scope="row">本构与相场模型</th><td>可压缩 Neo-Hookean 超弹性 + AT1 相场（UHYPER / HETVAL）</td></tr><tr><th scope="row">单元与几何非线性</th><td>CPS4T（平面应力热-力耦合，NLGEOM=YES）</td></tr><tr><th scope="row">试件尺寸 W × H</th><td>10 × 5 mm（出平面默认单位厚度 1 mm）</td></tr><tr><th scope="row">初始预裂纹</th><td>右侧中部 2.5 mm 分离节点预裂纹</td></tr><tr><th scope="row">单元数量</th><td>1250 个四边形单元</td></tr><tr><th scope="row">剪切常数 C10 / 体积柔度 K</th><td>0.01 MPa / 1e-05 MPa⁻¹</td></tr><tr><th scope="row">断裂韧度 Gc / 特征长度 ℓ</th><td>0.1 N/mm / 1.0 mm</td></tr><tr><th scope="row">顶部位移终点 U2</th><td>2 mm</td></tr><tr><th scope="row">最终变形测量</th><td>高度 +40.0%，自由侧边宽向自然收缩 10.86%</td></tr><tr><th scope="row">求解器墙钟耗时</th><td>1271 s（约 21.2 min）</td></tr></table></div>
+
+      <div class="pill-nav" style="margin-top:1.5rem;">
+        <a class="pill-link" href="model.json">模型参数 JSON</a>
+        <a class="pill-link" href="../../docs/03_本轮结果与可信性检查.html">定量结果与能量核查</a>
+        <a class="pill-link" href="../../index.html#hyperelastic">← 返回研究总览</a>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>presented by Zimin "shinhong" Liu</div>
+    <div class="footer-image">
+      <a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer">
+        <img src="/images/4.jpg" alt="shinhong Bangumi">
+      </a>
+    </div>
+  </footer>
+  <script src="../../theme-sync.js"></script>
+  
+</body>
+</html>

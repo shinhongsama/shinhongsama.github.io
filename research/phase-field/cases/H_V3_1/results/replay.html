@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>H1 · 超弹性 AT1 预裂纹大变形（V3.1） · 交互回放 · shinhong's blog</title>
+  <script>(function(){
+  if(localStorage.getItem('darkMode')==='true'){document.documentElement.classList.add('dark-mode');}
+  var m=localStorage.getItem('monetEnabled');
+  var on=(m===null)?true:(m==='true');
+  if(on){
+    document.documentElement.classList.add('monet-enabled');
+    if(!document.documentElement.classList.contains('dark-mode')){
+      try{var c=localStorage.getItem('monetCachedVars');if(c){var v=JSON.parse(c),rs=document.documentElement.style;Object.keys(v).forEach(function(k){if(k.indexOf('--monet-')===0)rs.setProperty(k,v[k]);});}}catch(e){}
+    }
+  }
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../study.css">
+</head>
+<body>
+  <div id="monet-bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-bubble" aria-label="主导航">
+      <a class="nav-brand" href="/">shinhong's blog</a>
+      <div class="nav-links" id="pf-nav-links">
+        <a href="/">首页</a>
+        <a href="/about/">关于</a>
+        <a href="/archives/">归档</a>
+        <a href="/categories/">分类</a>
+        <a href="/tags/">标签</a>
+        <a href="/link/">友链</a>
+        <a href="../../../index.html" class="active">相场研究</a>
+      </div>
+      <div class="nav-actions">
+        <button class="monet-pill" id="pf-monet-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="true" title="切换莫奈取色渐变背景">
+          <span class="monet-swatches" aria-hidden="true">
+            <span class="monet-dot"></span><span class="monet-dot"></span><span class="monet-dot"></span>
+          </span>
+          <span class="monet-label">莫奈取色</span>
+        </button>
+        <button class="mode-btn" id="pf-dark-toggle" type="button" aria-label="切换深色模式" title="切换深色 / 浅色模式">🌙</button>
+        <button class="mobile-menu-btn" id="pf-mobile-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="/">博客首页</a><span class="sep">/</span>
+      <a href="../../../index.html#hyperelastic">相场断裂研究</a><span class="sep">/</span>
+      <a href="../parameters.html">H1 · 超弹性 AT1 预裂纹大变形（V3.1）</a><span class="sep">/</span>
+      <span>交互回放</span>
+    </nav>
+    <section class="glass-card replay-shell">
+      <div class="replay-header">
+        <div>
+          <h1>H1 · 超弹性 AT1 预裂纹大变形（V3.1）</h1>
+          <p class="replay-sub">10 × 5 mm Neo-Hookean 平板含右侧 2.5 mm 分离节点预裂纹，两段加载至 U2 = 2.0 mm，完整呈现裂口大变形张开与 10.86% 宽向自然收缩。</p>
+        </div>
+        <a class="pill-link" href="../parameters.html">参数与定量指标</a>
+      </div>
+
+      <div class="controls">
+        <div class="transport">
+          <button type="button" id="play" aria-pressed="false" aria-controls="frame">播放</button>
+          <button type="button" class="step-btn" id="prev-frame" aria-label="上一帧">‹ 上一帧</button>
+          <button type="button" class="step-btn" id="next-frame" aria-label="下一帧">下一帧 ›</button>
+          <span class="edge-lbl">起始</span>
+          <input id="range" type="range" min="0" max="63" value="0" step="1" aria-label="演化进度" aria-controls="frame">
+          <span class="edge-lbl">终态</span>
+        </div>
+        <output id="label" for="range" aria-live="off"></output>
+        <div id="message" role="status"></div>
+      </div>
+
+      <video id="frame" class="study-movie" data-fps="8" src="H_V3_1.mp4" poster="start.png" width="1280" height="1100" preload="auto" muted playsinline controls aria-label="H1 · 超弹性 AT1 预裂纹大变形（V3.1） 演化回放"></video>
+      <p class="kbd-hint">快捷键：空格键播放/暂停，方向键 ← / → 逐帧步进。</p>
+
+      <nav class="pill-nav">
+        <a class="pill-link" href="H_V3_1.mp4">下载 MP4 视频</a>
+        <a class="pill-link" href="H_V3_1.gif">打开 GIF 动图</a>
+        <a class="pill-link" href="final.png">查看终态原图</a>
+        <a class="pill-link" href="../parameters.html">参数与数据</a>
+        <a class="pill-link primary-pill" href="../../../index.html#hyperelastic">← 返回研究总览</a>
+      </nav>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>presented by Zimin "shinhong" Liu</div>
+    <div class="footer-image">
+      <a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer">
+        <img src="/images/4.jpg" alt="shinhong Bangumi">
+      </a>
+    </div>
+  </footer>
+  <script src="../../../theme-sync.js"></script>
+  <script type="application/json" id="samples">[{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.0,"phi":1.0},{"u2":0.24037499725818634,"phi":1.0},{"u2":0.8403750061988831,"phi":1.0},{"u2":1.4403749704360962,"phi":1.0},{"u2":1.5573749542236328,"phi":1.0},{"u2":1.6002715826034546,"phi":1.0226737260818481},{"u2":1.6023716926574707,"phi":1.046806812286377},{"u2":1.607883334159851,"phi":1.056575059890747},{"u2":1.6164360046386719,"phi":1.0590280294418335},{"u2":1.6286234855651855,"phi":1.0605061054229736},{"u2":1.6414523124694824,"phi":1.0615071058273315},{"u2":1.6542812585830688,"phi":1.0623334646224976},{"u2":1.6671102046966553,"phi":1.0630908012390137},{"u2":1.6799391508102417,"phi":1.0638130903244019},{"u2":1.6927680969238281,"phi":1.0645116567611694},{"u2":1.705596923828125,"phi":1.0651931762695312},{"u2":1.7184258699417114,"phi":1.0658609867095947},{"u2":1.7312548160552979,"phi":1.0665169954299927},{"u2":1.7440837621688843,"phi":1.0671625137329102},{"u2":1.7569127082824707,"phi":1.0677974224090576},{"u2":1.7697415351867676,"phi":1.0684229135513306},{"u2":1.782570481300354,"phi":1.0690399408340454},{"u2":1.7953994274139404,"phi":1.0696483850479126},{"u2":1.8082283735275269,"phi":1.0702484846115112},{"u2":1.8210573196411133,"phi":1.07084059715271},{"u2":1.8338861465454102,"phi":1.0714248418807983},{"u2":1.8467150926589966,"phi":1.0720010995864868},{"u2":1.859544038772583,"phi":1.0725698471069336},{"u2":1.8723729848861694,"phi":1.0731314420700073},{"u2":1.8852019309997559,"phi":1.073686122894287},{"u2":1.8980307579040527,"phi":1.0742342472076416},{"u2":1.9108597040176392,"phi":1.0747761726379395},{"u2":1.9236886501312256,"phi":1.075311541557312},{"u2":1.936517596244812,"phi":1.0758404731750488},{"u2":1.9493465423583984,"phi":1.076363205909729},{"u2":1.9621753692626953,"phi":1.0768792629241943},{"u2":1.9750043153762817,"phi":1.077388882637024},{"u2":1.9878332614898682,"phi":1.0778921842575073},{"u2":2.0,"phi":1.078364610671997}]</script>
+  <script src="../../../player.js"></script>
+</body>
+</html>

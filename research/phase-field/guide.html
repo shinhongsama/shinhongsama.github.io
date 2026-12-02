@@ -1,1 +1,90 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>研究资料 · 线弹性相场研究</title><link rel="stylesheet" href="study.css"></head><body><main><nav class="breadcrumbs" aria-label="页面导航"><a href="/">博客首页</a></nav><h1>研究资料</h1><p><a href="index.html">打开成果总览及全部回放</a></p><ul><li><a href="docs/01_研究方案与实验矩阵.html">研究方案与实验矩阵</a></li><li><a href="docs/02_相场法学习与汇报讲解.html">相场法学习与汇报讲解</a></li><li><a href="docs/03_本轮结果与可信性检查.html">本轮结果与可信性检查</a></li><li><a href="docs/04_材料参数与来源核查.html">材料参数与来源核查</a></li><li><a href="docs/05_运行复现与暂停恢复.html">运行复现与暂停恢复</a></li></ul><h2>汇总数据</h2><nav><a href="summary.json">算例指标</a><a href="materials.json">材料参数</a><a href="verification.json">解析与续算验证</a></nav><p>各算例的参数页收录模型参数和全部已保存帧的指标，演化回放展示其中的抽样帧。</p></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>研究资料与数据索引 · 相场断裂研究 · shinhong's blog</title>
+  <script>(function(){
+  if(localStorage.getItem('darkMode')==='true'){document.documentElement.classList.add('dark-mode');}
+  var m=localStorage.getItem('monetEnabled');
+  var on=(m===null)?true:(m==='true');
+  if(on){
+    document.documentElement.classList.add('monet-enabled');
+    if(!document.documentElement.classList.contains('dark-mode')){
+      try{var c=localStorage.getItem('monetCachedVars');if(c){var v=JSON.parse(c),rs=document.documentElement.style;Object.keys(v).forEach(function(k){if(k.indexOf('--monet-')===0)rs.setProperty(k,v[k]);});}}catch(e){}
+    }
+  }
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="study.css">
+</head>
+<body>
+  <div id="monet-bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-bubble" aria-label="主导航">
+      <a class="nav-brand" href="/">shinhong's blog</a>
+      <div class="nav-links" id="pf-nav-links">
+        <a href="/">首页</a>
+        <a href="/about/">关于</a>
+        <a href="/archives/">归档</a>
+        <a href="/categories/">分类</a>
+        <a href="/tags/">标签</a>
+        <a href="/link/">友链</a>
+        <a href="/research/phase-field/" class="active">相场研究</a>
+      </div>
+      <div class="nav-actions">
+        <button class="monet-pill" id="pf-monet-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="true" title="切换莫奈取色渐变背景">
+          <span class="monet-swatches" aria-hidden="true">
+            <span class="monet-dot"></span><span class="monet-dot"></span><span class="monet-dot"></span>
+          </span>
+          <span class="monet-label">莫奈取色</span>
+        </button>
+        <button class="mode-btn" id="pf-dark-toggle" type="button" aria-label="切换深色模式" title="切换深色 / 浅色模式">🌙</button>
+        <button class="mobile-menu-btn" id="pf-mobile-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main doc-layout">
+
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="/">博客首页</a><span class="sep">/</span>
+      <a href="index.html">相场断裂研究</a><span class="sep">/</span>
+      <span>资料总目录</span>
+    </nav>
+    <article class="glass-card doc-shell">
+      <h1>研究资料与数据索引</h1>
+      <p class="doc-lead">收录超弹性 AT1 与线弹性 AT2 两阶段的方法说明、定量数据核查、材料出处、复现手册以及原始 JSON 指标。</p>
+      <h2>专题文档</h2>
+      <ul>
+        <li><a href="docs/01_研究方案与实验矩阵.html">研究路线与实验设计</a> —— 整体三步走思路、超弹性探索总结与线弹性算例矩阵</li>
+        <li><a href="docs/02_相场法学习与汇报讲解.html">从能量泛函到 Abaqus：相场断裂方法梳理</a> —— 变分推导、AT1/AT2 对比与热—力耦合映射</li>
+        <li><a href="docs/03_本轮结果与可信性检查.html">定量结果、敏感性与能量核查</a> —— 超弹性与 11 组线弹性全表、四项验证与能量/应变诊断</li>
+        <li><a href="docs/04_材料参数与来源核查.html">材料参数、单位换算与文献出处</a> —— 软材料、PMMA、钠钙玻璃与 AD-995 氧化铝参数溯源</li>
+        <li><a href="docs/05_运行复现与暂停恢复.html">本地求解、后处理与原生 *Restart 续算笔记</a> —— 复算命令、渲染流水线与断点恢复说明</li>
+      </ul>
+      <h2>原始结构化数据</h2>
+      <div class="pill-nav">
+        <a class="pill-link" href="summary.json">算例汇总指标 summary.json</a>
+        <a class="pill-link" href="materials.json">材料参数表 materials.json</a>
+        <a class="pill-link" href="verification.json">解析与续算验证 verification.json</a>
+        <a class="pill-link primary-pill" href="index.html">返回研究总览 →</a>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>presented by Zimin "shinhong" Liu</div>
+    <div class="footer-image">
+      <a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer">
+        <img src="/images/4.jpg" alt="shinhong Bangumi">
+      </a>
+    </div>
+  </footer>
+  <script src="theme-sync.js"></script>
+  
+</body>
+</html>

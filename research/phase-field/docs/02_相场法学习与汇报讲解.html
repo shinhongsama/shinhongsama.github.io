@@ -1,73 +1,144 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>相场法学习与汇报讲解 · 线弹性相场研究</title><link rel="stylesheet" href="../study.css"></head><body><main><nav class="breadcrumbs" aria-label="页面导航"><a href="/">博客首页</a><a href="../index.html">研究总览</a></nav><h1>从能量到Abaqus：相场断裂的学习讲解</h1>
-<h2>1. 一段可以在汇报开头讲的话</h2>
-<p>拉伸材料会储存弹性能。裂纹增长可以释放其中一部分能量，但产生新的裂面也需要消耗能量。相场法把很尖的裂缝用一条连续损伤带表示，并同时求位移和损伤：既要满足力平衡，也要满足能量驱动的损伤演化。这样无需事先规定后续裂纹路径，裂纹相遇、偏转或分支可以在网格上通过场变量的变化表达出来。</p>
-<p>这不意味着求解完全没有数值困难，也不意味着红色损伤带就是一个几何空洞。方法、离散误差和材料参数都要分别验证。</p>
-<h2>2. 首先分清六个量</h2>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从能量泛函到 Abaqus：相场断裂方法梳理 · 相场断裂研究 · shinhong's blog</title>
+  <script>(function(){
+  if(localStorage.getItem('darkMode')==='true'){document.documentElement.classList.add('dark-mode');}
+  var m=localStorage.getItem('monetEnabled');
+  var on=(m===null)?true:(m==='true');
+  if(on){
+    document.documentElement.classList.add('monet-enabled');
+    if(!document.documentElement.classList.contains('dark-mode')){
+      try{var c=localStorage.getItem('monetCachedVars');if(c){var v=JSON.parse(c),rs=document.documentElement.style;Object.keys(v).forEach(function(k){if(k.indexOf('--monet-')===0)rs.setProperty(k,v[k]);});}}catch(e){}
+    }
+  }
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../study.css">
+</head>
+<body>
+  <div id="monet-bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-bubble" aria-label="主导航">
+      <a class="nav-brand" href="/">shinhong's blog</a>
+      <div class="nav-links" id="pf-nav-links">
+        <a href="/">首页</a>
+        <a href="/about/">关于</a>
+        <a href="/archives/">归档</a>
+        <a href="/categories/">分类</a>
+        <a href="/tags/">标签</a>
+        <a href="/link/">友链</a>
+        <a href="../index.html" class="active">相场研究</a>
+      </div>
+      <div class="nav-actions">
+        <button class="monet-pill" id="pf-monet-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="true" title="切换莫奈取色渐变背景">
+          <span class="monet-swatches" aria-hidden="true">
+            <span class="monet-dot"></span><span class="monet-dot"></span><span class="monet-dot"></span>
+          </span>
+          <span class="monet-label">莫奈取色</span>
+        </button>
+        <button class="mode-btn" id="pf-dark-toggle" type="button" aria-label="切换深色模式" title="切换深色 / 浅色模式">🌙</button>
+        <button class="mobile-menu-btn" id="pf-mobile-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main doc-layout">
+
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="/">博客首页</a><span class="sep">/</span>
+      <a href="../index.html">相场断裂研究</a><span class="sep">/</span>
+      <span>从能量泛函到 Abaqus：相场断裂方法梳理</span>
+    </nav>
+    <article class="glass-card doc-shell">
+      <h1>从能量泛函到 Abaqus：相场断裂方法梳理</h1>
+      <p class="doc-lead">裂纹往前走，本质上是一笔能量账——把尖锐裂面写成连续场变量之后，方程怎么推、Abaqus 里又到底在算什么？</p>
+      
+<h2>一、直觉：为什么用相场法模拟断裂？</h2>
+<p>拉伸一块材料，外力做的功一部分变成材料内部的弹性应变能攒了起来。如果此时裂纹往前多长出一小段，周围材料卸载会释放一部分弹性能，但撕开新的自由表面也需要消耗对应的断裂表面能。裂纹什么时候动、往哪儿拐，本质上就是这两笔能量之间的竞争。</p>
+<p>经典线弹性断裂力学把裂纹当作几何上无限尖锐的间断面，在有限元里要不断追踪裂尖奇异性、重新剖分网格，遇到裂纹分叉、偏转或者两条裂纹迎面汇合时处理起来相当棘手。<strong>相场法（Phase-Field Method）</strong>换了一个巧妙的思路：引入一个连续的标量损伤场 <code>φ</code>（或记作 <code>d</code>，0 表示完好，1 表示完全损伤），把一条几何上零宽度的裂纹“抹平”成一条宽度由特征长度 <code>ℓ</code> 控制的窄损伤带。这样只需在同一套固定网格上同时求解位移场和相场，裂纹起裂、转向、分支与汇合就能由能量极小化自然涌现。</p>
+
+<h2>二、先理清六个最常混淆的物理与数值量</h2>
 <div class="table-scroll"><table>
-<tr><th>量</th><th>含义</th><th>本轮单位或范围</th><th>常见误解</th></tr>
-<tr><td>E</td><td>未损伤材料的杨氏模量，决定弹性刚度</td><td>MPa=N/mm²</td><td>大E不等于难以断裂</td></tr>
-<tr><td>Gc</td><td>单位新裂纹面积的临界能量释放率</td><td>N/mm=1000 J/m²</td><td>不等于抗拉强度</td></tr>
-<tr><td>KIC</td><td>I型临界应力强度因子</td><td>MPa√m或MPa√mm</td><td>两个长度单位不能直接混用</td></tr>
-<tr><td>φ或d</td><td>连续损伤变量</td><td>0完整，1高度损伤</td><td>不表示温度、裂口宽度或断裂概率</td></tr>
-<tr><td>ell</td><td>裂纹正则化长度，影响带宽和强度</td><td>mm</td><td>不是网格尺寸；不应随网格随意改变</td></tr>
-<tr><td>h</td><td>有限元网格尺寸</td><td>mm</td><td>网格更细不自动意味着物理模型更准确</td></tr>
+  <tr><th>符号</th><th>物理 / 数值含义</th><th>本文单位</th><th>理解要点</th></tr>
+  <tr><td><code>E</code></td><td>未损伤基体的杨氏模量（弹性刚度）</td><td>MPa (= N/mm²)</td><td>刚度大只说明不易变形，不代表耐断裂</td></tr>
+  <tr><td><code>Gc</code></td><td>临界能量释放率（单位面积裂面耗能）</td><td>N/mm (= 1000 J/m²)</td><td>表征抗裂纹扩展的韧度，与抗拉强度概念不同</td></tr>
+  <tr><td><code>KIC</code></td><td>I 型临界应力强度因子</td><td>MPa√m</td><td>与 <code>Gc</code> 换算时须统一长度量纲（平面应变需乘 <code>1 − ν²</code>）</td></tr>
+  <tr><td><code>φ</code> / <code>d</code></td><td>连续相场损伤变量</td><td>无量纲 [0, 1]</td><td>代表局部刚度退化程度，不是温度，也不自动删单元</td></tr>
+  <tr><td><code>ℓ</code></td><td>裂纹相场特征长度</td><td>mm</td><td>同时影响损伤带宽度与名义成核强度，属于模型参数而非网格尺寸</td></tr>
+  <tr><td><code>h</code></td><td>有限元单元特征尺寸</td><td>mm</td><td>需要足够小以分辨 <code>ℓ</code>（通常 <code>h ≤ ℓ/2</code> 起步并做多档细化）</td></tr>
 </table></div>
-<p>平面应变下E&#x27;=E/(1-ν²)，Gc=KIC²/E&#x27;；平面应力下E&#x27;=E。若KIC用MPa√m、E用MPa，则Gc[N/mm]=1000·KIC²(1-ν²)/E。玻璃算例为1000×0.75²×(1-0.22²)/70000≈0.00764679 N/mm。PMMA直接使用文献材料表中的0.77537 N/mm。</p>
-<h2>3. 从尖锐裂纹到连续损伤带</h2>
-<p>尖锐裂纹理论的能量可写成“材料体内储能 + Gc×裂面面积 − 外力做功”。难点在于裂面未知，而且可能增长或分叉。</p>
-<p>正则化将裂面项改写为体积分。AT2的裂纹密度为：</p>
-<div style="overflow-x:auto;padding:18px;background:white"><img style="max-width:100%;height:auto" src="../figures/02_equation_1.svg" alt="\gamma_\ell(d,\nabla d)=\frac{d^2}{2\ell}+\frac{\ell}{2}|\nabla d|^2."></div>
-<p>第一项抑制大范围损伤，第二项抑制无限尖锐的跳变，两者竞争产生有限宽度的带。在无载荷的一维无限域中，固定裂面d(0)=1，AT2平衡剖面为d(x)=exp(-|x|/ell)。这个简单例子是检验相场代码的直接办法，而不是靠动画是否像裂纹判断。</p>
-<p>相场路线的早期数值基础可读<a href="https://ms.mcmaster.ca/~bourdinb/downloads/Bourdin-Francfort-EtAl-2000a.pdf">Bourdin、Francfort与Marigo，2000</a>。阅读时关注把未知裂面转化为场变量的思路，不必一开始深入全部收敛证明。</p>
-<h2>4. 线弹性与损伤怎样耦合</h2>
-<p>小应变ε=sym(∇u)。各向同性未损伤能量为ψ₀=λ(tr ε)²/2+μ ε:ε，其中μ=E/[2(1+ν)]、K=E/[3(1-2ν)]。为区分张开与体积压缩，本轮采用体积—偏分解：</p>
-<div style="overflow-x:auto;padding:18px;background:white"><img style="max-width:100%;height:auto" src="../figures/02_equation_2.svg" alt="\psi^+=\frac{K}{2}\langle\mathrm{tr}\varepsilon\rangle_+^2+\mu\,\varepsilon_{dev}:\varepsilon_{dev},\qquad  \psi^-=\frac{K}{2}\langle\mathrm{tr}\varepsilon\rangle_-^2."></div>
-<p>退化函数g(d)=(1-d)²+k，k=1e-6避免完全零刚度。总能量写为：</p>
-<div style="overflow-x:auto;padding:18px;background:white"><img style="max-width:100%;height:auto" src="../figures/02_equation_3.svg" alt="\Pi=\int_\Omega\left[g(d)\psi^+(\varepsilon)+\psi^-(\varepsilon)+G_c\gamma_\ell(d,\nabla d)\right]dV-W_{ext}."></div>
-<p>这里压缩体积能不退化，但偏应变能仍可驱动损伤；因此不能把这类分解概括成“所有压缩状态绝不会损伤”。这也不是完整的裂面接触模型。分解依据参见<a href="https://doi.org/10.1016/j.jmps.2009.04.011">Amor、Marigo与Maurini，2009</a>；谱分解是可另行对照的选择。</p>
-<h2>5. 把变分推导写给导师看</h2>
-<p>先对位移u作变化，得到弱式∫σ:δε dV=δWext，其中σ=g(d)∂ψ⁺/∂ε+∂ψ⁻/∂ε；积分分部得到∇·σ=0，以及位移/力边界条件。</p>
-<p>再对d作变化，AT2弱式为：</p>
-<div style="overflow-x:auto;padding:18px;background:white"><img style="max-width:100%;height:auto" src="../figures/02_equation_4.svg" alt="\int_\Omega\left[\left(-2(1-d)\psi^++\frac{G_c}{\ell}d\right)\delta d+G_c\ell\nabla d\cdot\nabla\delta d\right]dV=0."></div>
-<p>若系数随材料变化，强式中的梯度项是<strong>∇·(Gc ell ∇d)</strong>，不能随意把Gc提出散度。界面上的连续条件由这个弱式决定。</p>
-<p>为描述损伤历史，本轮使用H(x,t)=max历史ψ⁺。再加入用于数值计算的相场正则化时间τ，实际求解：</p>
-<div style="overflow-x:auto;padding:18px;background:white"><img style="max-width:100%;height:auto" src="../figures/02_equation_5.svg" alt="\frac{\tau G_c}{\ell}\dot d=\nabla\cdot(G_c\ell\nabla d)+2(1-d)H-\frac{G_c}{\ell}d."></div>
-<p>无惯性力平衡与这条相场方程同步求解。τ不是材料表的真实黏弹性参数；改变τ可能改变峰值和扩展过程，必须检查敏感性。H不减并不自动构成逐节点d不减约束的严格证明，结果需要监测d回落；如需严格不可逆，可研究主动集/变分不等式方法。</p>
-<p>历史场及交替求解阅读<a href="https://www.sciencedirect.com/science/article/pii/S0045782510001283">Miehe、Hofacker与Welschinger，2010</a>。把历史场的目的、算法近似和严格约束分开理解。</p>
-<h2>6. AT1与AT2应怎样比较</h2>
-<p>共同形式是γ=[w(d)/ell+ell|∇d|²]/(4cw)，cw=∫₀¹√w(s)ds。AT1的w=d、cw=2/3；AT2的w=d²、cw=1/2。</p>
+<p>在 <code>mm–N–MPa</code> 单位制下，平面应变等效模量为 <code>E' = E / (1 − ν²)</code>，由 <code>KIC</code>（单位 <code>MPa√m</code>）换算为 <code>Gc</code>（单位 <code>N/mm</code>）时关系为 <code>Gc = 1000 · KIC² (1 − ν²) / E</code>。例如钠钙玻璃取 <code>E = 70000 MPa</code>、<code>ν = 0.22</code>、<code>KIC = 0.75 MPa√m</code>，即可算出 <code>Gc ≈ 0.007647 N/mm</code>。</p>
+
+<h2>三、从尖锐裂纹到正则化能量泛函</h2>
+<p>Griffith 脆性断裂的能量视角可以写作“体弹性能 + <code>Gc × 裂面面积</code> − 外力功”。Bourdin、Francfort 与 Marigo 提出的变分正则化方案，将难以追踪的面积分改写为相场裂纹密度函数 <code>γℓ</code> 的体积分。对经典 <strong>AT2</strong> 模型，裂纹密度为：</p>
+<div class="eq-box"><img src="../figures/02_equation_1.svg" alt="AT2 裂纹密度泛函"></div>
+<p>式子里的两项正好互相制衡：第一项 <code>d²/(2ℓ)</code> 惩罚大面积弥散损伤，第二项 <code>(ℓ/2)|∇d|²</code> 惩罚过于陡峭的场跳变，两者平衡后自然形成有限宽度的损伤带。在无载荷的一维无限域中固定 <code>d(0) = 1</code>，AT2 具有简洁的解析剖面 <code>d(x) = exp(−|x|/ℓ)</code>（有限长 <code>L</code> 时为双曲余弦 <code>cosh((L−x)/ℓ) / cosh(L/ℓ)</code>），这成了检验相场梯度项实现是否准确的天然试金石。</p>
+
+<h2>四、应变能分解与力—损伤耦合</h2>
+<p>如果把全部弹性应变能都直接乘以退化函数 <code>g(d)</code>，材料在受压时也会“裂开”并发生裂面相互穿透。为区分拉胀与压缩，线弹性阶段采用 Amor 等提出的<strong>体积—偏应变能分解</strong>：</p>
+<div class="eq-box"><img src="../figures/02_equation_2.svg" alt="Amor 体积偏应变能分解"></div>
+<p>其中压缩体积能 <code>ψ⁻</code> 保持完整刚度，而拉伸体积能与偏应变能之和 <code>ψ⁺</code> 乘以退化函数 <code>g(d) = (1 − d)² + k</code>（取极小残余刚度 <code>k = 10⁻⁶</code> 防止刚度矩阵奇异）。由此得到系统总势能泛函：</p>
+<div class="eq-box"><img src="../figures/02_equation_3.svg" alt="相场总能量泛函"></div>
+<p>需要留意的是，体积—偏分解保证了静水压缩不退化，但纯剪或受压下的偏应变能 <code>μ ε_dev : ε_dev</code> 依然可以驱动损伤；若研究拉压强烈交替的复杂多轴问题，后续也可与谱分解方案进行对比。</p>
+
+<h2>五、变分控制方程与异质界面连续性</h2>
+<p>对位移 <code>u</code> 取变分即得到标准静力平衡弱形式 <code>∫ σ : δε dV = δW_ext</code>（其中 <code>σ = g(d)∂ψ⁺/∂ε + ∂ψ⁻/∂ε</code>）；对相场 <code>d</code> 取变分，则得到 AT2 损伤演化的弱形式：</p>
+<div class="eq-box"><img src="../figures/02_equation_4.svg" alt="AT2 相场变分弱形式"></div>
+<p>这一步有一个非常关键的细节：当试件由两种不同材料拼接而成时，断裂韧度 <code>Gc</code> 在界面两侧发生跳变，此时强形式中的扩散项必须保留在散度内部写作 <strong><code>∇·(Gcℓ ∇d)</code></strong>，而不能把 <code>Gc</code> 提到散度外边。这样在共节点有限元离散下，界面两侧的相场通量自然满足能量弱形式要求。</p>
+<p>再引入 Miehe 等提出的历史场 <code>H(x, t) = max_{s ≤ t} ψ⁺(x, s)</code> 防止卸载时裂纹愈合，并加入小量相场松弛时间 <code>τ</code> 帮助平滑强软化段的数值演化，最终在求解器里实际求解的控制方程为：</p>
+<div class="eq-box"><img src="../figures/02_equation_5.svg" alt="历史场与黏性正则化相场控制方程"></div>
+
+<h2>六、AT1 与 AT2：两套模型的取舍</h2>
+<p>两类经典相场模型可以统一写成 <code>γℓ = [w(d)/ℓ + ℓ|∇d|²] / (4 c_w)</code>，差异在于局部耗散函数 <code>w(d)</code>：</p>
 <div class="table-scroll"><table>
-<tr><th>项目</th><th>AT1</th><th>AT2</th></tr>
-<tr><td>裂纹密度</td><td>3/8·[d/ell+ell</td><td>∇d</td><td>²]</td><td>1/2·[d²/ell+ell</td><td>∇d</td><td>²]</td></tr>
-<tr><td>均匀拉伸起始</td><td>存在无损弹性阈值，需要正确处理损伤下界</td><td>经典形式没有严格无损阈值，微小载荷即可有微小损伤</td></tr>
-<tr><td>1D孤立裂面理想剖面</td><td>有限支撑抛物线型，需不可逆/下界约束</td><td>指数衰减</td></tr>
-<tr><td>本项目用途</td><td>与原超弹性AT1衔接，后续对照</td><td>本轮独立线弹性基线与解析验证</td></tr>
+  <tr><th>对比维度</th><th>AT1 模型（超弹性阶段）</th><th>AT2 模型（线弹性基线）</th></tr>
+  <tr><td>局部函数与裂纹密度</td><td><code>w(d) = d</code>，<code>γℓ = (3/8)·[d/ℓ + ℓ|∇d|²]</code></td><td><code>w(d) = d²</code>，<code>γℓ = (1/2)·[d²/ℓ + ℓ|∇d|²]</code></td></tr>
+  <tr><td>起裂特性</td><td>存在明确的无损弹性阶段，达到阈值 <code>H_min = 3Gc/(16ℓ)</code> 后起裂</td><td>无严格零损伤阈值，微小载荷即伴随微量弥散退化</td></tr>
+  <tr><td>一维孤立裂面剖面</td><td>有限支撑抛物线型，需正确处理下界与不可逆约束</td><td>光滑指数 / 双曲余弦衰减，便于直接解析对标</td></tr>
+  <tr><td>本项目角色</td><td>衔接 Neo-Hookean 大变形软材料（<code>UHYPER + HETVAL</code>）</td><td>独立编写全耦合 <code>UMAT</code>，建立基准验证与多场景对照</td></tr>
 </table></div>
-<p>选AT2不是声称它比AT1更准确。两者改变了模型，比较必须固定材料、几何、网格和其余控制；小的数值收敛误差也不代表强度已被正确标定。ell与强度的联系需结合所选模型、分解和约束讨论，不能把ell只当画图带宽。</p>
-<h2>7. Abaqus里实际计算的是什么</h2>
+
+<h2>七、Abaqus 热—力类比背后到底在算什么</h2>
+<p>Abaqus 标准热—力耦合单元（<code>CPE4T</code> / <code>CPS4T</code>）自带位移和温度两套节点自由度，而瞬态热传导方程在数学结构上与相场演化方程完全同构。借助这一思路（参见 Navidtehrani 等的框架），我们在自主编写的 <code>pf_linear_at2.for</code> 中建立了逐项一一对应的全耦合映射：</p>
 <div class="table-scroll"><table>
-<tr><th>代码/输入项</th><th>数学含义</th></tr>
-<tr><td>CPE4T中的位移自由度1、2</td><td>u₁、u₂</td></tr>
-<tr><td>温度自由度11，输出NT11</td><td>相场d；没有真实温度过程</td></tr>
-<tr><td>UMAT的STRESS、DDSDDE</td><td>退化后的应力及力学切线</td></tr>
-<tr><td>DDSDDT</td><td>∂σ/∂d</td></tr>
-<tr><td>RPL</td><td>2(1-d)H-Gc d/ell，相场源项</td></tr>
-<tr><td>DRPLDE、DRPLDT</td><td>源项对应变和d的导数</td></tr>
-<tr><td>Conductivity=Gc ell</td><td>相场梯度项系数</td></tr>
-<tr><td>Density=1、Specific Heat=τGc/ell</td><td>数值相场时间项；不是材料真实热容</td></tr>
-<tr><td>SDV1、SDV2、SDV3</td><td>历史H、当前ψ⁺、原始积分点d</td></tr>
-<tr><td>SDV4、SDV5、SDV6</td><td>g、ψ⁻、当前退化弹性能密度</td></tr>
+  <tr><th>Abaqus 变量 / 关键字</th><th>在相场断裂模型中的数学角色</th></tr>
+  <tr><td>位移自由度 <code>U1, U2</code></td><td>二维平面位移场 <code>u₁, u₂</code></td></tr>
+  <tr><td>温度自由度 <code>NT11</code></td><td>节点相场损伤 <code>φ</code>（仅借用自由度，不涉及真实传热）</td></tr>
+  <tr><td><code>STRESS</code> / <code>DDSDDE</code></td><td>退化应力张量 <code>σ</code> 与一致力学切线刚度 <code>∂σ/∂ε</code></td></tr>
+  <tr><td><code>DDSDDT</code></td><td>力学—损伤交叉耦合导数 <code>∂σ/∂d = −2(1−d) σ⁺</code></td></tr>
+  <tr><td><code>RPL</code> / <code>DRPLDT</code> / <code>DRPLDE</code></td><td>相场源项 <code>2(1−d)H − Gc·d/ℓ</code> 及其对 <code>d</code> 和 <code>ε</code> 的解析偏导</td></tr>
+  <tr><td><code>Conductivity = Gc·ℓ</code></td><td>相场梯度扩散系数，确保双材料界面弱式通量连续</td></tr>
+  <tr><td><code>Density = 1</code>，<code>Specific Heat = τGc/ℓ</code></td><td>相场松弛时间项系数，控制强软化段演化步稳健性</td></tr>
+  <tr><td><code>SDV1 – SDV6</code></td><td>依次存储历史场 <code>H</code>、当前 <code>ψ⁺</code>、积分点 <code>d</code>、退化因子 <code>g</code>、<code>ψ⁻</code> 与弹性能密度</td></tr>
 </table></div>
-<p>热传导类比的实现思路见<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8070186/">Navidtehrani等，2021</a>。本轮是独立实现，使用其数学思路，并没有把其完整代码作为已验证黑箱。接口依据<a href="https://docs.software.vt.edu/abaqusv2026/English/SIMACAESUBRefMap/simasub-c-umat.htm">Abaqus 2026 UMAT文档</a>。</p>
-<p>每个加载增量中求解器试算位移和相场、组装残差/切线并迭代，失败时缩小增量。一个分析步可以有数百个增量，一个增量又有多次迭代；输出帧只是选中的已保存状态。“100帧”不等于“只有100次计算”。当前伪时间也不能当作真实裂纹速度。</p>
-<h2>8. 汇报中应主动回答的疑问</h2>
-<p><strong>为什么裂纹会向某个方向走？</strong> 位移场、边界和材料分布决定驱动力，裂纹密度项惩罚新增损伤；离散算法求得的演化体现这些竞争。并非程序预先给每一步指定裂纹方向，但路径可能受网格和局部极小解影响。</p>
-<p><strong>为什么细网格不一定更快或更好看？</strong> 固定ell时细化h能更好分辨损伤带，却增加自由度；如果同时减小ell，则材料模型的局部强度和裂纹带宽也变了，不能称作纯网格收敛。</p>
-<p><strong>为什么有红带却没有白色裂缝？</strong> 相场降低单元刚度，不自动创建新的自由边界。原始切口有真实几何间隙，新增红带仍是网格。不能靠隐藏红色单元伪造开裂结果。</p>
-<p><strong>为什么只看φmax不够？</strong> 预裂面规定φ=1，从初始状态开始最大值就等于1。应追踪与预裂纹相连的高损伤区、前沿和反力变化。</p>
-<p><strong>为什么两种材料位置交换不是等价的？</strong> 裂尖最初位于不同材料，储能、韧度、泊松效应及界面失配共同改变过程。真实材料组合不能只用E大小解释。</p>
-<p><strong>怎样证明双裂纹有干涉？</strong> 与仅保留其中一条裂纹的同位置控制比较，相同载荷或位移下观察驱动力、前沿和路径。仅展示两条裂纹一起变红不能证明相互增强。</p>
-<p><strong>什么才算结果可信？</strong> 解析算例验证方程与实现，离散/正则化对照验证数值稳定性，同几何同加载的实验比较检验材料模型。三个层次不能互相替代。</p>
-<h2>9. 建议的10分钟汇报结构</h2>
-<p>1分钟说明研究问题；2分钟用储能与裂面能解释相场；2分钟给出总能量、力平衡和相场方程；1分钟解释NT11与代码；2分钟展示单裂纹/双材料/双裂纹结果；1分钟展示验证和误差；1分钟说明结论与下一轮单变量研究。</p>
-<p>建议自己完成三道题：推导上述AT2弱式；手算玻璃KIC到Gc的换算；说明为什么改变ell和h不是同一回事。能不看稿讲清这三点，比背诵整段子程序更有助于汇报。</p></main></body></html>
+
+<h2>八、读懂仿真结果时的几个核心直觉</h2>
+<ul>
+  <li><strong>为什么红带里没有“裂开的白缝”？</strong> 初始预裂纹因为拆开了上下节点，拉伸时会真实张开形成白色空隙；而后续扩展出的红色区域仍由连续有限元网格构成，靠刚度退化来等效位移跳跃，我们刻意保留原始网格而不靠隐藏单元伪造视觉裂口。</li>
+  <li><strong>为什么不能只盯全局 <code>φmax</code>？</strong> 预裂面在零载荷平衡步就已设为 <code>φ = 1</code>，整个过程全局最大值始终接近 1；真正反映扩展进度的是<strong>与预裂纹连通的高损伤区前沿</strong>以及宏观反力—位移曲线的峰后跌落。</li>
+  <li><strong>为什么看懂一个算例要分三层检验？</strong> 解析算例检验方程和代码写得对不对；网格、步长和黏性敏感性检验数值解稳不稳；同几何同加载的物理试验对照检验本构和 <code>ℓ</code> 标得准不准。三层验证各有分工，缺一不可。</li>
+</ul>
+
+      <hr style="border:none;border-top:1px solid var(--border-color);margin:2.2rem 0 1.4rem;">
+      <nav class="pill-nav" aria-label="专题切换"><a class="pill-link" href="01_研究方案与实验矩阵.html">研究路线</a><a class="pill-link primary-pill" href="02_相场法学习与汇报讲解.html">方法梳理</a><a class="pill-link" href="03_本轮结果与可信性检查.html">定量结果</a><a class="pill-link" href="04_材料参数与来源核查.html">材料出处</a><a class="pill-link" href="05_运行复现与暂停恢复.html">复现与续算</a><a class="pill-link" href="../index.html">← 返回研究总览</a></nav>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>presented by Zimin "shinhong" Liu</div>
+    <div class="footer-image">
+      <a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer">
+        <img src="/images/4.jpg" alt="shinhong Bangumi">
+      </a>
+    </div>
+  </footer>
+  <script src="../theme-sync.js"></script>
+  
+</body>
+</html>

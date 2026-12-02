@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>H3 · 超弹性 AT1 裂尖扇形网格贯通（V7C） · 参数与数据 · shinhong's blog</title>
+  <script>(function(){
+  if(localStorage.getItem('darkMode')==='true'){document.documentElement.classList.add('dark-mode');}
+  var m=localStorage.getItem('monetEnabled');
+  var on=(m===null)?true:(m==='true');
+  if(on){
+    document.documentElement.classList.add('monet-enabled');
+    if(!document.documentElement.classList.contains('dark-mode')){
+      try{var c=localStorage.getItem('monetCachedVars');if(c){var v=JSON.parse(c),rs=document.documentElement.style;Object.keys(v).forEach(function(k){if(k.indexOf('--monet-')===0)rs.setProperty(k,v[k]);});}}catch(e){}
+    }
+  }
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../study.css">
+</head>
+<body>
+  <div id="monet-bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-bubble" aria-label="主导航">
+      <a class="nav-brand" href="/">shinhong's blog</a>
+      <div class="nav-links" id="pf-nav-links">
+        <a href="/">首页</a>
+        <a href="/about/">关于</a>
+        <a href="/archives/">归档</a>
+        <a href="/categories/">分类</a>
+        <a href="/tags/">标签</a>
+        <a href="/link/">友链</a>
+        <a href="../../index.html" class="active">相场研究</a>
+      </div>
+      <div class="nav-actions">
+        <button class="monet-pill" id="pf-monet-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="true" title="切换莫奈取色渐变背景">
+          <span class="monet-swatches" aria-hidden="true">
+            <span class="monet-dot"></span><span class="monet-dot"></span><span class="monet-dot"></span>
+          </span>
+          <span class="monet-label">莫奈取色</span>
+        </button>
+        <button class="mode-btn" id="pf-dark-toggle" type="button" aria-label="切换深色模式" title="切换深色 / 浅色模式">🌙</button>
+        <button class="mobile-menu-btn" id="pf-mobile-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main doc-layout">
+
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="/">博客首页</a><span class="sep">/</span>
+      <a href="../../index.html#hyperelastic">相场断裂研究</a><span class="sep">/</span>
+      <span>H3 · 超弹性 AT1 裂尖扇形网格贯通（V7C）</span>
+    </nav>
+    <article class="glass-card doc-shell">
+      <h1>H3 · 超弹性 AT1 裂尖扇形网格贯通（V7C）</h1>
+      <p class="doc-lead">1536 单元裂尖扇形拓扑克服均匀细网格畸变停滞，借原生 *Restart 续算至 8.5 mm，约 7.73 mm 形成 φ ≥ 0.95 贯通带。</p>
+      <div class="pill-nav" style="margin-bottom:1.5rem;">
+        <a class="pill-link primary-pill" href="results/replay.html">打开交互拖动回放 →</a>
+        <a class="pill-link" href="results/H_V7C.mp4">MP4 视频</a>
+        <a class="pill-link" href="results/H_V7C.gif">GIF 动图</a>
+        <a class="pill-link" href="results/final.png">终态场原图</a>
+      </div>
+
+      <h2>模型参数与计算指标</h2>
+      <div class="table-scroll"><table><tr><th scope="row">本构与相场模型</th><td>可压缩 Neo-Hookean 超弹性 + AT1 相场（AT1_residual_1e4.for）</td></tr><tr><th scope="row">单元与几何非线性</th><td>CPS4T（平面应力，裂尖 6 单元扇形拓扑，NLGEOM=YES）</td></tr><tr><th scope="row">试件尺寸 W × H</th><td>10 × 5 mm（出平面默认单位厚度 1 mm）</td></tr><tr><th scope="row">初始预裂纹</th><td>右侧中部 2.5 mm 分离节点预裂纹</td></tr><tr><th scope="row">单元数量</th><td>1536 个四边形单元</td></tr><tr><th scope="row">剪切常数 C10 / 体积柔度 K</th><td>0.01 MPa / 1e-05 MPa⁻¹</td></tr><tr><th scope="row">断裂韧度 Gc / 特征长度 ℓ</th><td>0.1 N/mm / 1.0 mm</td></tr><tr><th scope="row">顶部位移终点 U2</th><td>8.5 mm</td></tr><tr><th scope="row">峰值顶部反力 RF2</th><td>0.1126 N（位于 U2 = 6.2526 mm）</td></tr><tr><th scope="row">φ ≥ 0.95 贯通至左端位移</th><td>≈ 7.729 mm</td></tr><tr><th scope="row">末帧反力与降幅</th><td>0.0016 N（较峰值下降 98.58%）</td></tr><tr><th scope="row">机械稳定化耗能占比 ALLSD / ALLWK</th><td>0.0847%</td></tr><tr><th scope="row">末帧网格质量记录</th><td>2×2 高斯点 Jacobian 全为正；裂口根部有 3 个高损伤角点凹折单元，原始 φmax = 1.022</td></tr><tr><th scope="row">求解器墙钟耗时</th><td>721 s（约 12.0 min）</td></tr></table></div>
+
+      <div class="pill-nav" style="margin-top:1.5rem;">
+        <a class="pill-link" href="model.json">模型参数 JSON</a>
+        <a class="pill-link" href="../../docs/03_本轮结果与可信性检查.html">定量结果与能量核查</a>
+        <a class="pill-link" href="../../index.html#hyperelastic">← 返回研究总览</a>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>presented by Zimin "shinhong" Liu</div>
+    <div class="footer-image">
+      <a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer">
+        <img src="/images/4.jpg" alt="shinhong Bangumi">
+      </a>
+    </div>
+  </footer>
+  <script src="../../theme-sync.js"></script>
+  
+</body>
+</html>

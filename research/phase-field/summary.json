@@ -1,5 +1,4 @@
 {
-  "updated": "2026-11-10T16:02:23",
   "status": {
     "A_single": "计算完成",
     "A_single_h005": "计算完成",
@@ -520,6 +519,82 @@
           "max_strain_norm_phi_lt_02": 4.892229310009585e-07
         }
       ]
+    }
+  },
+  "hyperelastic": {
+    "H_V3_1": {
+      "job": "H_V3_1",
+      "title": "H1 · 超弹性 AT1 预裂纹大变形拉伸（V3.1）",
+      "constitutive": "可压缩 Neo-Hookean 超弹性 + AT1 相场（UHYPER / HETVAL）",
+      "element": "CPS4T（平面应力热-力耦合，NLGEOM=YES）",
+      "width_mm": 10.0,
+      "height_mm": 5.0,
+      "crack": "右侧中部 2.5 mm 分离节点预裂纹",
+      "elements": 1250,
+      "h_mm": 0.2,
+      "ell_mm": 1.0,
+      "C10_MPa": 0.01,
+      "K_inv_MPa": 1e-05,
+      "Gc_N_per_mm": 0.1,
+      "target_u2_mm": 2.0,
+      "lateral_contraction_pct": 10.86,
+      "height_stretch_pct": 40.0,
+      "max_raw_phi": 1.078,
+      "wall_seconds": 1271
+    },
+    "H_V5": {
+      "job": "H_V5",
+      "title": "H2 · 超弹性 AT1 大位移全程筛查（V5）",
+      "constitutive": "可压缩 Neo-Hookean 超弹性 + AT1 相场（AT1_residual_1e4.for）",
+      "element": "CPS4T（平面应力热-力耦合，NLGEOM=YES）",
+      "width_mm": 10.0,
+      "height_mm": 5.0,
+      "crack": "右侧中部 2.5 mm 分离节点预裂纹",
+      "elements": 800,
+      "h_mm": 0.25,
+      "ell_mm": 1.0,
+      "residual_stiffness": 0.0001,
+      "C10_MPa": 0.01,
+      "K_inv_MPa": 1e-05,
+      "Gc_N_per_mm": 0.1,
+      "target_u2_mm": 10.0,
+      "peak_force_N": 0.116642,
+      "peak_u2_mm": 6.4554,
+      "through_u2_mm": 7.995,
+      "final_force_N": 0.001405,
+      "reaction_drop_pct": 98.8,
+      "ALLSD_over_ALLWK_pct": 0.0168,
+      "wall_seconds": 346
+    },
+    "H_V7C": {
+      "job": "H_V7C",
+      "title": "H3 · 超弹性 AT1 裂尖扇形网格贯通（V7C）",
+      "constitutive": "可压缩 Neo-Hookean 超弹性 + AT1 相场（AT1_residual_1e4.for）",
+      "element": "CPS4T（平面应力，裂尖 6 单元扇形拓扑，NLGEOM=YES）",
+      "width_mm": 10.0,
+      "height_mm": 5.0,
+      "crack": "右侧中部 2.5 mm 分离节点预裂纹",
+      "elements": 1536,
+      "nodes": 1627,
+      "h_midline_mm": 0.15,
+      "tip_radial_mm": 0.25,
+      "ell_mm": 1.0,
+      "residual_stiffness": 0.0001,
+      "C10_MPa": 0.01,
+      "K_inv_MPa": 1e-05,
+      "Gc_N_per_mm": 0.1,
+      "target_u2_mm": 8.5,
+      "peak_force_N": 0.11258,
+      "peak_u2_mm": 6.2526,
+      "through_u2_mm": 7.7295,
+      "final_force_N": 0.001597,
+      "reaction_drop_pct": 98.58,
+      "ALLSD_over_ALLWK_pct": 0.0847,
+      "concave_elements_final": 3,
+      "max_raw_phi": 1.022,
+      "wall_seconds": 721,
+      "increments": 2919,
+      "cutbacks": 9
     }
   }
 }

@@ -1,1 +1,439 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>从单裂纹到材料交界与双裂纹干涉 · 线弹性相场研究</title><link rel="stylesheet" href="study.css"></head><body><main><nav class="breadcrumbs" aria-label="页面导航"><a href="/">博客首页</a></nav><header class="hero"><div>ABAQUS · AT2 · 2026 / 11 / 10</div><h1>从单裂纹到材料交界与双裂纹干涉</h1><p>已导出 11 / 11 个物理/数值对照算例，另有3项解析验证。采用PMMA、钠钙玻璃和AD-995氧化铝的公开材料参数。各算例可查看模型参数、逐帧指标、反力曲线和演化回放。</p><nav><a href="docs/01_研究方案与实验矩阵.html">研究方案</a><a href="docs/02_相场法学习与汇报讲解.html">方法学习</a><a href="docs/03_本轮结果与可信性检查.html">定量结果</a><a href="docs/04_材料参数与来源核查.html">材料来源</a><a href="docs/05_运行复现与暂停恢复.html">复现 / 暂停恢复</a></nav></header><p class="stamp">更新：2026-11-10 16:02。箭头表示由右侧初始裂纹向左侧材料推进的研究方向，不预先保证实际传播。</p><div class="note">这是有来源参数的探索性计算。ell尚未标定；细化、数值黏性和加载边界仍需检验。新红色带表示高损伤，不会自动生成自由面。回放使用实际计算位移及固定坐标尺度。</div><h2>几何与材料位置</h2><img class="full" src="figures/model_matrix.png" alt="六种研究几何和材料位置"><h2>完整演化回放</h2><div class="grid"><article><a href="cases/A_single/results/replay.html"><img loading="lazy" src="cases/A_single/results/final.png" alt="A 基线 h=0.10最终场"></a><div class="card"><h3>A 基线 h=0.10</h3><p>均质PMMA，右侧中央预裂纹，作为数值对照基线。</p><p class="metric">峰值 237.34 N · U2 0.06804 mm</p><nav><a href="cases/A_single/results/replay.html">拖动回放</a><a href="cases/A_single/results/A_single.mp4">MP4</a><a href="cases/A_single/results/A_single.gif">GIF</a><a href="cases/A_single/parameters.html">参数与数据</a></nav></div></article><article><a href="cases/A_single_h005/results/replay.html"><img loading="lazy" src="cases/A_single_h005/results/final.png" alt="A 网格 h=0.05最终场"></a><div class="card"><h3>A 网格 h=0.05</h3><p>仅将网格尺寸减半，ell、材料和求解设置不变。</p><p class="metric">峰值 223.95 N · U2 0.06154 mm</p><nav><a href="cases/A_single_h005/results/replay.html">拖动回放</a><a href="cases/A_single_h005/results/A_single_h005.mp4">MP4</a><a href="cases/A_single_h005/results/A_single_h005.gif">GIF</a><a href="cases/A_single_h005/parameters.html">参数与数据</a></nav></div></article><article><a href="cases/A_single_dt_half/results/replay.html"><img loading="lazy" src="cases/A_single_dt_half/results/final.png" alt="A 最大增量减半最终场"></a><div class="card"><h3>A 最大增量减半</h3><p>仅将最大时间增量减半；实际自动增量仍由求解器控制。</p><p class="metric">峰值 237.37 N · U2 0.06831 mm</p><nav><a href="cases/A_single_dt_half/results/replay.html">拖动回放</a><a href="cases/A_single_dt_half/results/A_single_dt_half.mp4">MP4</a><a href="cases/A_single_dt_half/results/A_single_dt_half.gif">GIF</a><a href="cases/A_single_dt_half/parameters.html">参数与数据</a></nav></div></article><article><a href="cases/A_single_tau_half/results/replay.html"><img loading="lazy" src="cases/A_single_tau_half/results/final.png" alt="A 相场τ减半最终场"></a><div class="card"><h3>A 相场τ减半</h3><p>仅将数值相场黏性时间减半，检查速率正则化的影响。</p><p class="metric">峰值 236.60 N · U2 0.06786 mm</p><nav><a href="cases/A_single_tau_half/results/replay.html">拖动回放</a><a href="cases/A_single_tau_half/results/A_single_tau_half.mp4">MP4</a><a href="cases/A_single_tau_half/results/A_single_tau_half.gif">GIF</a><a href="cases/A_single_tau_half/parameters.html">参数与数据</a></nav></div></article><article><a href="cases/B_PMMA_to_glass/results/replay.html"><img loading="lazy" src="cases/B_PMMA_to_glass/results/final.png" alt="B1 PMMA→玻璃最终场"></a><div class="card"><h3>B1 PMMA→玻璃</h3><p>右侧PMMA，左侧玻璃；保留非预期的远端起裂，不强制规定传播路线。</p><p class="metric">峰值 98.67 N · U2 0.00278 mm</p><nav><a href="cases/B_PMMA_to_glass/results/replay.html">拖动回放</a><a href="cases/B_PMMA_to_glass/results/B_PMMA_to_glass.mp4">MP4</a><a href="cases/B_PMMA_to_glass/results/B_PMMA_to_glass.gif">GIF</a><a href="cases/B_PMMA_to_glass/parameters.html">参数与数据</a></nav></div></article><article><a href="cases/B_glass_to_PMMA/results/replay.html"><img loading="lazy" src="cases/B_glass_to_PMMA/results/final.png" alt="B2 玻璃→PMMA最终场"></a><div class="card"><h3>B2 玻璃→PMMA</h3><p>右侧玻璃，左侧PMMA；与B1材料位置互换。</p><p class="metric">峰值 161.22 N · U2 0.07379 mm</p><nav><a href="cases/B_glass_to_PMMA/results/replay.html">拖动回放</a><a href="cases/B_glass_to_PMMA/results/B_glass_to_PMMA.mp4">MP4</a><a href="cases/B_glass_to_PMMA/results/B_glass_to_PMMA.gif">GIF</a><a href="cases/B_glass_to_PMMA/parameters.html">参数与数据</a></nav></div></article><article><a href="cases/B_glass_to_alumina/results/replay.html"><img loading="lazy" src="cases/B_glass_to_alumina/results/final.png" alt="B3 玻璃→氧化铝最终场"></a><div class="card"><h3>B3 玻璃→氧化铝</h3><p>右侧玻璃，左侧AD-995氧化铝；另一组真实材料。</p><p class="metric">峰值 454.35 N · U2 0.00206 mm</p><nav><a href="cases/B_glass_to_alumina/results/replay.html">拖动回放</a><a href="cases/B_glass_to_alumina/results/B_glass_to_alumina.mp4">MP4</a><a href="cases/B_glass_to_alumina/results/B_glass_to_alumina.gif">GIF</a><a href="cases/B_glass_to_alumina/parameters.html">参数与数据</a></nav></div></article><article><a href="cases/B_alumina_to_glass/results/replay.html"><img loading="lazy" src="cases/B_alumina_to_glass/results/final.png" alt="B4 氧化铝→玻璃最终场"></a><div class="card"><h3>B4 氧化铝→玻璃</h3><p>右侧AD-995氧化铝，左侧玻璃；与B3材料位置互换。</p><p class="metric">峰值 259.94 N · U2 0.00138 mm</p><nav><a href="cases/B_alumina_to_glass/results/replay.html">拖动回放</a><a href="cases/B_alumina_to_glass/results/B_alumina_to_glass.mp4">MP4</a><a href="cases/B_alumina_to_glass/results/B_alumina_to_glass.gif">GIF</a><a href="cases/B_alumina_to_glass/parameters.html">参数与数据</a></nav></div></article><article><a href="cases/C_single_control/results/replay.html"><img loading="lazy" src="cases/C_single_control/results/final.png" alt="C 单裂纹对照最终场"></a><div class="card"><h3>C 单裂纹对照</h3><p>只保留右上裂纹，与双裂纹案例的右侧裂纹位置和长度完全相同。</p><p class="metric">峰值 204.36 N · U2 0.06604 mm</p><nav><a href="cases/C_single_control/results/replay.html">拖动回放</a><a href="cases/C_single_control/results/C_single_control.mp4">MP4</a><a href="cases/C_single_control/results/C_single_control.gif">GIF</a><a href="cases/C_single_control/parameters.html">参数与数据</a></nav></div></article><article><a href="cases/C_double/results/replay.html"><img loading="lazy" src="cases/C_double/results/final.png" alt="C 错列双裂纹最终场"></a><div class="card"><h3>C 错列双裂纹</h3><p>右上和左下错列预裂纹；与C单裂纹对照比较。</p><p class="metric">峰值 104.97 N · U2 0.06362 mm</p><nav><a href="cases/C_double/results/replay.html">拖动回放</a><a href="cases/C_double/results/C_double.mp4">MP4</a><a href="cases/C_double/results/C_double.gif">GIF</a><a href="cases/C_double/parameters.html">参数与数据</a></nav></div></article><article><a href="cases/B_glass_to_alumina_tau_tenth/results/replay.html"><img loading="lazy" src="cases/B_glass_to_alumina_tau_tenth/results/final.png" alt="B3 相场τ减至1/10最终场"></a><div class="card"><h3>B3 相场τ减至1/10</h3><p>B3仅将相场τ从0.002减至0.0002；材料、网格及加载终点不变。</p><p class="metric">峰值 450.85 N · U2 0.00201 mm</p><nav><a href="cases/B_glass_to_alumina_tau_tenth/results/replay.html">拖动回放</a><a href="cases/B_glass_to_alumina_tau_tenth/results/B_glass_to_alumina_tau_tenth.mp4">MP4</a><a href="cases/B_glass_to_alumina_tau_tenth/results/B_glass_to_alumina_tau_tenth.gif">GIF</a><a href="cases/B_glass_to_alumina_tau_tenth/parameters.html">参数与数据</a></nav></div></article></div><h2>反力—位移比较</h2><img class="full" src="figures/force_comparisons.png" alt="单裂纹、双材料、双裂纹对比曲线"><p><a href="summary.json">汇总数据 JSON</a> · <a href="guide.html">目录说明</a></p></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>裂纹往哪儿走：相场断裂数值模拟研究 · shinhong's blog</title>
+  <script>(function(){
+  if(localStorage.getItem('darkMode')==='true'){document.documentElement.classList.add('dark-mode');}
+  var m=localStorage.getItem('monetEnabled');
+  var on=(m===null)?true:(m==='true');
+  if(on){
+    document.documentElement.classList.add('monet-enabled');
+    if(!document.documentElement.classList.contains('dark-mode')){
+      try{var c=localStorage.getItem('monetCachedVars');if(c){var v=JSON.parse(c),rs=document.documentElement.style;Object.keys(v).forEach(function(k){if(k.indexOf('--monet-')===0)rs.setProperty(k,v[k]);});}}catch(e){}
+    }
+  }
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="study.css">
+</head>
+<body>
+  <div id="monet-bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-bubble" aria-label="主导航">
+      <a class="nav-brand" href="/">shinhong's blog</a>
+      <div class="nav-links" id="pf-nav-links">
+        <a href="/">首页</a>
+        <a href="/about/">关于</a>
+        <a href="/archives/">归档</a>
+        <a href="/categories/">分类</a>
+        <a href="/tags/">标签</a>
+        <a href="/link/">友链</a>
+        <a href="/research/phase-field/" class="active">相场研究</a>
+      </div>
+      <div class="nav-actions">
+        <button class="monet-pill" id="pf-monet-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="true" title="切换莫奈取色渐变背景">
+          <span class="monet-swatches" aria-hidden="true">
+            <span class="monet-dot"></span><span class="monet-dot"></span><span class="monet-dot"></span>
+          </span>
+          <span class="monet-label">莫奈取色</span>
+        </button>
+        <button class="mode-btn" id="pf-dark-toggle" type="button" aria-label="切换深色模式" title="切换深色 / 浅色模式">🌙</button>
+        <button class="mobile-menu-btn" id="pf-mobile-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="/">博客首页</a><span class="sep">/</span>
+      <a href="/phase-field-study/">引言随笔</a><span class="sep">/</span>
+      <span>相场断裂研究总览</span>
+    </nav>
+
+    <section class="glass-card hero-card">
+      <div class="eyebrow">PHASE-FIELD FRACTURE · ABAQUS UHYPER / UMAT · RESEARCH ARCHIVE</div>
+      <h1>裂纹往哪儿走：从超弹性大变形到双材料与双裂纹的相场模拟</h1>
+      <p class="hero-lead">
+        把一块带着缺口的材料拉长，裂纹凭什么走直线、什么时候转弯、遇到另一种材料又会不会停下？这里汇总了我们围绕<strong>软材料与脆性介质断裂</strong>在 Abaqus 中完成的两个阶段工作：前半段直接切入 <strong>Neo-Hookean 超弹性软材料（AT1）</strong>，排查边界假起裂、压降人工阻尼，并用裂尖扇形网格拉出 8.5 mm 大变形下的高损伤带贯通；后半段独立编写小应变<strong>线弹性 AT2 <code>UMAT</code></strong>，跑通四项解析与续算校验，并系统完成单裂纹敏感性、双材料交界和错列双裂纹共 11 组对照算例。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-chip"><div class="stat-num">AT1 + AT2</div><div class="stat-label">超弹性大变形 &amp; 线弹性全耦合两套程序</div></div>
+        <div class="stat-chip"><div class="stat-num">4 / 4</div><div class="stat-label">解析基准与原生 *Restart 校验全通过</div></div>
+        <div class="stat-chip"><div class="stat-num">14 组</div><div class="stat-label">可逐帧拖动交互回放（3 超弹 + 11 线弹）</div></div>
+        <div class="stat-chip"><div class="stat-num">0.085% → 0%</div><div class="stat-label">机械人工稳定化耗能占比逐步归零</div></div>
+      </div>
+      <nav class="pill-nav" aria-label="文档入口">
+        <a class="pill-link primary-pill" href="#hyperelastic">超弹性大变形探索 ↓</a>
+        <a class="pill-link primary-pill" href="#linear-elastic">线弹性 11 组回放 ↓</a>
+        <a class="pill-link" href="docs/01_研究方案与实验矩阵.html">研究路线与设计</a>
+        <a class="pill-link" href="docs/02_相场法学习与汇报讲解.html">从能量泛函到有限元</a>
+        <a class="pill-link" href="docs/03_本轮结果与可信性检查.html">定量结果与能量核查</a>
+        <a class="pill-link" href="docs/04_材料参数与来源核查.html">材料参数与出处</a>
+        <a class="pill-link" href="docs/05_运行复现与暂停恢复.html">复现与续算笔记</a>
+      </nav>
+    </section>
+
+    <!-- PART I: HYPERELASTIC AT1 -->
+    <section class="section-block" id="hyperelastic">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">PART 01 · HYPERELASTIC LARGE DEFORMATION (AT1)</span>
+          <h2>前半段：Neo-Hookean 软材料的大变形断裂探索</h2>
+        </div>
+      </div>
+      <p class="section-intro">
+        项目最初直接瞄准软材料大变形断裂：在 <code>10 × 5 mm</code> 的可压缩 Neo-Hookean 平板（<code>C10 = 0.01 MPa</code>，<code>Gc = 0.1 N/mm</code>，<code>ℓ = 1.0 mm</code>，<code>CPS4T</code> 平面应力）右侧切入 <code>2.5 mm</code> 分离节点真实预裂纹。排查掉早期顶边横向锁死（<code>U1 = 0</code>）与重度固定阻尼（参考算例 <code>ALLSD/ALLWK = 19.54%</code>）诱发的边界假起裂后，我们设计了 <strong>V7C 裂尖扇形拓扑网格</strong>并配合 Abaqus 原生 <code>*Restart</code> 续算至 <code>8.5 mm</code>：顶部反力在 <code>6.25 mm</code> 达到峰值 <code>0.1126 N</code>（按单位厚度 <code>1 mm</code> 计），约 <code>7.73 mm</code> 时 <code>φ ≥ 0.95</code> 高损伤带贯通左端，末帧反力降幅达 <strong>98.58%</strong>，且机械稳定化占比压降至 <code>0.085%</code>。
+      </p>
+
+      <div class="figure-grid-2">
+        <figure class="glass-card figure-card">
+          <img src="figures/hyperelastic_v7c_overview.png" alt="超弹性 V7C 四帧大变形演化、反力曲线与前沿追踪">
+          <figcaption><strong>超弹性 V7C 全程演化：</strong>上方按真实节点位移与统一物理尺度展示从初始平衡到 <code>8.50 mm</code> 续算终态的大变形张开与损伤带贯通；下方为顶部反力—位移曲线（单位厚度 <code>1 mm</code>）与 <code>φ ≥ 0.95</code> 前沿推进轨迹。</figcaption>
+        </figure>
+        <figure class="glass-card figure-card">
+          <img src="figures/hyperelastic_mesh_diag.png" alt="V7C 裂尖扇形拓扑网格与机械稳定化耗能占比演化">
+          <figcaption><strong>网格拓扑与非物理阻尼压降：</strong>裂尖 <code>R = 0.5 mm</code> 扇形网格缓解了常规细网格在大拉伸下的局部畸变停滞，同时两阶段迭代将非物理机械阻尼耗能占比从 <code>19.54%</code> 降至 <code>0.085%</code> 乃至线弹性阶段的 <code>0%</code>。</figcaption>
+        </figure>
+      </div>
+
+      <div class="case-grid grid-3">
+        
+        <article class="glass-card case-card" data-group="H">
+          <a class="case-thumb" href="cases/H_V3_1/results/replay.html">
+            <img loading="lazy" src="cases/H_V3_1/results/final.png" alt="H1 · 超弹性 AT1 预裂纹大变形（V3.1） 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge badge-hyper">HYPERELASTIC · AT1</span></div>
+            <h3>H1 · 超弹性 AT1 预裂纹大变形（V3.1）</h3>
+            <p>10 × 5 mm Neo-Hookean 平板含右侧 2.5 mm 分离节点预裂纹，两段加载至 U2 = 2.0 mm，完整呈现裂口大变形张开与 10.86% 宽向自然收缩。</p>
+            <p class="case-metric">U2 = 2.00 mm (+40% 伸长) · 宽向收缩 10.86% · 1250 单元</p>
+            <div class="case-links">
+              <a href="cases/H_V3_1/results/replay.html">拖动回放</a>
+              <a href="cases/H_V3_1/results/H_V3_1.mp4">MP4</a>
+              <a href="cases/H_V3_1/results/H_V3_1.gif">GIF</a>
+              <a href="cases/H_V3_1/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="H">
+          <a class="case-thumb" href="cases/H_V5/results/replay.html">
+            <img loading="lazy" src="cases/H_V5/results/final.png" alt="H2 · 超弹性 AT1 大位移全程筛查（V5） 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge badge-hyper">HYPERELASTIC · AT1</span></div>
+            <h3>H2 · 超弹性 AT1 大位移全程筛查（V5）</h3>
+            <p>采用退化截断保护（k = 10⁻⁴）与 800 单元粗网格拉至 U2 = 10 mm，摸清大拉伸峰后软化区间与贯通趋势，机械稳定化占比仅 0.017%。</p>
+            <p class="case-metric">峰值 0.1166 N @ 6.46 mm · 贯通 ≈ 8.00 mm · 降幅 98.80%</p>
+            <div class="case-links">
+              <a href="cases/H_V5/results/replay.html">拖动回放</a>
+              <a href="cases/H_V5/results/H_V5.mp4">MP4</a>
+              <a href="cases/H_V5/results/H_V5.gif">GIF</a>
+              <a href="cases/H_V5/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="H">
+          <a class="case-thumb" href="cases/H_V7C/results/replay.html">
+            <img loading="lazy" src="cases/H_V7C/results/final.png" alt="H3 · 超弹性 AT1 裂尖扇形网格贯通（V7C） 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge badge-hyper">HYPERELASTIC · AT1</span></div>
+            <h3>H3 · 超弹性 AT1 裂尖扇形网格贯通（V7C）</h3>
+            <p>1536 单元裂尖扇形拓扑克服均匀细网格畸变停滞，借原生 *Restart 续算至 8.5 mm，约 7.73 mm 形成 φ ≥ 0.95 贯通带。</p>
+            <p class="case-metric">峰值 0.1126 N @ 6.25 mm · 贯通 7.73 mm · 降幅 98.58%</p>
+            <div class="case-links">
+              <a href="cases/H_V7C/results/replay.html">拖动回放</a>
+              <a href="cases/H_V7C/results/H_V7C.mp4">MP4</a>
+              <a href="cases/H_V7C/results/H_V7C.gif">GIF</a>
+              <a href="cases/H_V7C/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PART II: LINEAR ELASTIC AT2 -->
+    <section class="section-block" id="linear-elastic">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">PART 02 · LINEAR-ELASTIC AT2 BENCHMARK &amp; MULTI-SCENARIO STUDY</span>
+          <h2>后半段：自主 AT2 UMAT 验证与三类机制对照</h2>
+        </div>
+      </div>
+      <p class="section-intro">
+        大变形末帧中，极软高损伤单元在 <code>8.5 mm</code> 拉伸下仍会出现局部角点凹折（V7C 末帧记录到 3 处）及轻微相场超调（约 2.2%）。为了先把本构非线性拆出去、把相场数值底座打牢，我们独立编写了小应变平面应变 AT2 <code>UMAT</code>（Amor 体积—偏应变能分解 + Miehe 历史场 + 全耦合雅可比，<code>ALLSD = 0</code>）。在通过全部四项解析与续算基准校验后，采用 <strong>PMMA、钠钙玻璃、AD-995 氧化铝</strong>三类公开材料参数，在 <code>10 × 6 mm</code> 平面应变板上系统完成了 11 组算例。
+      </p>
+
+      <div class="figure-grid-2">
+        <figure class="glass-card figure-card">
+          <img src="figures/model_matrix.png" alt="线弹性 AT2 六种几何与材料排布矩阵">
+          <figcaption><strong>研究几何与材料排布：</strong>所有单裂纹与双材料算例起始裂纹均位于右侧材料内部；双材料采用竖直共节点界面（<code>x = 5 mm</code>），通过左右互换位置观察非对称断裂响应。</figcaption>
+        </figure>
+        <figure class="glass-card figure-card">
+          <img src="figures/verification_checks.png" alt="自主 AT2 UMAT 四项解析与原生续算验证">
+          <figcaption><strong>方程实现与续算校验：</strong>无损单轴拉伸（误差 <code>3.33×10⁻⁸</code>）、一维有限域相场剖面（<code>9.53×10⁻⁴</code>）、均匀损伤加卸载不可逆性（<code>9.70×10⁻⁹</code>）以及原生 <code>*Restart</code> 21 帧零差异全部通过。</figcaption>
+        </figure>
+      </div>
+
+      <div class="section-head" style="margin-top:2.1rem;">
+        <div>
+          <span class="section-tag">INTERACTIVE REPLAYS · 11 LINEAR-ELASTIC CASES</span>
+          <h2>线弹性 11 组交互演化回放</h2>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="按算例类别筛选">
+        <button class="filter-btn active" type="button" data-filter="all">全部线弹性 (11)</button>
+        <button class="filter-btn" type="button" data-filter="A">A · 单裂纹敏感性 (4)</button>
+        <button class="filter-btn" type="button" data-filter="B">B · 双材料交界 (5)</button>
+        <button class="filter-btn" type="button" data-filter="C">C · 错列双裂纹 (2)</button>
+      </div>
+
+      <div class="case-grid">
+        
+        <article class="glass-card case-card" data-group="A">
+          <a class="case-thumb" href="cases/A_single/results/replay.html">
+            <img loading="lazy" src="cases/A_single/results/final.png" alt="A · 单裂纹基线 (h = 0.10 mm) 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge">GROUP A · 单裂纹</span></div>
+            <h3>A · 单裂纹基线 (h = 0.10 mm)</h3>
+            <p>均质 PMMA 板右侧中部预裂纹，作为网格、时间步与相场黏性单因素对照的基准算例。</p>
+            <p class="case-metric">峰值 237.34 N · U2 = 0.0680 mm · 贯通 0.0839 mm</p>
+            <div class="case-links">
+              <a href="cases/A_single/results/replay.html">拖动回放</a>
+              <a href="cases/A_single/results/A_single.mp4">MP4</a>
+              <a href="cases/A_single/results/A_single.gif">GIF</a>
+              <a href="cases/A_single/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="A">
+          <a class="case-thumb" href="cases/A_single_h005/results/replay.html">
+            <img loading="lazy" src="cases/A_single_h005/results/final.png" alt="A · 细网格对照 (h = 0.05 mm) 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge">GROUP A · 单裂纹</span></div>
+            <h3>A · 细网格对照 (h = 0.05 mm)</h3>
+            <p>固定特征长度 ℓ = 0.2 mm 与本构参数，仅将网格加密一倍至 24000 单元，峰值下降 5.64%。</p>
+            <p class="case-metric">峰值 223.95 N (−5.64%) · 贯通 0.0773 mm</p>
+            <div class="case-links">
+              <a href="cases/A_single_h005/results/replay.html">拖动回放</a>
+              <a href="cases/A_single_h005/results/A_single_h005.mp4">MP4</a>
+              <a href="cases/A_single_h005/results/A_single_h005.gif">GIF</a>
+              <a href="cases/A_single_h005/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="A">
+          <a class="case-thumb" href="cases/A_single_dt_half/results/replay.html">
+            <img loading="lazy" src="cases/A_single_dt_half/results/final.png" alt="A · 最大步长减半 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge">GROUP A · 单裂纹</span></div>
+            <h3>A · 最大步长减半</h3>
+            <p>仅将允许的最大时间增量减半，载荷—位移曲线与基线高度重合，峰值差异仅 +0.013%。</p>
+            <p class="case-metric">峰值 237.37 N (+0.013%) · 贯通 0.0835 mm</p>
+            <div class="case-links">
+              <a href="cases/A_single_dt_half/results/replay.html">拖动回放</a>
+              <a href="cases/A_single_dt_half/results/A_single_dt_half.mp4">MP4</a>
+              <a href="cases/A_single_dt_half/results/A_single_dt_half.gif">GIF</a>
+              <a href="cases/A_single_dt_half/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="A">
+          <a class="case-thumb" href="cases/A_single_tau_half/results/replay.html">
+            <img loading="lazy" src="cases/A_single_tau_half/results/final.png" alt="A · 相场黏性 τ 减半 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge">GROUP A · 单裂纹</span></div>
+            <h3>A · 相场黏性 τ 减半</h3>
+            <p>仅将相场松弛时间 τ 减半至 0.001，峰值基本不变（−0.31%），扩展贯通位移前移约 5.9%。</p>
+            <p class="case-metric">峰值 236.60 N (−0.31%) · 贯通 0.0789 mm</p>
+            <div class="case-links">
+              <a href="cases/A_single_tau_half/results/replay.html">拖动回放</a>
+              <a href="cases/A_single_tau_half/results/A_single_tau_half.mp4">MP4</a>
+              <a href="cases/A_single_tau_half/results/A_single_tau_half.gif">GIF</a>
+              <a href="cases/A_single_tau_half/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="B">
+          <a class="case-thumb" href="cases/B_PMMA_to_glass/results/replay.html">
+            <img loading="lazy" src="cases/B_PMMA_to_glass/results/final.png" alt="B1 · 右侧 PMMA → 左侧玻璃 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge">GROUP B · 双材料界面</span></div>
+            <h3>B1 · 右侧 PMMA → 左侧玻璃</h3>
+            <p>模量差 24.6 倍、韧度差 101 倍：左侧高刚度脆性玻璃在加载边附近率先竞争起裂，原裂纹未抵界面。</p>
+            <p class="case-metric">首峰 98.67 N @ 0.0028 mm · 玻璃侧边缘竞争起裂</p>
+            <div class="case-links">
+              <a href="cases/B_PMMA_to_glass/results/replay.html">拖动回放</a>
+              <a href="cases/B_PMMA_to_glass/results/B_PMMA_to_glass.mp4">MP4</a>
+              <a href="cases/B_PMMA_to_glass/results/B_PMMA_to_glass.gif">GIF</a>
+              <a href="cases/B_PMMA_to_glass/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="B">
+          <a class="case-thumb" href="cases/B_glass_to_PMMA/results/replay.html">
+            <img loading="lazy" src="cases/B_glass_to_PMMA/results/final.png" alt="B2 · 右侧玻璃 → 左侧 PMMA 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge">GROUP B · 双材料界面</span></div>
+            <h3>B2 · 右侧玻璃 → 左侧 PMMA</h3>
+            <p>与 B1 互换位置：裂纹快速穿过玻璃并在界面竖向延展，随后在 PMMA 中向下偏转分支并贯通左端。</p>
+            <p class="case-metric">峰值 161.22 N @ 0.0738 mm · 界面偏转分支贯通</p>
+            <div class="case-links">
+              <a href="cases/B_glass_to_PMMA/results/replay.html">拖动回放</a>
+              <a href="cases/B_glass_to_PMMA/results/B_glass_to_PMMA.mp4">MP4</a>
+              <a href="cases/B_glass_to_PMMA/results/B_glass_to_PMMA.gif">GIF</a>
+              <a href="cases/B_glass_to_PMMA/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="B">
+          <a class="case-thumb" href="cases/B_glass_to_alumina/results/replay.html">
+            <img loading="lazy" src="cases/B_glass_to_alumina/results/final.png" alt="B3 · 右侧玻璃 → 左侧氧化铝 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge">GROUP B · 双材料界面</span></div>
+            <h3>B3 · 右侧玻璃 → 左侧氧化铝</h3>
+            <p>玻璃与 AD-995 氧化铝拼接，裂纹越过竖直界面后沿中线水平贯通至左端。</p>
+            <p class="case-metric">峰值 454.35 N @ 0.00206 mm · 沿中线水平穿透</p>
+            <div class="case-links">
+              <a href="cases/B_glass_to_alumina/results/replay.html">拖动回放</a>
+              <a href="cases/B_glass_to_alumina/results/B_glass_to_alumina.mp4">MP4</a>
+              <a href="cases/B_glass_to_alumina/results/B_glass_to_alumina.gif">GIF</a>
+              <a href="cases/B_glass_to_alumina/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="B">
+          <a class="case-thumb" href="cases/B_alumina_to_glass/results/replay.html">
+            <img loading="lazy" src="cases/B_alumina_to_glass/results/final.png" alt="B4 · 右侧氧化铝 → 左侧玻璃 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge">GROUP B · 双材料界面</span></div>
+            <h3>B4 · 右侧氧化铝 → 左侧玻璃</h3>
+            <p>与 B3 互换左右位置，裂纹自更韧的氧化铝侧向低韧度玻璃侧扩展并沿中线贯通。</p>
+            <p class="case-metric">峰值 259.94 N @ 0.00138 mm · 沿中线水平穿透</p>
+            <div class="case-links">
+              <a href="cases/B_alumina_to_glass/results/replay.html">拖动回放</a>
+              <a href="cases/B_alumina_to_glass/results/B_alumina_to_glass.mp4">MP4</a>
+              <a href="cases/B_alumina_to_glass/results/B_alumina_to_glass.gif">GIF</a>
+              <a href="cases/B_alumina_to_glass/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="B">
+          <a class="case-thumb" href="cases/B_glass_to_alumina_tau_tenth/results/replay.html">
+            <img loading="lazy" src="cases/B_glass_to_alumina_tau_tenth/results/final.png" alt="B3 · 低黏性对照 (τ 减至 1/10) 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge">GROUP B · 双材料界面</span></div>
+            <h3>B3 · 低黏性对照 (τ 减至 1/10)</h3>
+            <p>将 B3 的相场黏性 τ 由 0.002 降至 0.0002，水平穿透路径保持一致，峰值变化仅 −0.77%。</p>
+            <p class="case-metric">峰值 450.85 N (−0.77%) · 贯通 0.00205 mm</p>
+            <div class="case-links">
+              <a href="cases/B_glass_to_alumina_tau_tenth/results/replay.html">拖动回放</a>
+              <a href="cases/B_glass_to_alumina_tau_tenth/results/B_glass_to_alumina_tau_tenth.mp4">MP4</a>
+              <a href="cases/B_glass_to_alumina_tau_tenth/results/B_glass_to_alumina_tau_tenth.gif">GIF</a>
+              <a href="cases/B_glass_to_alumina_tau_tenth/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="C">
+          <a class="case-thumb" href="cases/C_single_control/results/replay.html">
+            <img loading="lazy" src="cases/C_single_control/results/final.png" alt="C · 同位置单裂纹对照 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge badge-c">GROUP C · 双裂纹干涉</span></div>
+            <h3>C · 同位置单裂纹对照</h3>
+            <p>仅保留与双裂纹算例几何、网格、载荷完全一致的右上预裂纹，用作双裂纹干涉的严格基准。</p>
+            <p class="case-metric">峰值 204.36 N @ 0.0660 mm · 直线水平贯通</p>
+            <div class="case-links">
+              <a href="cases/C_single_control/results/replay.html">拖动回放</a>
+              <a href="cases/C_single_control/results/C_single_control.mp4">MP4</a>
+              <a href="cases/C_single_control/results/C_single_control.gif">GIF</a>
+              <a href="cases/C_single_control/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="glass-card case-card" data-group="C">
+          <a class="case-thumb" href="cases/C_double/results/replay.html">
+            <img loading="lazy" src="cases/C_double/results/final.png" alt="C · 错列双裂纹干涉 终态图">
+          </a>
+          <div class="case-body">
+            <div class="case-meta-row"><span class="case-badge badge-c">GROUP C · 双裂纹干涉</span></div>
+            <h3>C · 错列双裂纹干涉</h3>
+            <p>在单裂纹对照基础上增设左下错列预裂纹，峰值承载骤降 48.6%，两条裂纹弯曲汇合成 S 形损伤带。</p>
+            <p class="case-metric">峰值 104.97 N (−48.6%) · U2 = 0.0681 mm 汇合</p>
+            <div class="case-links">
+              <a href="cases/C_double/results/replay.html">拖动回放</a>
+              <a href="cases/C_double/results/C_double.mp4">MP4</a>
+              <a href="cases/C_double/results/C_double.gif">GIF</a>
+              <a href="cases/C_double/parameters.html">参数与数据</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PART III: FORCE COMPARISONS & TAKEAWAYS -->
+    <section class="section-block" id="comparisons">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">QUANTITATIVE COMPARISONS &amp; NEXT STEPS</span>
+          <h2>反力—位移曲线对照与阶段思考</h2>
+        </div>
+      </div>
+
+      <figure class="glass-card figure-card">
+        <img src="figures/force_comparisons.png" alt="A 组单裂纹、B 组双材料与 C 组双裂纹反力位移对比">
+        <figcaption><strong>宏观承载响应对比：</strong>点击图像可全屏放大。四张子图分别对应单裂纹网格/步长/黏性敏感性、错列双裂纹承载跌落、PMMA—玻璃位置互换的非对称双峰响应，以及玻璃—氧化铝互换与低黏性对照。</figcaption>
+      </figure>
+
+      <div class="insight-grid">
+        <div class="glass-card insight-card">
+          <h3>单裂纹：先找敏感项，再谈收敛</h3>
+          <p>最大时间增量减半对峰值影响仅 <code>+0.013%</code>，说明步长上限已足够保守；但网格从 <code>0.10 mm</code> 加密到 <code>0.05 mm</code> 后峰值下降 <code>5.64%</code>，相场黏性 <code>τ</code> 减半也让贯通位移前移约 <code>5.9%</code>。固定 <code>ℓ</code> 补齐第三档细网格并进一步压低 <code>τ</code>，是下一步定量收敛的关键一环。</p>
+        </div>
+        <div class="glass-card insight-card">
+          <h3>双材料与双裂纹：路径是算出来的</h3>
+          <p>把 PMMA 和玻璃左右互换，断裂模式截然相反：<code>B1</code> 出现脆性玻璃侧边缘竞争起裂，<code>B2</code> 则是裂纹抵界面竖向延展后再向 PMMA 下侧分支穿透；错列双裂纹 <code>C</code> 相比同位置单裂纹对照峰值下降 <strong>48.6%</strong> 并沿 S 形弯曲汇合。接下来会补上等韧度 <code>E-only</code> 单因素对照，把模量失配与韧度差异拆开看。</p>
+        </div>
+        <div class="glass-card insight-card">
+          <h3>回到起点：迁回软材料大变形</h3>
+          <p>目前算例采用了公开文献材料常数与自主设计的二维截面，特征长度 <code>ℓ</code> 尚未经同构型实物实验标定。在完成三档网格收敛和公开单裂纹经典试验曲线复现标定后，整套验证过的建模、续算与能量核查体系将顺理成章地回归水凝胶、弹性体等软材料的大变形断裂模拟。</p>
+        </div>
+      </div>
+
+      <div class="pill-nav" style="margin-top:1.6rem;">
+        <a class="pill-link" href="summary.json">汇总指标 JSON</a>
+        <a class="pill-link" href="materials.json">材料参数 JSON</a>
+        <a class="pill-link" href="verification.json">解析与续算验证 JSON</a>
+        <a class="pill-link" href="guide.html">全部研究资料目录</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>presented by Zimin "shinhong" Liu</div>
+    <div class="footer-image">
+      <a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer">
+        <img src="/images/4.jpg" alt="shinhong Bangumi">
+      </a>
+    </div>
+  </footer>
+  <script src="theme-sync.js"></script>
+  
+</body>
+</html>
