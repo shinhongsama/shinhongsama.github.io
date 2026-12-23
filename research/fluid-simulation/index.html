@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>游戏中的水和流体模拟 · 视频备用页 · shinhong's blog</title>
+  <script>(function(){
+  if(localStorage.getItem('darkMode')==='true'){document.documentElement.classList.add('dark-mode');}
+  var m=localStorage.getItem('monetEnabled');
+  var on=(m===null)?true:(m==='true');
+  if(on){
+    document.documentElement.classList.add('monet-enabled');
+    if(!document.documentElement.classList.contains('dark-mode')){
+      try{var c=localStorage.getItem('monetCachedVars');if(c){var v=JSON.parse(c),rs=document.documentElement.style;Object.keys(v).forEach(function(k){if(k.indexOf('--monet-')===0)rs.setProperty(k,v[k]);});}}catch(e){}
+    }
+  }
+})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="study.css">
+  <style>
+    /* Fluid Simulation Presentation Video Deck Extensions */
+    .vid-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+    }
+    .vid-card {
+      padding: 1.35rem 1.45rem 1.25rem;
+      scroll-margin-top: 5.5rem;
+    }
+    .vid-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .vid-head-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .vid-order {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.15rem;
+      height: 1.85rem;
+      padding: 0 0.55rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--monet-dot-1, #3b82c4), var(--monet-dot-3, #8c86e4));
+      color: #fff;
+      font-family: var(--font-monospace);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .vid-slide-tag {
+      display: inline-block;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 196, 0.12);
+      border: 1px solid rgba(59, 130, 196, 0.28);
+      color: var(--accent-cool);
+      font-family: var(--font-monospace);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .vid-head h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      line-height: 1.35;
+    }
+    .vid-spec {
+      font-family: var(--font-monospace);
+      font-size: 0.78rem;
+      color: var(--secondary-color);
+      white-space: nowrap;
+    }
+    .vid-stage {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .vid-stage video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 68vh;
+      background: #0f172a;
+      object-fit: contain;
+    }
+    .vid-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+    .vid-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .vbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--primary-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+    html.dark-mode .vbtn {
+      background: rgba(30, 41, 59, 0.75);
+      color: #e2e8f0;
+    }
+    .vbtn:hover {
+      border-color: var(--accent-cool);
+      color: var(--accent-cool);
+    }
+    .vbtn.active {
+      background: rgba(59, 130, 196, 0.14);
+      border-color: var(--accent-cool);
+      color: var(--accent-cool);
+    }
+    .vid-desc {
+      margin: 0.75rem 0 0;
+      font-size: 0.93rem;
+      line-height: 1.66;
+      color: var(--text-color);
+    }
+    .vid-desc code {
+      font-family: var(--font-monospace);
+      font-size: 0.86em;
+      padding: 0.08rem 0.36rem;
+      border-radius: 5px;
+      background: rgba(59, 130, 196, 0.1);
+    }
+    .spoiler-box {
+      margin-top: 0.72rem;
+      border-radius: var(--radius-sm);
+      border: 1px dashed rgba(59, 130, 196, 0.45);
+      background: rgba(59, 130, 196, 0.06);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9rem;
+    }
+    .spoiler-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent-cool);
+      user-select: none;
+    }
+    .spoiler-box p {
+      margin: 0.45rem 0 0.1rem;
+      line-height: 1.6;
+    }
+    .deck-hint {
+      font-size: 0.82rem;
+      color: var(--secondary-color);
+      margin-top: 0.7rem;
+    }
+    .deck-hint kbd {
+      display: inline-block;
+      padding: 0.05rem 0.38rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.7);
+      font-family: var(--font-monospace);
+      font-size: 0.76rem;
+      color: var(--primary-color);
+    }
+    html.dark-mode .deck-hint kbd {
+      background: rgba(30, 41, 59, 0.85);
+    }
+    body.projector-mode .vid-desc,
+    body.projector-mode .spoiler-box,
+    body.projector-mode .hero-lead,
+    body.projector-mode .hero-stats {
+      display: none;
+    }
+    body.projector-mode .hero-card {
+      padding: 1.15rem 1.45rem;
+    }
+    body.projector-mode .vid-card {
+      padding: 0.95rem 1.05rem;
+    }
+    @media (max-width: 720px) {
+      .vid-card { padding: 1rem 0.95rem; }
+      .vid-spec { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="monet-bg-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-bubble" aria-label="主导航">
+      <a class="nav-brand" href="/">shinhong's blog</a>
+      <div class="nav-links" id="pf-nav-links">
+        <a href="/">首页</a>
+        <a href="/about/">关于</a>
+        <a href="/archives/">归档</a>
+        <a href="/categories/">分类</a>
+        <a href="/tags/">标签</a>
+        <a href="/link/">友链</a>
+        <a href="/research/phase-field/">相场研究</a>
+        <a href="/research/fluid-simulation/" class="active">流体模拟</a>
+      </div>
+      <div class="nav-actions">
+        <button class="monet-pill" id="pf-monet-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="true" title="切换莫奈取色渐变背景">
+          <span class="monet-swatches" aria-hidden="true">
+            <span class="monet-dot"></span><span class="monet-dot"></span><span class="monet-dot"></span>
+          </span>
+          <span class="monet-label">莫奈取色</span>
+        </button>
+        <button class="mode-btn" id="pf-dark-toggle" type="button" aria-label="切换深色模式" title="切换深色 / 浅色模式">🌙</button>
+        <button class="mobile-menu-btn" id="pf-mobile-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-main">
+
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="/">博客首页</a><span class="sep">/</span>
+      <a href="/research/phase-field/">研究归档</a><span class="sep">/</span>
+      <span>游戏中的水和流体模拟 · 视频备用页</span>
+    </nav>
+
+    <section class="glass-card hero-card">
+      <div class="eyebrow">FLUID MECHANICS · BLENDER 4.5.5 LTS · PRESENTATION VIDEO BACKUP</div>
+      <h1>游戏中的水和流体模拟：课堂汇报视频按序播放页</h1>
+      <p class="hero-lead">
+        为防止教室电脑 PowerPoint 无法解码内嵌视频，本页按 <strong>15 页汇报 PPT 的实际播放顺序</strong>收录全部 <strong>6 段 H.264 MP4 演示视频</strong>（总大小仅 <strong>4.16 MB</strong>，已开启 <code>faststart</code> 流式起播，默认循环播放并支持 <code>0.5× / 0.75× / 1×</code> 变速与一键全屏）。第 1 段互动盲猜视频默认折叠答案，课堂播放不剧透。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-chip"><div class="stat-num">6 段</div><div class="stat-label">完整对应 PPT 02 / 06 / 07 / 09 / 10 / 12</div></div>
+        <div class="stat-chip"><div class="stat-num">4.16 MB</div><div class="stat-label">H.264 yuv420p · 热点秒开</div></div>
+        <div class="stat-chip"><div class="stat-num">L4 → L2</div><div class="stat-label">法线贴图 · 2D SWE · 3D FLIP / APIC</div></div>
+        <div class="stat-chip"><div class="stat-num">ZJU</div><div class="stat-label">Zimin "shinhong" Liu · 流体力学汇报</div></div>
+      </div>
+      <nav class="pill-nav" aria-label="视频快速跳转">
+        <a class="pill-link primary-pill" href="#v1">01 · P02 盲猜</a>
+        <a class="pill-link" href="#v2">02 · P06 三维溃坝</a>
+        <a class="pill-link" href="#v3">03 · P07 雨洼踩水</a>
+        <a class="pill-link" href="#v4">04 · P09 涉水 ABC</a>
+        <a class="pill-link" href="#v5">05 · P10 俯视 56 帧</a>
+        <a class="pill-link" href="#v6">06 · P12 猴头射流</a>
+        <button class="pill-link" id="projector-toggle" type="button">🖥️ 投影精简模式</button>
+      </nav>
+      <div class="deck-hint">
+        快捷键：按 <kbd>1</kbd>–<kbd>6</kbd> 直达对应视频卡片；点击播放器下方 <strong>0.5× 慢放</strong> 或 <strong>全屏</strong> 方便讲台逐帧解说。
+      </div>
+    </section>
+
+    <section class="vid-list" aria-label="汇报视频列表">
+
+      <!-- 01 · PPT 02 -->
+      <article class="glass-card vid-card" id="v1">
+        <div class="vid-head">
+          <div class="vid-head-left">
+            <span class="vid-order">01</span>
+            <span class="vid-slide-tag">PPT 02 / 15</span>
+            <h3>互动盲猜：只看脚边这片水，哪一边更真实？</h3>
+          </div>
+          <span class="vid-spec">1280×480 · 30 fps · 4.3 s · 0.52 MB</span>
+        </div>
+        <div class="vid-stage">
+          <video controls loop muted playsinline preload="metadata" poster="videos/01_blind_guess_puddle_poster.png" src="videos/01_blind_guess_puddle.mp4"></video>
+        </div>
+        <div class="vid-toolbar">
+          <div class="vid-btns">
+            <button class="vbtn active" type="button" data-action="loop">↻ 循环：开</button>
+            <button class="vbtn" type="button" data-speed="0.5">0.5× 慢放</button>
+            <button class="vbtn" type="button" data-speed="0.75">0.75×</button>
+            <button class="vbtn active" type="button" data-speed="1">1×</button>
+          </div>
+          <div class="vid-btns">
+            <button class="vbtn" type="button" data-action="fs">⛶ 全屏</button>
+            <a class="vbtn" href="videos/01_blind_guess_puddle.mp4" download="01_blind_guess_puddle.mp4">↓ 下载 MP4</a>
+          </div>
+        </div>
+        <p class="vid-desc">
+          相同脚步动作与灯光，重点盯住画面里<strong>竖直的白色灯带倒影</strong>：哪一侧是规则锐利的同心亮环，哪一侧是随斜率柔和弯曲、受 <code>c = √(gH)</code> 约束的真实薄水波？
+        </p>
+        <details class="spoiler-box">
+          <summary>🔒 点击揭晓答案（讲完 PPT 02、翻到 PPT 03 时再展开）</summary>
+          <p><strong>方案 甲（左）= L4 程序法线圆环</strong>（<code>A_法线圆环.blend</code>，<code>η ≡ 0</code>，纯法线贴图欺骗反射）；<strong>方案 乙（右）= L3 二维高度场水面</strong>（<code>B_二维水面.blend</code>，<code>η ≠ 0</code>，顶点真实起伏、灯带柔和扭曲衰减）。</p>
+        </details>
+      </article>
+
+      <!-- 02 · PPT 06 -->
+      <article class="glass-card vid-card" id="v2">
+        <div class="vid-head">
+          <div class="vid-head-left">
+            <span class="vid-order">02</span>
+            <span class="vid-slide-tag">PPT 06 / 15</span>
+            <h3>实验一 · 三维溃坝四工况同步对比（PIC / FLIP / APIC / 高黏性）</h3>
+          </div>
+          <span class="vid-spec">1280×720 · 16 fps · 2.8 s · 0.44 MB</span>
+        </div>
+        <div class="vid-stage">
+          <video controls loop muted playsinline preload="metadata" poster="videos/02_dam_break_4way_poster.png" src="videos/02_dam_break_4way.mp4"></video>
+        </div>
+        <div class="vid-toolbar">
+          <div class="vid-btns">
+            <button class="vbtn active" type="button" data-action="loop">↻ 循环：开</button>
+            <button class="vbtn" type="button" data-speed="0.5">0.5× 慢放</button>
+            <button class="vbtn" type="button" data-speed="0.75">0.75×</button>
+            <button class="vbtn active" type="button" data-speed="1">1×</button>
+          </div>
+          <div class="vid-btns">
+            <button class="vbtn" type="button" data-action="fs">⛶ 全屏</button>
+            <a class="vbtn" href="videos/02_dam_break_4way.mp4" download="02_dam_break_4way.mp4">↓ 下载 MP4</a>
+          </div>
+        </div>
+        <p class="vid-desc">
+          <code>2 m</code> 水槽左端水柱高 <code>H0 = 0.56 m</code>（<code>V0 = 95.2 L</code>，<code>U = 2.34 m/s</code>，Ritter 上界 <code>4.69 m/s</code>）：左上 <strong>PIC (0.0)</strong> 平顺但强数值耗散（末帧比动能 <code>−29%</code>）；右上 <strong>FLIP (0.97)</strong> 飞溅最强（<code>f11→f22</code> 质心 <code>14.39→21.23 cm</code>）；左下 <strong>APIC</strong> 保局域角动量（<code>f22</code> 涡量 <code>73.5 s⁻¹</code>）；右下 <strong>FLIP + 高物理黏性</strong>（<code>ν = 10⁻² m²/s</code>，<code>Re ≈ 131</code> vs 常温水 <code>131 万</code>，末帧 <code>−99%</code>）。
+        </p>
+      </article>
+
+      <!-- 03 · PPT 07 -->
+      <article class="glass-card vid-card" id="v3">
+        <div class="vid-head">
+          <div class="vid-head-left">
+            <span class="vid-order">03</span>
+            <span class="vid-slide-tag">PPT 07 / 15</span>
+            <h3>实验二 · 4 mm 雨洼定点踩水（A 组 L4 vs B 组 L3）</h3>
+          </div>
+          <span class="vid-spec">1280×360 · 14 fps · 3.6 s · 0.68 MB</span>
+        </div>
+        <div class="vid-stage">
+          <video controls loop muted playsinline preload="metadata" poster="videos/03_case1_puddle_AB_poster.png" src="videos/03_case1_puddle_AB.mp4"></video>
+        </div>
+        <div class="vid-toolbar">
+          <div class="vid-btns">
+            <button class="vbtn active" type="button" data-action="loop">↻ 循环：开</button>
+            <button class="vbtn" type="button" data-speed="0.5">0.5× 慢放</button>
+            <button class="vbtn" type="button" data-speed="0.75">0.75×</button>
+            <button class="vbtn active" type="button" data-speed="1">1×</button>
+          </div>
+          <div class="vid-btns">
+            <button class="vbtn" type="button" data-action="fs">⛶ 全屏</button>
+            <a class="vbtn" href="videos/03_case1_puddle_AB.mp4" download="03_case1_puddle_AB.mp4">↓ 下载 MP4</a>
+          </div>
+        </div>
+        <p class="vid-desc">
+          走廊长 <code>4 m</code>、水膜仅 <code>4 mm</code> 厚（<code>1000×</code> 尺度差，<code>H/λ ≈ 0.02 ≪ 1</code> 严格满足浅水长波近似）。左 <strong>A 组（L4）</strong> 永动规则圆环、<code>η ≡ 0</code>；右 <strong>B 组（L3 阻尼浅水波）</strong> 理论波速 <code>c = √(gH) = 0.1981 m/s</code>，<code>y = 4.36 m</code> 剖面压出 <code>[−4.5, +7.5] mm</code>，受底摩阻 <code>β = 4.2 s⁻¹</code> 迅速衰减。
+        </p>
+      </article>
+
+      <!-- 04 · PPT 09 -->
+      <article class="glass-card vid-card" id="v4">
+        <div class="vid-head">
+          <div class="vid-head-left">
+            <span class="vid-order">04</span>
+            <span class="vid-slide-tag">PPT 09 / 15</span>
+            <h3>实验三 · 及膝（0.48 m）涉水三层级同台对比（L4 / L3 / L2）</h3>
+          </div>
+          <span class="vid-spec">1278×240 · 20 fps · 2.8 s · 0.84 MB</span>
+        </div>
+        <div class="vid-stage">
+          <video controls loop muted playsinline preload="metadata" poster="videos/04_case2_wading_ABC_poster.png" src="videos/04_case2_wading_ABC.mp4"></video>
+        </div>
+        <div class="vid-toolbar">
+          <div class="vid-btns">
+            <button class="vbtn active" type="button" data-action="loop">↻ 循环：开</button>
+            <button class="vbtn" type="button" data-speed="0.5">0.5× 慢放</button>
+            <button class="vbtn" type="button" data-speed="0.75">0.75×</button>
+            <button class="vbtn active" type="button" data-speed="1">1×</button>
+          </div>
+          <div class="vid-btns">
+            <button class="vbtn" type="button" data-action="fs">⛶ 全屏</button>
+            <a class="vbtn" href="videos/04_case2_wading_ABC.mp4" download="04_case2_wading_ABC.mp4">↓ 下载 MP4</a>
+          </div>
+        </div>
+        <p class="vid-desc">
+          关注右侧红白水尺：左 <strong>A 组（L4）</strong> 按 5 步点发环但 <code>η ≡ 0</code> 无涌高；中 <strong>B 组（L3 SWE）</strong> 从 <code>f148</code> 预热消除初始突刺，拉出 V 型尾迹；右 <strong>C 组（L2 FLIP 0.97）</strong> 腿前实体推高涌浪 <code>+18.5 cm</code>（<code>z_max = 0.665 m</code>），脚后凹坑被周围水体回填。
+        </p>
+      </article>
+
+      <!-- 05 · PPT 10 -->
+      <article class="glass-card vid-card" id="v5">
+        <div class="vid-head">
+          <div class="vid-head-left">
+            <span class="vid-order">05</span>
+            <span class="vid-slide-tag">PPT 10 / 15</span>
+            <h3>实验三 · 俯视高程场（红峰蓝谷）与 56 帧动边界审计</h3>
+          </div>
+          <span class="vid-spec">1280×720 · 14 fps · 4.0 s · 0.64 MB</span>
+        </div>
+        <div class="vid-stage">
+          <video controls loop muted playsinline preload="metadata" poster="videos/05_case2_wading_topdown_poster.png" src="videos/05_case2_wading_topdown.mp4"></video>
+        </div>
+        <div class="vid-toolbar">
+          <div class="vid-btns">
+            <button class="vbtn active" type="button" data-action="loop">↻ 循环：开</button>
+            <button class="vbtn" type="button" data-speed="0.5">0.5× 慢放</button>
+            <button class="vbtn" type="button" data-speed="0.75">0.75×</button>
+            <button class="vbtn active" type="button" data-speed="1">1×</button>
+          </div>
+          <div class="vid-btns">
+            <button class="vbtn" type="button" data-action="fs">⛶ 全屏</button>
+            <a class="vbtn" href="videos/05_case2_wading_topdown.mp4" download="05_case2_wading_topdown.mp4">↓ 下载 MP4</a>
+          </div>
+        </div>
+        <p class="vid-desc">
+          红色波峰、蓝色波谷（A 组仅示意 <code>sin</code> 环相位，无真实体积）。<code>A</code> 只在 5 个离散落点孤立画圈；<code>B / C</code> 沿轨迹连续造波。下方游标审计 <code>f160–f215</code> 共 <strong>56 帧</strong>：及膝与及腰每帧新占格大于零比例均为 <strong>56/56（100%）</strong>，对应教材例 3.3 移动圆柱边界。
+        </p>
+      </article>
+
+      <!-- 06 · PPT 12 -->
+      <article class="glass-card vid-card" id="v6">
+        <div class="vid-head">
+          <div class="vid-head-left">
+            <span class="vid-order">06</span>
+            <span class="vid-slide-tag">PPT 12 / 15</span>
+            <h3>实验四 · Suzanne 猴头高速射流撞击（FLIP 0.97 vs APIC）</h3>
+          </div>
+          <span class="vid-spec">1280×360 · 24 fps · 2.5 s · 1.04 MB</span>
+        </div>
+        <div class="vid-stage">
+          <video controls loop muted playsinline preload="metadata" poster="videos/06_case3_waterhose_FLIP_APIC_poster.png" src="videos/06_case3_waterhose_FLIP_APIC.mp4"></video>
+        </div>
+        <div class="vid-toolbar">
+          <div class="vid-btns">
+            <button class="vbtn active" type="button" data-action="loop">↻ 循环：开</button>
+            <button class="vbtn" type="button" data-speed="0.5">0.5× 慢放</button>
+            <button class="vbtn" type="button" data-speed="0.75">0.75×</button>
+            <button class="vbtn active" type="button" data-speed="1">1×</button>
+          </div>
+          <div class="vid-btns">
+            <button class="vbtn" type="button" data-action="fs">⛶ 全屏</button>
+            <a class="vbtn" href="videos/06_case3_waterhose_FLIP_APIC.mp4" download="06_case3_waterhose_FLIP_APIC.mp4">↓ 下载 MP4</a>
+          </div>
+        </div>
+        <p class="vid-desc">
+          喷口直径 <code>6.4 cm</code>、初速 <code>4.261 m/s</code>（仰角 <code>+9.73°</code>），碰撞体使用 <code>Voxel Remesh 5 mm</code> 闭合水密网格避免穿颅漏水。左 <strong>FLIP 0.97</strong> 飞溅更高（<code>1.1538 m</code>，烘焙 <code>59.04 s</code>）；右 <strong>APIC</strong> 形成顺滑贴壁水幕裹覆整张脸（峰值 <code>0.8851 m</code>，但 <code>f78</code> 顶点数达 <code>101,618</code>，多出 <strong>+26%</strong>）。
+        </p>
+      </article>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>presented by Zimin "shinhong" Liu</div>
+    <div class="footer-image">
+      <a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer">
+        <img src="/images/4.jpg" alt="shinhong Bangumi">
+      </a>
+    </div>
+  </footer>
+
+  <script src="theme-sync.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      // Per-card video controls: loop toggle, playback speed, fullscreen
+      document.querySelectorAll(".vid-card").forEach((card) => {
+        const video = card.querySelector("video");
+        if (!video) return;
+
+        const loopBtn = card.querySelector('[data-action="loop"]');
+        if (loopBtn) {
+          loopBtn.addEventListener("click", () => {
+            video.loop = !video.loop;
+            loopBtn.classList.toggle("active", video.loop);
+            loopBtn.textContent = video.loop ? "↻ 循环：开" : "↻ 循环：关";
+          });
+        }
+
+        const speedBtns = card.querySelectorAll("[data-speed]");
+        speedBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const rate = parseFloat(btn.dataset.speed);
+            video.playbackRate = rate;
+            speedBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          });
+        });
+
+        const fsBtn = card.querySelector('[data-action="fs"]');
+        if (fsBtn) {
+          fsBtn.addEventListener("click", () => {
+            if (video.requestFullscreen) video.requestFullscreen();
+            else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+            else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+          });
+        }
+
+        // Auto-pause other videos when one starts playing (clean podium audio/focus)
+        video.addEventListener("play", () => {
+          document.querySelectorAll(".vid-card video").forEach((other) => {
+            if (other !== video && !other.paused) other.pause();
+          });
+        });
+      });
+
+      // Projector compact mode toggle
+      const projBtn = document.getElementById("projector-toggle");
+      if (projBtn) {
+        projBtn.addEventListener("click", () => {
+          const on = document.body.classList.toggle("projector-mode");
+          projBtn.textContent = on ? "📄 恢复完整说明" : "🖥️ 投影精简模式";
+        });
+      }
+
+      // Keyboard shortcuts: 1-6 jump to video 1..6
+      document.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea") return;
+        if (/^[1-6]$/.test(e.key)) {
+          const el = document.getElementById("v" + e.key);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
