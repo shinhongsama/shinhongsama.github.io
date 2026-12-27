@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="theme-color" content="#1a1a1a"><meta name="msapplication-navbutton-color" content="#1a1a1a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>shinhong's blog</title><script>(function() {
+  // 尽早应用暗色模式，防止闪烁
+  var savedDarkMode = localStorage.getItem('darkMode') === 'true';
+  if (savedDarkMode) {
+    document.documentElement.classList.add('dark-mode');
+  }
+})();
+</script><script>(function() {
+  var savedMonet = localStorage.getItem('monetEnabled');
+  var defaultOn = true;
+  var enabled = savedMonet === null ? defaultOn : savedMonet === 'true';
+  if (enabled) {
+    document.documentElement.classList.add('monet-enabled');
+    try {
+      var cached = localStorage.getItem('monetCachedVars');
+      if (cached) {
+        var vars = JSON.parse(cached);
+        var rs = document.documentElement.style;
+        Object.keys(vars).forEach(function(k) { rs.setProperty(k, vars[k]); });
+      }
+    } catch (e) {}
+  }
+})();
+</script><script>(function() {
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('in-modal-iframe', 'monet-in-iframe');
+  }
+})();</script><noscript><style>#loading-overlay { display: none !important; }
+</style></noscript><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><link rel="icon" href="/null">
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="/css/tags.css">
+
+<link rel="stylesheet" href="/css/categories.css">
+
+<link rel="stylesheet" href="/css/categories-accordion.css">
+
+<link rel="stylesheet" href="/css/highlight.css">
+
+<link rel="stylesheet" href="/css/toc.css">
+
+<link rel="stylesheet" href="/css/image-zoom.css">
+
+<link rel="stylesheet" href="/css/share.css">
+
+<link rel="stylesheet" href="/css/mobile-nav.css">
+
+<link rel="stylesheet" href="/css/search.css">
+
+<link rel="stylesheet" href="/css/scrollbar.css">
+
+<link rel="stylesheet" href="/css/timeline.css">
+
+<link rel="stylesheet" href="/css/ai-theme.css">
+
+<link rel="stylesheet" href="/css/loading-animation.css">
+
+<link rel="stylesheet" href="/css/article-modal.css">
+
+<link rel="stylesheet" href="/css/monet-theme.css">
+
+<link rel="stylesheet" href="/css/cover-stack.css">
+<!-- 条件加载关于页面样式--><style>:root {
+  --primary-color: #1a1a1a;
+  --secondary-color: #666666;
+  --accent-color: #ff6bee;
+  --background-color: #ffffff;
+  --text-color: #333333;
+  --overlay-color: rgba(0, 0, 0, 0.7);
+  --tag-background-color: #ffffff;
+  --card-background-color: #ffffff;
+}
+</style><link rel="stylesheet" href="https://cdn1.tianli0.top/gh/qxchuckle/Post-Summary-AI/chuckle-post-ai.css"><link rel="stylesheet" href="https://cdn1.tianli0.top/gh/qxchuckle/Post-Summary-AI/chuckle-post-ai.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><meta name="generator" content="Hexo 8.1.1"></head><body><div class="loading-overlay" id="loading-overlay"><div class="loading-spinner"></div></div><script>if (localStorage.getItem('darkMode') === 'true') {
+  document.body.classList.add('dark-mode');
+}
+</script><div id="app"><header class="header navbar-bubble"><nav class="nav"><div class="nav-container"><div class="nav-logo"><a href="/"><span class="nav-title">shinhong's blog</span></a></div><div class="nav-menu"><a class="nav-item" href="/">首页</a><a class="nav-item" href="/about/">关于</a><a class="nav-item" href="/archives/">归档</a><a class="nav-item" href="/categories/">分类</a><a class="nav-item" href="/tags/">标签</a><a class="nav-item" href="/link/">友链</a><div class="nav-item has-submenu"><span class="nav-link">网站</span><div class="submenu"><a class="submenu-item" target="_blank" rel="noopener" href="https://example.com">示例网站</a></div></div><button class="monet-nav-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="false" title="切换莫奈取色渐变背景"><span class="monet-swatches" aria-hidden="true"><span class="monet-swatch-dot"></span><span class="monet-swatch-dot"></span><span class="monet-swatch-dot"></span></span><span class="monet-toggle-label">莫奈取色</span></button><!-- 搜索按钮--><div class="search-toggle"><i class="fas fa-search"></i></div></div><div class="nav-toggle"><span></span><span></span><span></span></div></div></nav></header><div class="search-overlay"><div class="search-container"><div class="search-form"><input class="search-input" type="text" placeholder="搜索文章..."/><div class="search-close">×</div></div><div class="search-results"></div></div></div><main class="main"><div class="post-wrapper"><div class="toc-sidebar"><div class="toc-container"><div class="toc-title">目录</div><div class="toc-content" id="table-of-contents"><!-- Table of contents will be generated by JavaScript--></div></div></div><article class="post-container"><div class="post-header"><div class="post-cover post-cover--stack" tabindex="0" aria-label="封面堆叠画廊"><div class="cover-stack-bg-layer cover-stack-bg-a"></div><div class="cover-stack-bg-layer cover-stack-bg-b"></div><div class="cover-stack-bg-vignette"></div><div class="cover-stack-viewport"><div class="cover-stack-track"><div class="cover-stack-card" data-index="0" data-src="/images/%E8%BD%BB%E5%8E%892027/03.jpg" data-title="Rank 3 · 唯独不会选你（8分）" data-target="#Rank-3-·-唯独不会选你"><img src="/images/%E8%BD%BB%E5%8E%892027/03.jpg" alt="Rank 3 · 唯独不会选你（8分）" draggable="false" loading="eager"/></div><div class="cover-stack-card" data-index="1" data-src="/images/%E8%BD%BB%E5%8E%892027/04.jpg" data-title="Rank 4 · 不死侦探冷堂红叶（5分）" data-target="#Rank-4-·-不死侦探冷堂红叶"><img src="/images/%E8%BD%BB%E5%8E%892027/04.jpg" alt="Rank 4 · 不死侦探冷堂红叶（5分）" draggable="false" loading="eager"/></div><div class="cover-stack-card" data-index="2" data-src="/images/%E8%BD%BB%E5%8E%892027/06.jpg" data-title="Rank 6 · 王者的盘面狂乱（6分）" data-target="#Rank-6-·-王者的盘面狂乱"><img src="/images/%E8%BD%BB%E5%8E%892027/06.jpg" alt="Rank 6 · 王者的盘面狂乱（6分）" draggable="false" loading="eager"/></div><div class="cover-stack-card" data-index="3" data-src="/images/%E8%BD%BB%E5%8E%892027/08.jpg" data-title="Rank 8 · 魔法少女是大人的职责。（5分）" data-target="#Rank-8-·-魔法少女是大人的职责。"><img src="/images/%E8%BD%BB%E5%8E%892027/08.jpg" alt="Rank 8 · 魔法少女是大人的职责。（5分）" draggable="false" loading="eager"/></div><div class="cover-stack-card" data-index="4" data-src="/images/%E8%BD%BB%E5%8E%892027/09.jpg" data-title="Rank 9 · 1/n的华生（6分）" data-target="#Rank-9-·-1-n的华生"><img src="/images/%E8%BD%BB%E5%8E%892027/09.jpg" alt="Rank 9 · 1/n的华生（6分）" draggable="false" loading="eager"/></div></div></div><button class="cover-stack-nav prev" type="button" aria-label="上一张"><i class="fas fa-chevron-left"></i></button><button class="cover-stack-nav next" type="button" aria-label="下一张"><i class="fas fa-chevron-right"></i></button><div class="cover-stack-hud"><div class="cover-stack-caption"><span class="cover-stack-title"></span><span class="cover-stack-counter"></span></div><div class="cover-stack-dots"></div></div></div><div class="post-meta"><div class="post-category"><a href="/categories/%E7%94%9F%E6%B4%BB-%E9%98%85%E8%AF%BB/">生活/阅读</a></div><div class="post-date"><time datetime="2026-12-20T15:58:00.000Z">December 20, 2026</time></div><div class="post-author"><span>By Zimin &quot;shinhong&quot; Liu</span></div></div><h1 class="post-title">《这本轻小说真厉害！2027》Top 10 五部新面孔评价</h1><div class="post-tags"><a class="tag" href="/tags/%E8%BD%BB%E5%B0%8F%E8%AF%B4/">轻小说</a><a class="tag" href="/tags/2026/">2026</a><a class="tag" href="/tags/%E4%B9%A6%E8%AF%84/">书评</a><a class="tag" href="/tags/%E8%BF%99%E6%9C%AC%E8%BD%BB%E5%B0%8F%E8%AF%B4%E7%9C%9F%E5%8E%89%E5%AE%B3/">这本轻小说真厉害</a></div></div><!-- AI摘要模块容器--><div id="post-ai-container"></div><div class="post-content"><h2 id="Overview"><a href="#Overview" class="headerlink" title="Overview"></a>Overview</h2><p>这个月开始去实习了很牢，从轻历偷跑出来一个月陆陆续续把五部新作都看完了（其实只看了第一卷），多少也算是在27年之前把27轻历都看了吧</p>
+<p><img src="/images/%E8%BD%BB%E5%8E%892027_%E6%96%B0%E4%BD%9C/overview_read_list.png"></p>
+<p>观感大约是</p>
+<p>おまえだけは選ばない（rank3）<br>&gt;&gt;1&#x2F;nのワトソン (1)(rank9)&#x3D; 王者の盤狂わせ(rank6)<br>&gt;不死探偵・冷堂紅葉 01.君とのキスは密室で(rank4)<br>&gt;魔法少女はおとなのつとめです。 (1)(rank8)</p>
+<p>但我说实话值得一看的就这个rank3 唯独不会选择你；想看爽文的话这个rank6王者的盘面狂乱勉强能看，剩下的都是厕纸级别，感觉甚至不如去年的理学部笔记</p>
+<p>98也快500贴了，发个观后感整理主力我解锁风评之力</p>
+<p>基本不会有影响观感的剧透，可以放心观看</p>
+<hr>
+<table>
+<thead>
+<tr>
+<th align="center">排名</th>
+<th align="left">作品</th>
+<th align="center">个人评分</th>
+<th align="center">Bangumi 均分</th>
+<th align="center">标记日期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">Rank 3</td>
+<td align="left"><a target="_blank" rel="noopener" href="https://bgm.tv/subject/619994">唯独不会选你</a></td>
+<td align="center"><strong>8 &#x2F; 10</strong></td>
+<td align="center">6.6（38人）</td>
+<td align="center">2026-12-03</td>
+</tr>
+<tr>
+<td align="center">Rank 4</td>
+<td align="left"><a target="_blank" rel="noopener" href="https://bgm.tv/subject/432933">不死侦探冷堂红叶</a></td>
+<td align="center"><strong>5 &#x2F; 10</strong></td>
+<td align="center">5.2（30人）</td>
+<td align="center">2026-12-16</td>
+</tr>
+<tr>
+<td align="center">Rank 6</td>
+<td align="left"><a target="_blank" rel="noopener" href="https://bgm.tv/subject/621999">王者的盘面狂乱</a></td>
+<td align="center"><strong>6 &#x2F; 10</strong></td>
+<td align="center">6.6（27人）</td>
+<td align="center">2026-12-20</td>
+</tr>
+<tr>
+<td align="center">Rank 8</td>
+<td align="left"><a target="_blank" rel="noopener" href="https://bgm.tv/subject/604595">魔法少女是大人的职责。</a></td>
+<td align="center"><strong>5 &#x2F; 10</strong></td>
+<td align="center">5.9（15人）</td>
+<td align="center">2026-12-20</td>
+</tr>
+<tr>
+<td align="center">Rank 9</td>
+<td align="left"><a target="_blank" rel="noopener" href="https://bgm.tv/subject/559276">1&#x2F;n的华生</a></td>
+<td align="center"><strong>6 &#x2F; 10</strong></td>
+<td align="center">5.7（21人）</td>
+<td align="center">2026-11-23</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="Rank-3-·-唯独不会选你"><a href="#Rank-3-·-唯独不会选你" class="headerlink" title="Rank 3 · 唯独不会选你"></a>Rank 3 · 唯独不会选你</h3><div style="padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: rgba(128,128,128,0.04); margin: 16px 0;">
+<div style="display: flex; align-items: center; gap: 18px;">
+  <div style="flex: 0 0 132px; max-width: 32%;">
+    <img src="/images/轻厉2027/03.jpg" alt="唯独不会选你 封面" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.14); display: block;">
+  </div>
+  <div style="flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; line-height: 1.75; font-size: 0.96rem;">
+    <p style="margin: 0 0 6px 0; font-size: 1.05rem;"><strong>Rank 3（年内新作）</strong></p>
+    <p style="margin: 0 0 4px 0;"><strong>中文</strong>：唯独不会选你（又译：唯独不会选择你）</p>
+    <p style="margin: 0 0 4px 0;"><strong>日文</strong>：おまえだけは選ばない</p>
+    <p style="margin: 0 0 4px 0;"><strong>作者/画师</strong>：白鳥かおる / LOWRISE</p>
+    <p style="margin: 0 0 4px 0;"><strong>出版信息</strong>：2026-05-29 / 角川スニーカー文庫 / KADOKAWA</p>
+    <p style="margin: 0 0 0 0;"><strong>Bangumi</strong>：<a href="https://bgm.tv/subject/619994" target="_blank" rel="noopener">个人评分 8 / 10</a> · 站内 6.6（38人） · 2026-12-03</p>
+  </div>
+</div>
+</div>
+
+<p><strong>标签</strong>：<code>轻小说 / 角川スニーカー文庫 / 音乐 / 单行本 / 恋爱</code></p>
+<p><strong>读前预期</strong>：听都没听过 但是请到了杉井光锐评(乐园杂音作者) 考虑看看</p>
+<blockquote>
+<p>我想不再选择你，并不意味着要离开这间音乐室。其实真要说起来，我在四月十号发誓要放弃了的音乐，从来不是小提琴或钢琴，而是那段被名分与执念捆住、注定沉沦的音乐本身。这一次，书包里那封没寄出的信就让它留在四月的箱底吧，像站在海边的坟墓前重新拨回春天的弦。我不必再忍着指尖发麻去接你的下一拍，你也可以站在黑幕那头，只管去追舞台正中的聚光灯。但既然人生是妥协的连续，我也愿意再次把你当成我的音乐；春风吹过花绿青窗边时，五万日元的练习琴和斯特拉迪瓦里各自响在同一个五月里——不再是谁为了忘掉谁而凑合的二重奏，而是两个人的盛装游行。至于四月尽头谁还会回头，我又是为什么要放弃了音乐，拉完这曲再想吧。</p>
+</blockquote>
+<p>&#x2F;&#x2F;四月八号的世界线加上开头说的放弃音乐也太像音辞了，加上我当时前几天正好写了一篇关于音辞的长文，有感而发；作品本身还是接近一个重生流爽文，好在对音乐的描写还是很能顶起情绪的可以忽视一些缺点，很喜欢，最认为轻厉不野的一次</p>
+<hr>
+<h3 id="Rank-4-·-不死侦探冷堂红叶"><a href="#Rank-4-·-不死侦探冷堂红叶" class="headerlink" title="Rank 4 · 不死侦探冷堂红叶"></a>Rank 4 · 不死侦探冷堂红叶</h3><div style="padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: rgba(128,128,128,0.04); margin: 16px 0;">
+<div style="display: flex; align-items: center; gap: 18px;">
+  <div style="flex: 0 0 132px; max-width: 32%;">
+    <img src="/images/轻厉2027/04.jpg" alt="不死侦探冷堂红叶 封面" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.14); display: block;">
+  </div>
+  <div style="flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; line-height: 1.75; font-size: 0.96rem;">
+    <p style="margin: 0 0 6px 0; font-size: 1.05rem;"><strong>Rank 4（新进前十）</strong></p>
+    <p style="margin: 0 0 4px 0;"><strong>中文</strong>：不死侦探冷堂红叶 01.在密室与你接吻</p>
+    <p style="margin: 0 0 4px 0;"><strong>日文</strong>：不死探偵・冷堂紅葉 01.君とのキスは密室で</p>
+    <p style="margin: 0 0 4px 0;"><strong>作者/画师</strong>：零雫 / 美和野らぐ</p>
+    <p style="margin: 0 0 4px 0;"><strong>出版信息</strong>：2023-07-13 / GA文库 / SBクリエイティブ</p>
+    <p style="margin: 0 0 0 0;"><strong>Bangumi</strong>：<a href="https://bgm.tv/subject/432933" target="_blank" rel="noopener">个人评分 5 / 10</a> · 站内 5.2（30人） · 2026-12-16</p>
+  </div>
+</div>
+</div>
+
+<p><strong>标签</strong>：<code>轻小说 / 零雫 / GA文库 / 恋爱 / 校园 / 推理</code></p>
+<p><strong>读前预期</strong>：没听过</p>
+<p>男主的能力是接吻重置，女主的是标题里的不老不死；光看这两点就是充满噱头的设定；</p>
+<p>如果说是这只是为了说让这本小说变得更像轻小说&#x2F;恋爱喜剧的一个手段的话，那么它原本的推理写的也及其一般，bra（凶兆，没错就是这种恶趣味案件）密室太难绷了；</p>
+<p>人物也偏模版化或者说工具意味很强吧并不是很有内核；很一般</p>
+<hr>
+<h3 id="Rank-6-·-王者的盘面狂乱"><a href="#Rank-6-·-王者的盘面狂乱" class="headerlink" title="Rank 6 · 王者的盘面狂乱"></a>Rank 6 · 王者的盘面狂乱</h3><div style="padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: rgba(128,128,128,0.04); margin: 16px 0;">
+<div style="display: flex; align-items: center; gap: 18px;">
+  <div style="flex: 0 0 132px; max-width: 32%;">
+    <img src="/images/轻厉2027/06.jpg" alt="王者的盘面狂乱 封面" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.14); display: block;">
+  </div>
+  <div style="flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; line-height: 1.75; font-size: 0.96rem;">
+    <p style="margin: 0 0 6px 0; font-size: 1.05rem;"><strong>Rank 6（年内新作）</strong></p>
+    <p style="margin: 0 0 4px 0;"><strong>中文</strong>：王者的盘面狂乱（暂译，漫改又译：弱者掀翻王者）</p>
+    <p style="margin: 0 0 4px 0;"><strong>日文</strong>：王者の盤狂わせ ~ネット将棋の帝王、黄龍の王者と対峙する~</p>
+    <p style="margin: 0 0 4px 0;"><strong>作者/画师</strong>：依依恋恋 / ふじ子</p>
+    <p style="margin: 0 0 4px 0;"><strong>出版信息</strong>：2026-03-21 / GCN文庫 / マイクロマガジン社</p>
+    <p style="margin: 0 0 0 0;"><strong>Bangumi</strong>：<a href="https://bgm.tv/subject/621999" target="_blank" rel="noopener">个人评分 6 / 10</a> · 站内 6.6（27人） · 2026-12-20</p>
+  </div>
+</div>
+</div>
+
+<p><strong>标签</strong>：<code>轻小说 / GCN文庫 / 爽文 / 恋爱 / 校园 / 将棋</code></p>
+<p><strong>读前预期</strong>：没听过但是 三月到现在已经出版了四本，逆天速度了</p>
+<p>将棋题材；纯粹的龙傲天爽文，男主开个挂啥都搞定了，而且队友也有挂，还有三个美少女贴贴；各种上个年代国内网文的经典打脸桥段，屡试不爽，纯粹的爽；</p>
+<p>但和rank3 唯独不会选择你 同位爽文定位比起来就显得很单薄  1.没有什么情绪流的营造，也没有什么细致的对人物心理等的描写，纯是些打脸段子叠加  2.我本人也许觉得音乐是更加高雅的，加上rank3对各种钢琴&#x2F;提琴的演奏的描写，观感好非常多</p>
+<hr>
+<h3 id="Rank-8-·-魔法少女是大人的职责。"><a href="#Rank-8-·-魔法少女是大人的职责。" class="headerlink" title="Rank 8 · 魔法少女是大人的职责。"></a>Rank 8 · 魔法少女是大人的职责。</h3><div style="padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: rgba(128,128,128,0.04); margin: 16px 0;">
+<div style="display: flex; align-items: center; gap: 18px;">
+  <div style="flex: 0 0 132px; max-width: 32%;">
+    <img src="/images/轻厉2027/08.jpg" alt="魔法少女是大人的职责。 封面" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.14); display: block;">
+  </div>
+  <div style="flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; line-height: 1.75; font-size: 0.96rem;">
+    <p style="margin: 0 0 6px 0; font-size: 1.05rem;"><strong>Rank 8（年内新作）</strong></p>
+    <p style="margin: 0 0 4px 0;"><strong>中文</strong>：魔法少女是大人的职责。（暂译）</p>
+    <p style="margin: 0 0 4px 0;"><strong>日文</strong>：魔法少女はおとなのつとめです。 (1)</p>
+    <p style="margin: 0 0 4px 0;"><strong>作者/画师</strong>：多部キャノン / 間明田</p>
+    <p style="margin: 0 0 4px 0;"><strong>出版信息</strong>：2025-12-25 / オーバーラップ</p>
+    <p style="margin: 0 0 0 0;"><strong>Bangumi</strong>：<a href="https://bgm.tv/subject/604595" target="_blank" rel="noopener">个人评分 5 / 10</a> · 站内 5.9（15人） · 2026-12-20</p>
+  </div>
+</div>
+</div>
+
+<p><strong>标签</strong>：<code>2025 / 轻小说 / 多部キャノン / 魔法少女 / 性转 / 日本</code></p>
+<p><strong>读前预期</strong>：没听过（想读备注：准备赤27轻历最后一本）</p>
+<p>web改的痕迹很明显；看的时候就是鼠标滚轮一直往下滚，没什么值得停留的地方；</p>
+<p>能被算作“主线”的事件还挺多的，但看完又感觉啥也没看；</p>
+<p>战力和设定看起来也像一拍脑门想出来的也没有什么强弱等级，配角顿悟&#x2F;主角上场揍揍就解决了；</p>
+<p>还有诸如直播、性转（对其描写的贫瘠程度使其甚至无法被成为卖点&#x2F;噱头）、百合的要素，看着就像为了流量有啥缝啥；</p>
+<p>整体看不出一个清晰的主线，很无聊</p>
+<hr>
+<h3 id="Rank-9-·-1-n的华生"><a href="#Rank-9-·-1-n的华生" class="headerlink" title="Rank 9 · 1&#x2F;n的华生"></a>Rank 9 · 1&#x2F;n的华生</h3><div style="padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: rgba(128,128,128,0.04); margin: 16px 0;">
+<div style="display: flex; align-items: center; gap: 18px;">
+  <div style="flex: 0 0 132px; max-width: 32%;">
+    <img src="/images/轻厉2027/09.jpg" alt="1/n的华生 封面" style="width: 100%; height: auto; margin: 0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.14); display: block;">
+  </div>
+  <div style="flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; line-height: 1.75; font-size: 0.96rem;">
+    <p style="margin: 0 0 6px 0; font-size: 1.05rem;"><strong>Rank 9（年内新作）</strong></p>
+    <p style="margin: 0 0 4px 0;"><strong>中文</strong>：1/n的华生</p>
+    <p style="margin: 0 0 4px 0;"><strong>日文</strong>：1/nのワトソン (1)</p>
+    <p style="margin: 0 0 4px 0;"><strong>作者/画师</strong>：塗田一帆 / とり餡子</p>
+    <p style="margin: 0 0 4px 0;"><strong>出版信息</strong>：2025-11-18 / 小学館</p>
+    <p style="margin: 0 0 0 0;"><strong>Bangumi</strong>：<a href="https://bgm.tv/subject/559276" target="_blank" rel="noopener">个人评分 6 / 10</a> · 站内 5.7（21人） · 2026-11-23</p>
+  </div>
+</div>
+</div>
+
+<p><strong>标签</strong>：<code>轻小说 / vtuber / 小说 / 日本 / 小学馆 / 推理</code></p>
+<p><strong>读前预期</strong>：没听过但vtuber加推理&#x2F;探侦 如果写的好应该还是不错的 mark想读</p>
+<p>黑白插有点灾难；</p>
+<p>但从结构上看其实还算完备，虽然推理这个tag本身很像诈骗，但是结构、伏笔的回收和最后闲话的收束都算是把题眼扣的相当规整；</p>
+<p>但是但是，写实的亚文化&#x2F;科技元素太多有点无从吐槽，如果只是随手写一点博人一笑加上一点的meta效果我觉得其实无所谓甚至能增添几分风采，但在我看来这本就是近乎卖弄的姿态，主角突然又觉醒什么技能树一周速通blender租四张pro6000跑tts，你也别当高中辍学程序员了，直接当东京钢铁侠吧，再去考个奇异大专；</p>
+<p>不是很有兴致往下看后续（或者说除了rank3我大概率都不会往下看，但rank3还没出第二卷）</p>
+<hr>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>总之我觉得这次27轻厉新作质量挺低的，看个乐水平</p>
+<p>后面随便贴几个我觉得好看的新作吧，起码比上面除了rank3的好看</p>
+<div style="padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: rgba(128,128,128,0.04); margin: 12px 0;">
+<div style="display: flex; align-items: center; gap: 16px;">
+  <div style="flex: 0 0 92px; max-width: 24%;">
+    <img src="/images/轻厉2027_新作/rec_01.jpg" alt="神嗤う島にて ~上堂薗咲良と虚実のモザイク~ 封面" style="width: 100%; height: auto; margin: 0; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); display: block;">
+  </div>
+  <div style="flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; line-height: 1.7; font-size: 0.94rem;">
+    <p style="margin: 0 0 4px 0; font-size: 1rem;"><strong><a href="https://bgm.tv/subject/665334" target="_blank" rel="noopener">神嗤う島にて ~上堂薗咲良と虚実のモザイク~  自评（9/10）</a></strong></p>
+    <p style="margin: 0 0 2px 0;"><strong>作者/画师</strong>：すえばしけん / コタチユウ</p>
+    <p style="margin: 0 0 0 0;"><strong>出版 / Bangumi</strong>：2026-12-25 / BookBase · 站内 7.8（54人）</p>
+  </div>
+</div>
+</div>
+
+<div style="padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: rgba(128,128,128,0.04); margin: 12px 0;">
+<div style="display: flex; align-items: center; gap: 16px;">
+  <div style="flex: 0 0 92px; max-width: 24%;">
+    <img src="/images/轻厉2027_新作/rec_02.jpg" alt="そうして牧瀬凛々子はアカウントを消した 封面" style="width: 100%; height: auto; margin: 0; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); display: block;">
+  </div>
+  <div style="flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; line-height: 1.7; font-size: 0.94rem;">
+    <p style="margin: 0 0 4px 0; font-size: 1rem;"><strong><a href="https://bgm.tv/subject/690147" target="_blank" rel="noopener">そうして牧瀬凛々子はアカウントを消した  （8/10）</a></strong></p>
+    <p style="margin: 0 0 2px 0;"><strong>作者/画师</strong>：屋久ユウキ / してはる</p>
+    <p style="margin: 0 0 0 0;"><strong>出版 / Bangumi</strong>：2026-10-22 / SBクリエイティブ · 站内 7.9（46人）</p>
+  </div>
+</div>
+</div>
+
+<div style="padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: rgba(128,128,128,0.04); margin: 12px 0;">
+<div style="display: flex; align-items: center; gap: 16px;">
+  <div style="flex: 0 0 92px; max-width: 24%;">
+    <img src="/images/轻厉2027_新作/rec_03.jpg" alt="生徒会の恥さらし 封面" style="width: 100%; height: auto; margin: 0; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); display: block;">
+  </div>
+  <div style="flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; line-height: 1.7; font-size: 0.94rem;">
+    <p style="margin: 0 0 4px 0; font-size: 1rem;"><strong><a href="https://bgm.tv/subject/702086" target="_blank" rel="noopener">生徒会の恥さらし  （7/10）</a></strong></p>
+    <p style="margin: 0 0 2px 0;"><strong>作者/画师</strong>：桂嶋エイダ / naka</p>
+    <p style="margin: 0 0 0 0;"><strong>出版 / Bangumi</strong>：2026-11-18 / 小学館 · 站内 7.6（44人）</p>
+  </div>
+</div>
+</div>
+
+<div style="padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: rgba(128,128,128,0.04); margin: 12px 0;">
+<div style="display: flex; align-items: center; gap: 16px;">
+  <div style="flex: 0 0 92px; max-width: 24%;">
+    <img src="/images/轻厉2027_新作/rec_04.jpg" alt="教師になってからのラブコメ ~ダメオジ化した憧れの先生、今度は私が指導します!~ 封面" style="width: 100%; height: auto; margin: 0; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); display: block;">
+  </div>
+  <div style="flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; line-height: 1.7; font-size: 0.94rem;">
+    <p style="margin: 0 0 4px 0; font-size: 1rem;"><strong><a href="https://bgm.tv/subject/598969" target="_blank" rel="noopener">教師になってからのラブコメ ~ダメオジ化した憧れの先生、今度は私が指導します!~  （7/10）</a></strong></p>
+    <p style="margin: 0 0 2px 0;"><strong>作者/画师</strong>：初鹿野創 / tatsuki</p>
+    <p style="margin: 0 0 0 0;"><strong>出版 / Bangumi</strong>：2026-03-18 / 小学館 · 站内 7（32人）</p>
+  </div>
+</div>
+</div>
+
+<div style="padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: rgba(128,128,128,0.04); margin: 12px 0;">
+<div style="display: flex; align-items: center; gap: 16px;">
+  <div style="flex: 0 0 92px; max-width: 24%;">
+    <img src="/images/轻厉2027_新作/rec_05.jpg" alt="この中にひとり、推しがいる 封面" style="width: 100%; height: auto; margin: 0; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,0.12); display: block;">
+  </div>
+  <div style="flex: 1; min-width: 0; overflow-wrap: break-word; word-break: break-word; line-height: 1.7; font-size: 0.94rem;">
+    <p style="margin: 0 0 4px 0; font-size: 1rem;"><strong><a href="https://bgm.tv/subject/611376" target="_blank" rel="noopener">この中にひとり、推しがいる  （7/10）</a></strong></p>
+    <p style="margin: 0 0 2px 0;"><strong>作者/画师</strong>：鰤／牙 / 雪丸ぬん</p>
+    <p style="margin: 0 0 0 0;"><strong>出版 / Bangumi</strong>：2026-01-23 / KADOKAWA · 站内 7.6（21人）</p>
+  </div>
+</div>
+</div>
+</div><!-- 初始化AI摘要--><script>document.addEventListener('DOMContentLoaded', function() {
+  if (typeof ChucklePostAI !== 'undefined') {
+    // 获取按钮文本，如果未定义则使用默认值
+    const buttons = [
+      "介绍自己",
+      "来点灵感",
+      "摘要(DeepSeek)🤖"
+    ];
+
+    new ChucklePostAI({
+      el: '#post-ai-container',
+      title_el: '.post-title',
+      summary_directly: false,
+      interface: {
+        name: "sh1nhong-初号机",
+        introduce: "我是文章辅助AI: sh1nhong-初号机，现已搭载 DeepSeek 与 Gemini 双擎，悬停可以选择模型，有什么可以帮到您？😊",
+        version: "deepseek-v4-pro + gemini-2.5-pro",
+        button: buttons
+      }
+    });
+  }
+});
+</script><!-- 传递TOC配置给前端--><script>// 创建全局TOC配置对象
+window.tocConfig = {
+  empty_toc_behavior: "placeholder"
+};
+</script><div class="post-navigation"><div class="post-nav prev"><a href="/2026/12/27/GROTESQQQUE%E7%9F%AD%E8%AF%84/"><span class="nav-label">← Previous</span><span class="nav-title">《GROTESQQQUE -グロテスク-》短评</span></a></div><div class="post-nav next"><a href="/phase-field-study/"><span class="nav-label">Next →</span><span class="nav-title">裂纹会在哪里转向与相遇？我们的相场断裂模拟</span></a></div></div><div class="post-share"><h3 class="share-title">Share this article</h3><div class="share-buttons"><a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=%E3%80%8A%E8%BF%99%E6%9C%AC%E8%BD%BB%E5%B0%8F%E8%AF%B4%E7%9C%9F%E5%8E%89%E5%AE%B3%EF%BC%812027%E3%80%8BTop%2010%20%E4%BA%94%E9%83%A8%E6%96%B0%E9%9D%A2%E5%AD%94%E8%AF%84%E4%BB%B7&amp;url=%2F2026%2F12%2F20%2F%25E8%25BD%25BB%25E5%258E%25892027%25E5%2589%258D%25E5%258D%2581%25E6%2596%25B0%25E4%25BD%259C%25E9%2594%2590%25E8%25AF%2584%2F" target="_blank" rel="noopener"><span>Twitter</span></a><a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=%2F2026%2F12%2F20%2F%25E8%25BD%25BB%25E5%258E%25892027%25E5%2589%258D%25E5%258D%2581%25E6%2596%25B0%25E4%25BD%259C%25E9%2594%2590%25E8%25AF%2584%2F" target="_blank" rel="noopener"><span>Facebook</span></a><a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=%2F2026%2F12%2F20%2F%25E8%25BD%25BB%25E5%258E%25892027%25E5%2589%258D%25E5%258D%2581%25E6%2596%25B0%25E4%25BD%259C%25E9%2594%2590%25E8%25AF%2584%2F" target="_blank" rel="noopener"><span>LinkedIn</span></a><a class="share-btn wechat" href="#" data-wechat="/2026/12/20/%E8%BD%BB%E5%8E%892027%E5%89%8D%E5%8D%81%E6%96%B0%E4%BD%9C%E9%94%90%E8%AF%84/"><span>微信</span></a><a class="share-btn qq" href="https://connect.qq.com/widget/shareqq/index.html?url=%2F2026%2F12%2F20%2F%25E8%25BD%25BB%25E5%258E%25892027%25E5%2589%258D%25E5%258D%2581%25E6%2596%25B0%25E4%25BD%259C%25E9%2594%2590%25E8%25AF%2584%2F&amp;title=%E3%80%8A%E8%BF%99%E6%9C%AC%E8%BD%BB%E5%B0%8F%E8%AF%B4%E7%9C%9F%E5%8E%89%E5%AE%B3%EF%BC%812027%E3%80%8BTop%2010%20%E4%BA%94%E9%83%A8%E6%96%B0%E9%9D%A2%E5%AD%94%E8%AF%84%E4%BB%B7" target="_blank" rel="noopener"><span>QQ</span></a><a class="share-btn weibo" href="https://service.weibo.com/share/share.php?url=%2F2026%2F12%2F20%2F%25E8%25BD%25BB%25E5%258E%25892027%25E5%2589%258D%25E5%258D%2581%25E6%2596%25B0%25E4%25BD%259C%25E9%2594%2590%25E8%25AF%2584%2F&amp;title=%E3%80%8A%E8%BF%99%E6%9C%AC%E8%BD%BB%E5%B0%8F%E8%AF%B4%E7%9C%9F%E5%8E%89%E5%AE%B3%EF%BC%812027%E3%80%8BTop%2010%20%E4%BA%94%E9%83%A8%E6%96%B0%E9%9D%A2%E5%AD%94%E8%AF%84%E4%BB%B7" target="_blank" rel="noopener"><span>微博</span></a><a class="share-btn copy" href="#" data-copy="/2026/12/20/%E8%BD%BB%E5%8E%892027%E5%89%8D%E5%8D%81%E6%96%B0%E4%BD%9C%E9%94%90%E8%AF%84/"><span>Copy Link</span></a></div></div></article></div></main><footer class="footer"><div class="footer-bottom"><div class="footer-copyright">presented by Zimin "shinhong" Liu</div><!-- Footer centered image with link--><div class="footer-image" style="text-align: center; margin: 15px 0;"><a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer"><img src="/images/4.jpg" alt="Footer Image" style="max-width: 100%; height: auto;"/></a></div></div></footer></div>
+<script src="/js/main.js"></script>
+
+<script src="/js/tags.js"></script>
+
+<script src="/js/categories-accordion.js"></script>
+
+<script src="/js/highlight.js"></script>
+
+<script src="/js/load-more.js"></script>
+
+<script src="/js/header-scroll.js"></script>
+
+<script src="/js/toc.js"></script>
+
+<script src="/js/image-zoom.js"></script>
+
+<script src="/js/share.js"></script>
+
+<script src="/js/search.js"></script>
+
+<script src="/js/hide-inline-interaction.js"></script>
+
+<script src="/js/hide-toggle-interaction.js"></script>
+
+<script src="/js/dark-mode-sync.js"></script>
+
+<script src="/js/ai-theme.js"></script>
+
+<script src="/js/loading-animation.js"></script>
+
+<script src="/js/article-modal.js"></script>
+
+<script src="/js/monet-theme.js"></script>
+
+<script src="/js/cover-stack.js"></script>
+<script>window.theme = {
+  features: {"dark_mode":true,"smooth_scroll":true,"back_to_top":true,"loading_animation":true,"monet_theme":true,"monet_default_on":true},
+  code_block: {"height_limit":200,"enable_folding":true,"max_height":"300px","show_lang":true},
+  ai_summary: {"enable":true,"api_key":"由Worker后端接管，这里无需填写真实Key","summary_directly":false,"ai_name":"sh1nhong-初号机","ai_introduce":"我是文章辅助AI: sh1nhong-初号机，现已搭载 DeepSeek 与 Gemini 双擎，悬停可以选择模型，有什么可以帮到您？😊","ai_version":"deepseek-v4-pro + gemini-2.5-pro","buttons":["介绍自己","来点灵感","摘要(DeepSeek)🤖","摘要(Gemini)✨"]},
+  categories: {"layout":"accordion","accordion_animation":true,"show_empty_categories":true},
+  article_list: {"card_size":"normal","view_mode":"modal"},
+  monet_fallback: "/images/%E5%BE%A1%E4%B8%89%E5%AE%B6.png"
+};
+</script><script src="/js/postai.js"></script>,<script src="/js/ai.js"></script>,<script src="/js/ai.js"></script>,<script src="/js/postai.js"></script></body></html>
