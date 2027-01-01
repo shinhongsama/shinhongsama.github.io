@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="theme-color" content="#1a1a1a"><meta name="msapplication-navbutton-color" content="#1a1a1a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>shinhong's blog</title><script>(function() {
+  // 尽早应用暗色模式，防止闪烁
+  var savedDarkMode = localStorage.getItem('darkMode') === 'true';
+  if (savedDarkMode) {
+    document.documentElement.classList.add('dark-mode');
+  }
+})();
+</script><script>(function() {
+  var savedMonet = localStorage.getItem('monetEnabled');
+  var defaultOn = true;
+  var enabled = savedMonet === null ? defaultOn : savedMonet === 'true';
+  if (enabled) {
+    document.documentElement.classList.add('monet-enabled');
+    try {
+      var cached = localStorage.getItem('monetCachedVars');
+      if (cached) {
+        var vars = JSON.parse(cached);
+        var rs = document.documentElement.style;
+        Object.keys(vars).forEach(function(k) { rs.setProperty(k, vars[k]); });
+      }
+    } catch (e) {}
+  }
+})();
+</script><script>(function() {
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('in-modal-iframe', 'monet-in-iframe');
+  }
+})();</script><noscript><style>#loading-overlay { display: none !important; }
+</style></noscript><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><link rel="icon" href="/null">
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="/css/tags.css">
+
+<link rel="stylesheet" href="/css/categories.css">
+
+<link rel="stylesheet" href="/css/categories-accordion.css">
+
+<link rel="stylesheet" href="/css/highlight.css">
+
+<link rel="stylesheet" href="/css/toc.css">
+
+<link rel="stylesheet" href="/css/image-zoom.css">
+
+<link rel="stylesheet" href="/css/share.css">
+
+<link rel="stylesheet" href="/css/mobile-nav.css">
+
+<link rel="stylesheet" href="/css/search.css">
+
+<link rel="stylesheet" href="/css/scrollbar.css">
+
+<link rel="stylesheet" href="/css/timeline.css">
+
+<link rel="stylesheet" href="/css/ai-theme.css">
+
+<link rel="stylesheet" href="/css/loading-animation.css">
+
+<link rel="stylesheet" href="/css/article-modal.css">
+
+<link rel="stylesheet" href="/css/monet-theme.css">
+<!-- 条件加载关于页面样式--><style>:root {
+  --primary-color: #1a1a1a;
+  --secondary-color: #666666;
+  --accent-color: #ff6bee;
+  --background-color: #ffffff;
+  --text-color: #333333;
+  --overlay-color: rgba(0, 0, 0, 0.7);
+  --tag-background-color: #ffffff;
+  --card-background-color: #ffffff;
+}
+</style><link rel="stylesheet" href="https://cdn1.tianli0.top/gh/qxchuckle/Post-Summary-AI/chuckle-post-ai.css"><link rel="stylesheet" href="https://cdn1.tianli0.top/gh/qxchuckle/Post-Summary-AI/chuckle-post-ai.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><meta name="generator" content="Hexo 8.1.1"></head><body><div class="loading-overlay" id="loading-overlay"><div class="loading-spinner"></div></div><script>if (localStorage.getItem('darkMode') === 'true') {
+  document.body.classList.add('dark-mode');
+}
+</script><div id="app"><header class="header navbar-bubble"><nav class="nav"><div class="nav-container"><div class="nav-logo"><a href="/"><span class="nav-title">shinhong's blog</span></a></div><div class="nav-menu"><a class="nav-item" href="/">首页</a><a class="nav-item" href="/about/">关于</a><a class="nav-item" href="/archives/">归档</a><a class="nav-item" href="/categories/">分类</a><a class="nav-item" href="/tags/">标签</a><a class="nav-item" href="/link/">友链</a><div class="nav-item has-submenu"><span class="nav-link">网站</span><div class="submenu"><a class="submenu-item" target="_blank" rel="noopener" href="https://example.com">示例网站</a></div></div><button class="monet-nav-toggle" type="button" aria-label="切换莫奈取色背景" aria-pressed="false" title="切换莫奈取色渐变背景"><span class="monet-swatches" aria-hidden="true"><span class="monet-swatch-dot"></span><span class="monet-swatch-dot"></span><span class="monet-swatch-dot"></span></span><span class="monet-toggle-label">莫奈取色</span></button><!-- 搜索按钮--><div class="search-toggle"><i class="fas fa-search"></i></div></div><div class="nav-toggle"><span></span><span></span><span></span></div></div></nav></header><div class="search-overlay"><div class="search-container"><div class="search-form"><input class="search-input" type="text" placeholder="搜索文章..."/><div class="search-close">×</div></div><div class="search-results"></div></div></div><main class="main"><div class="post-wrapper"><div class="toc-sidebar"><div class="toc-container"><div class="toc-title">目录</div><div class="toc-content" id="table-of-contents"><!-- Table of contents will be generated by JavaScript--></div></div></div><article class="post-container"><div class="post-header"><div class="post-cover"><img src="/images/2026-summary/01_shuukura_desk.jpg" alt="26年总"/></div><div class="post-meta"><div class="post-category"><a href="/categories/%E7%94%9F%E6%B4%BB-%E9%9A%8F%E7%AC%94/">生活/随笔</a></div><div class="post-date"><time datetime="2027-01-01T06:35:00.000Z">January 01, 2027</time></div><div class="post-author"><span>By Zimin &quot;shinhong&quot; Liu</span></div></div><h1 class="post-title">26年总</h1><div class="post-tags"><a class="tag" href="/tags/%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/">年终总结</a><a class="tag" href="/tags/%E9%9A%8F%E7%AC%94/">随笔</a><a class="tag" href="/tags/2026/">2026</a><a class="tag" href="/tags/%E6%97%A5%E8%AF%AD/">日语</a><a class="tag" href="/tags/%E6%97%A5%E6%9C%AC/">日本</a></div></div><!-- AI摘要模块容器--><div id="post-ai-container"></div><div class="post-content"><p>well tostartwith</p>
+<p>说实话我觉得我已经不记得我年初在干嘛了</p>
+<p>1月1日，我在去武汉的高铁上，还久违的在上面见到了雪<br>今年12月19日，杭州大雪，也算是我开智之后第一次正儿八经的玩雪<br>去武汉，也没干什么，但起码是和华科的同学吃了顿饭吧<br>今年估计就哪也不去了<br>记得高铁上我在狂暴看周次，正好把文库看完了，开始看web 结果也就是一去一回，约莫9个小时吧，差不多看完了，差不多一百多万字，也是真的牛逼<br>然后也开始了今年一整年，acgn里，以n为主导的一年吧<br>bgm现在应该是有190本已读，我的qing文件夹里有95多个子文件夹吧，也算是博览群书难绷</p>
+<p>说回周次，文库本从8本，涨到了10月20号的10本，而10月20日，我正准备结束我第一次的亚洲第一都市，也许是初二之后梦里都想巡礼的各个城市  东京</p>
+<p><img src="/images/2026-summary/01_shuukura_desk.jpg"></p>
+<p>七天玩东京，肯定算是玩爽了<br>再怎么说也是broaden my horizon了吧<br>五月的地平线6也没白玩<br>怎么说，其实也应该当时就写下来，但是一直没写，对日本，东京的印象</p>
+<p>首先呢，地铁</p>
+<p>因为我正在地铁上打这篇文章hh<br>日本的地铁是有秩序的，人是非常遵守这种秩序的，一定会先下后上，不管队多长自动找到最后面排上，不管年纪大还是小，我觉得这和日本现代化确实比较早也有关系，人群的素质就是高，绝对比去挤那个11号机场快线舒服的多<br>还有，地铁上有人会看书<br>这是什么概念，cn的地铁上，不可能有人看书<br>只可能有抱着辅导书的苦逼高中生<br>也算是一种差距吧<br>且听风吟<br>jr还是唯一盈利的，在全球范围内的地铁<br>确实贵啊，skyline 一趟130  够一个月gpt plus 上海虹桥到浦东也就27<br>当然，国内这块基建确实还不赖<br>岗厦北暴打日本所有地铁站<br>找都找不到路<br>不知道下次去日本我还能记得多少吧<br>还有日本的芬达真好喝<br>在那里喝的几罐啤酒，还有梅子酒，真的是まずい<br>反倒看完复联五的那个晚上猛火旁边711的asahi不错，有机会再去喝吧<br>还有我的日语水平也算是提升了难绷<br>n5 100 7月<br>n3  估摸着有130吧  12月考的哈哈哈，明年估计最多再考个n2，然后大概率就搁置了</p>
+<p><img src="/images/2026-summary/02_jlpt_n5.jpg"></p>
+<p>肯定是够rewarding的，也算是我今年为数不多学的本事吧<br>实则还是个哑巴，<br>也确实吧我11月回来才开始学，这真是我学习最认真的一段时间，每天三四个小时砸进去<br>还有背日语单词算我为数不多能坚持的习惯了<br>而且这个语言还确实帮我找到了实习哈哈哈哈哈笑死我了<br>巨大的草台班子<br>どうでもいいだ哈哈哈我连这句的浊音都记不住</p>
+<p>其他的学习呢，本质期末速通吧，平时不会学一点<br>科研也是水货<br>哎所以读博焦虑啊，读不读呢<br>但我肯定不想让我的学历停留在本科<br>懒得写了想半天了</p>
+<p>今年最大的收获是什么呢</p>
+<ol>
+<li>真的算成为二次元高手</li>
+<li>拿到了驾照吧</li>
+<li>出国玩一趟，还是日本</li>
+<li>找到了实习，机缘巧合啊，但本质上也许是我学历高hh同事连211都没几个，但也算是感恩，虽然以后不一定&#x2F;一定不干这个但多少也算是我第一份正儿八经的班</li>
+</ol>
+<p><img src="/images/2026-summary/03_vast_intern.jpg"></p>
+<ol start="5">
+<li>b站粉丝翻倍了36开头变到了73开头</li>
+</ol>
+<p>难做啊账号，也买了不少流今年，现在算是在稳步上升吧，一天涨七八个<br>不知道能不能达到我的目标呢本科前1w粉<br>感觉需要一个契机，不知道它在哪等着我</p>
+<p>还有啊也开始使用ai了吧<br>2月充ds 3月开始给gemini每个月上供20刀乐<br>现在呢，gemini一年99刀乐，gpt每月花100刀乐<br>已经完全无法想象没有agent我还能干嘛了<br>哎 不知道对我这学科打击有多大呢<br>走一步看一步吧<br>也不知道会保到哪里</p>
+<p>也没什么期盼了，希望明年能去米哈游实习一段吧，这真算圆梦了，后面咋样都无所谓了<br>我也不知道这是什么情愫吧，也许是觉得再怎么说，也摸到一个游戏厂一个大厂，算证明自己了</p>
+<p>加油吧</p>
+</div><!-- 初始化AI摘要--><script>document.addEventListener('DOMContentLoaded', function() {
+  if (typeof ChucklePostAI !== 'undefined') {
+    // 获取按钮文本，如果未定义则使用默认值
+    const buttons = [
+      "介绍自己",
+      "来点灵感",
+      "摘要(DeepSeek)🤖"
+    ];
+
+    new ChucklePostAI({
+      el: '#post-ai-container',
+      title_el: '.post-title',
+      summary_directly: false,
+      interface: {
+        name: "sh1nhong-初号机",
+        introduce: "我是文章辅助AI: sh1nhong-初号机，现已搭载 DeepSeek 与 Gemini 双擎，悬停可以选择模型，有什么可以帮到您？😊",
+        version: "deepseek-v4-pro + gemini-2.5-pro",
+        button: buttons
+      }
+    });
+  }
+});
+</script><!-- 传递TOC配置给前端--><script>// 创建全局TOC配置对象
+window.tocConfig = {
+  empty_toc_behavior: "placeholder"
+};
+</script><div class="post-navigation"><div class="post-nav next"><a href="/2026/12/27/GROTESQQQUE%E7%9F%AD%E8%AF%84/"><span class="nav-label">Next →</span><span class="nav-title">《GROTESQQQUE -グロテスク-》短评</span></a></div></div><div class="post-share"><h3 class="share-title">Share this article</h3><div class="share-buttons"><a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=26%E5%B9%B4%E6%80%BB&amp;url=%2F2027%2F01%2F01%2F26%25E5%25B9%25B4%25E6%2580%25BB%2F" target="_blank" rel="noopener"><span>Twitter</span></a><a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=%2F2027%2F01%2F01%2F26%25E5%25B9%25B4%25E6%2580%25BB%2F" target="_blank" rel="noopener"><span>Facebook</span></a><a class="share-btn linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=%2F2027%2F01%2F01%2F26%25E5%25B9%25B4%25E6%2580%25BB%2F" target="_blank" rel="noopener"><span>LinkedIn</span></a><a class="share-btn wechat" href="#" data-wechat="/2027/01/01/26%E5%B9%B4%E6%80%BB/"><span>微信</span></a><a class="share-btn qq" href="https://connect.qq.com/widget/shareqq/index.html?url=%2F2027%2F01%2F01%2F26%25E5%25B9%25B4%25E6%2580%25BB%2F&amp;title=26%E5%B9%B4%E6%80%BB" target="_blank" rel="noopener"><span>QQ</span></a><a class="share-btn weibo" href="https://service.weibo.com/share/share.php?url=%2F2027%2F01%2F01%2F26%25E5%25B9%25B4%25E6%2580%25BB%2F&amp;title=26%E5%B9%B4%E6%80%BB" target="_blank" rel="noopener"><span>微博</span></a><a class="share-btn copy" href="#" data-copy="/2027/01/01/26%E5%B9%B4%E6%80%BB/"><span>Copy Link</span></a></div></div></article></div></main><footer class="footer"><div class="footer-bottom"><div class="footer-copyright">presented by Zimin "shinhong" Liu</div><!-- Footer centered image with link--><div class="footer-image" style="text-align: center; margin: 15px 0;"><a href="https://bgm.tv/user/shinhong" target="_blank" rel="noopener noreferrer"><img src="/images/4.jpg" alt="Footer Image" style="max-width: 100%; height: auto;"/></a></div></div></footer></div>
+<script src="/js/main.js"></script>
+
+<script src="/js/tags.js"></script>
+
+<script src="/js/categories-accordion.js"></script>
+
+<script src="/js/highlight.js"></script>
+
+<script src="/js/load-more.js"></script>
+
+<script src="/js/header-scroll.js"></script>
+
+<script src="/js/toc.js"></script>
+
+<script src="/js/image-zoom.js"></script>
+
+<script src="/js/share.js"></script>
+
+<script src="/js/search.js"></script>
+
+<script src="/js/hide-inline-interaction.js"></script>
+
+<script src="/js/hide-toggle-interaction.js"></script>
+
+<script src="/js/dark-mode-sync.js"></script>
+
+<script src="/js/ai-theme.js"></script>
+
+<script src="/js/loading-animation.js"></script>
+
+<script src="/js/article-modal.js"></script>
+
+<script src="/js/monet-theme.js"></script>
+<script>window.theme = {
+  features: {"dark_mode":true,"smooth_scroll":true,"back_to_top":true,"loading_animation":true,"monet_theme":true,"monet_default_on":true},
+  code_block: {"height_limit":200,"enable_folding":true,"max_height":"300px","show_lang":true},
+  ai_summary: {"enable":true,"api_key":"由Worker后端接管，这里无需填写真实Key","summary_directly":false,"ai_name":"sh1nhong-初号机","ai_introduce":"我是文章辅助AI: sh1nhong-初号机，现已搭载 DeepSeek 与 Gemini 双擎，悬停可以选择模型，有什么可以帮到您？😊","ai_version":"deepseek-v4-pro + gemini-2.5-pro","buttons":["介绍自己","来点灵感","摘要(DeepSeek)🤖","摘要(Gemini)✨"]},
+  categories: {"layout":"accordion","accordion_animation":true,"show_empty_categories":true},
+  article_list: {"card_size":"normal","view_mode":"modal"},
+  monet_fallback: "/images/%E5%BE%A1%E4%B8%89%E5%AE%B6.png"
+};
+</script><script src="/js/postai.js"></script>,<script src="/js/ai.js"></script>,<script src="/js/ai.js"></script>,<script src="/js/postai.js"></script></body></html>
